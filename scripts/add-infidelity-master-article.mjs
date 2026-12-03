@@ -1,9 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readArticle, writeArticle, rebuildIndex } from './articles-store.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const articlesJsonPath = path.join(root, 'src', 'data', 'articles.json');
 const sitemapPath = path.join(root, 'sitemap.xml');
 const publicSitemapPath = path.join(root, 'public', 'sitemap.xml');
 
@@ -452,21 +452,18 @@ const articleData = {
 `
 };
 
-// 1. Update articles.json
-const articles = JSON.parse(fs.readFileSync(articlesJsonPath, 'utf8'));
-const existingIndex = articles.findIndex(a => a.slug === articleData.slug);
-
-if (existingIndex >= 0) {
-  articles[existingIndex] = articleData;
-  console.log(`Updated existing article at index ${existingIndex}`);
+// 1. ذخیره مقاله در فایل تک‌مقاله‌ای و بازسازی ایندکس متاها
+// اگر مقاله از قبل وجود داشته باشد بازنویسی نمی‌شود، چون نسخه زندهٔ داخل
+// `src/data/articles/<slug>.json` جدیدتر از محتوای این اسکریپت است.
+if (readArticle(articleData.slug)) {
+  console.log(
+    `Article ${articleData.slug} already exists in src/data/articles; its file is the source of truth, skipping write`
+  );
 } else {
-  // Prepend so it's highlighted at the top
-  articles.unshift(articleData);
-  console.log(`Added new article at the top of articles list`);
+  writeArticle(articleData);
+  const total = rebuildIndex();
+  console.log(`Added ${articleData.slug}; index now has ${total} articles`);
 }
-
-fs.writeFileSync(articlesJsonPath, JSON.stringify(articles, null, 2), 'utf8');
-console.log(`Saved ${articles.length} articles to ${articlesJsonPath}`);
 
 // 2. Update sitemap.xml & public/sitemap.xml
 function updateSitemap(filePath) {
