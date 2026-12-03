@@ -210,8 +210,64 @@ export function applySeo(page: SeoPage): void {
 /* تبدیل مسیر (Route) به پیکربندی سئو                                */
 /* ------------------------------------------------------------------ */
 
+const JALALI_MONTHS = [
+  'فروردین',
+  'اردیبهشت',
+  'خرداد',
+  'تیر',
+  'مرداد',
+  'شهریور',
+  'مهر',
+  'آبان',
+  'آذر',
+  'دی',
+  'بهمن',
+  'اسفند',
+];
+
+/** تبدیل تاریخ هجری شمسی به میلادی (الگوریتم استاندارد jalaali) */
+function jalaliToGregorian(
+  jy: number,
+  jm: number,
+  jd: number
+): { year: number; month: number; day: number } {
+  const shiftedYear = jy + 1595;
+  let days =
+    -355668 +
+    365 * shiftedYear +
+    Math.floor(shiftedYear / 33) * 8 +
+    Math.floor(((shiftedYear % 33) + 3) / 4) +
+    jd +
+    (jm < 7 ? (jm - 1) * 31 : (jm - 7) * 30 + 186);
+  let gy = 400 * Math.floor(days / 146097);
+  days %= 146097;
+  if (days > 36524) {
+    days--;
+    gy += 100 * Math.floor(days / 36524);
+    days %= 36524;
+    if (days >= 365) days++;
+  }
+  gy += 4 * Math.floor(days / 1461);
+  days %= 1461;
+  if (days > 365) {
+    gy += Math.floor((days - 1) / 365);
+    days = (days - 1) % 365;
+  }
+  let gd = days + 1;
+  const isLeap = (gy % 4 === 0 && gy % 100 !== 0) || gy % 400 === 0;
+  const monthDays = [0, 31, isLeap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  let gm = 1;
+  for (; gm <= 12 && gd > monthDays[gm]; gm++) gd -= monthDays[gm];
+  return { year: gy, month: gm, day: gd };
+}
+
+/**
+ * تاریخ مقاله را از قالب‌های «۲۲ آبان ۱۴۰۵»، «آبان ۱۴۰۵» یا ISO به ISO تبدیل می‌کند.
+ * اگر روز ذکر نشده باشد، اول ماه در نظر گرفته می‌شود.
+ */
 function parsePersianDateToIso(raw?: string): string {
-  if (!raw) return '2026-11-12T10:00:00+03:30';
+  const fallback = '2026-11-12T10:00:00+03:30';
+  if (!raw) return fallback;
   const toEn = (s: string) =>
     s
       .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
@@ -221,30 +277,18 @@ function parsePersianDateToIso(raw?: string): string {
   if (isoMatch) {
     return `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}T10:00:00+03:30`;
   }
-  const monthMap: Record<string, string> = {
-    فروردین: '04-05',
-    اردیبهشت: '05-05',
-    خرداد: '06-05',
-    تیر: '07-05',
-    مرداد: '08-05',
-    شهریور: '09-05',
-    مهر: '10-05',
-    آبان: '11-01',
-    آذر: '12-01',
-    دی: '01-05',
-    بهمن: '02-05',
-    اسفند: '03-05',
-  };
   const yearMatch = normalized.match(/(14\d{2})/);
-  const persianYear = yearMatch ? Number(yearMatch[1]) : 1405;
-  const matchedMonth = Object.keys(monthMap).find((m) => normalized.includes(m));
-  if (matchedMonth) {
-    if (normalized.includes('22 آبان 1405')) return '2026-11-13T10:00:00+03:30';
-    const isWinter = ['دی', 'بهمن', 'اسفند'].includes(matchedMonth);
-    const gregYear = persianYear + (isWinter ? 622 : 621);
-    return `${gregYear}-${monthMap[matchedMonth]}T10:00:00+03:30`;
-  }
-  return '2026-11-12T10:00:00+03:30';
+  const monthIndex = JALALI_MONTHS.findIndex((m) => normalized.includes(m));
+  if (!yearMatch || monthIndex === -1) return fallback;
+  const dayMatch = normalized.replace(/14\d{2}/, ' ').match(/(\d{1,2})/);
+  const day = dayMatch ? Number(dayMatch[1]) : 1;
+  const { year, month, day: gregDay } = jalaliToGregorian(
+    Number(yearMatch[1]),
+    monthIndex + 1,
+    Math.min(Math.max(day, 1), 31)
+  );
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${year}-${pad(month)}-${pad(gregDay)}T10:00:00+03:30`;
 }
 
 function articleSchema(slug: string, url: string): Record<string, unknown>[] {
@@ -269,7 +313,7 @@ function articleSchema(slug: string, url: string): Record<string, unknown>[] {
       image: absoluteUrl(DEFAULT_IMAGE),
       inLanguage: 'fa-IR',
       mainEntityOfPage: { '@id': url },
-      datePublished: '2025-01-15T08:00:00+03:30',
+      datePublished: dateModified,
       dateModified,
       wordCount: article.wordCount,
       keywords,
