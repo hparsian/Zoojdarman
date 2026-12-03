@@ -79,7 +79,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onBack, onNavigateTool
             </div>
             <span className="text-xs text-[#6B6D67] font-medium mb-1">تماس تلفنی مستقیم</span>
             <span className="text-sm font-bold text-[#292D2A]" dir="ltr">۰۹۱۹ ۹۰۸ ۷۲۶۴</span>
-            <span className="text-[11px] text-[#6B6D67] mt-1">شنبه تا پنج‌شنبه ۹ تا ۲۱</span>
+            <span className="text-[11px] text-[#6B6D67] mt-1">شنبه تا چهارشنبه ۹ تا ۲۱ · پنج‌شنبه تا ۱۸</span>
           </a>
 
           <a

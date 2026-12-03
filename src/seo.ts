@@ -328,12 +328,6 @@ function serviceSchema(slug: string, url: string): Record<string, unknown>[] {
             isRelatedTo: service.relatedArticleSlugs.map((aSlug) => absoluteUrl(`/articles/${aSlug}`)),
           }
         : {}),
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'IRR',
-        availability: 'https://schema.org/InStock',
-        validFrom: '2026-01-01',
-      },
     },
   ];
 }
@@ -585,66 +579,6 @@ function clinicEntityNode(): Record<string, unknown> {
     currenciesAccepted: 'IRR, USD, EUR, CAD, GBP, AED',
     paymentAccepted:
       'کارت‌خوان (POS)، واریز بانکی، پی‌پال (PayPal)، وایز (Wise)، کردیت‌کارت بین‌المللی، پذیرش فاکتور بیمه تکمیلی',
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'خدمات مرکز تخصصی زوج درمان مهناز خوینی',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          name: 'زوج‌درمانی شناختی-رفتاری حضوری و آنلاین (CBCT)',
-          description:
-            'جلسات ارزیابی و درمان تعارضات زناشویی، طلاق عاطفی و بازسازی مهارت‌های گفت‌وگو بر مبنای پروتکل شناختی-رفتاری (CBCT) و گاتمن',
-          url: `${SITE_URL}/services/couples-therapy`,
-          priceCurrency: 'IRR',
-          availability: 'https://schema.org/InStock',
-        },
-        {
-          '@type': 'Offer',
-          name: 'مشاوره تخصصی مدیریت شوک و بحران خیانت زناشویی',
-          description:
-            'مدیریت ترومای خیانت، بازسازی اعتماد و تصمیم‌گیری شفاف طبق موازین اخلاق حرفه‌ای نظام روان‌شناسی',
-          url: `${SITE_URL}/services/infidelity-counseling`,
-          priceCurrency: 'IRR',
-          availability: 'https://schema.org/InStock',
-        },
-        {
-          '@type': 'Offer',
-          name: 'مشاوره طلاق آگاهانه و کم‌آسیب',
-          description:
-            'مدیریت بحران عاطفی جدایی، کاهش آسیب‌های روانشناختی فرزندان و همراهی در تصمیم‌گیری عقلانی',
-          url: `${SITE_URL}/services/divorce-counseling`,
-          priceCurrency: 'IRR',
-          availability: 'https://schema.org/InStock',
-        },
-        {
-          '@type': 'Offer',
-          name: 'مشاوره پیش از ازدواج و ارزیابی تناسب شخصیتی',
-          description:
-            'ارزیابی تخصصی بالینی، تست انریچ و تحلیل سبک‌های دلبستگی و انتظارات مشترک پیش از ازدواج',
-          url: `${SITE_URL}/services/premarital-counseling`,
-          priceCurrency: 'IRR',
-          availability: 'https://schema.org/InStock',
-        },
-        {
-          '@type': 'Offer',
-          name: 'مشاوره آنلاین زوج‌درمانی ویژه ایرانیان خارج از کشور',
-          description:
-            'جلسات آنلاین تصویری با تطبیق منطقه زمانی محلی (کانادا، آمریکا، اروپا، استرالیا، امارات)',
-          url: `${SITE_URL}/services/online-counseling`,
-          priceCurrency: 'USD',
-          availability: 'https://schema.org/InStock',
-        },
-        {
-          '@type': 'Offer',
-          name: 'گروه‌درمانی الگوهای تکراری در روابط عاطفی',
-          description:
-            'تحلیل الگوهای ناخودآگاه تکرارشونده در انتخاب شریک و یادگیری مرزبندی سالم',
-          url: `${SITE_URL}/services/relationship-patterns-therapy`,
-          priceCurrency: 'IRR',
-          availability: 'https://schema.org/InStock',
-        },
-      ],
-    },
     founder: { '@id': THERAPIST_ID },
     employee: [{ '@id': THERAPIST_ID }],
     hasCredential: [
@@ -741,14 +675,6 @@ function homeJsonLdSchema(url: string): Record<string, unknown>[] {
       inLanguage: 'fa-IR',
       publisher: { '@id': PARENT_CLINIC_ID },
       creator: { '@id': THERAPIST_ID },
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: {
-          '@type': 'EntryPoint',
-          urlTemplate: `${SITE_URL}/articles?q={search_term_string}`,
-        },
-        'query-input': 'required name=search_term_string',
-      },
     },
     therapistEntityNode(),
     clinicEntityNode(),
@@ -778,7 +704,7 @@ function homeJsonLdSchema(url: string): Record<string, unknown>[] {
         {
           '@type': 'SiteNavigationElement',
           position: 4,
-          name: 'تعرفه جلسات ۱۴۰۴',
+          name: 'تعرفه جلسات ۱۴۰۵',
           url: `${SITE_URL}/fees`,
         },
         {
@@ -931,7 +857,7 @@ export function seoForRoute(route: RouteState): SeoPage {
 
     case 'fees':
       return {
-        title: 'تعرفه و هزینه زوج درمانی ۱۴۰۴ و بیمه تکمیلی | مهناز خوینی',
+        title: 'تعرفه و هزینه زوج درمانی ۱۴۰۵ و بیمه تکمیلی | مهناز خوینی',
         description:
           'تعرفه مصوب زوج درمانی، مشاوره خیانت و پیش از ازدواج، شرایط فاکتور بیمه تکمیلی، پرداخت ارزی و راهنمای برنامه‌ریزی جلسات.',
         path: '/fees',
@@ -1012,7 +938,7 @@ export function seoForRoute(route: RouteState): SeoPage {
       return {
         title: 'معیارهای انتخاب زوج درمانگر خوب در تهران و آنلاین | مهناز خوینی',
         description:
-          'راهنمای انتخاب زوج درمانگر خوب در تهران و آنلاین؛ پروانه رسمی ۱۴۱۴۰۸۳ نظام روانشناسی، پروتکل‌های تخصصی شناختی-رفتاری (CBCT) و گاتمن، کلینیک منطقه ۲ تهران و مشاوره آنلاین.',
+          'راهنمای انتخاب زوج درمانگر خوب در تهران و آنلاین؛ پروانه رسمی ۱۴۱۴۰۸۳ نظام روانشناسی، رویکردهای شناختی-رفتاری (CBCT) و گاتمن و کلینیک منطقه ۲ تهران.',
         path,
         breadcrumb: [
           { name: 'صفحه اصلی', path: '/' },
