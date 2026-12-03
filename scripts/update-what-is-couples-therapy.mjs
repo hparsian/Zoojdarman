@@ -1,16 +1,10 @@
-import fs from 'fs';
-import path from 'path';
+import { readArticle, writeArticle, rebuildIndex } from './articles-store.mjs';
 
-const filePath = path.resolve('src/data/articles.json');
-const articles = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-
-const articleIndex = articles.findIndex(a => a.slug === 'what-is-couples-therapy');
-if (articleIndex === -1) {
+const targetArticle = readArticle('what-is-couples-therapy');
+if (!targetArticle) {
   console.error('Article what-is-couples-therapy not found!');
   process.exit(1);
 }
-
-const targetArticle = articles[articleIndex];
 
 targetArticle.bodyHtml = `
 <p>زندگی مشترک پیوندی پویا، زنده و چندبعدی است که در گذر سال‌ها با تحولات محیطی، بحران‌های اقتصادی، تغییر نقش‌ها و تعارض‌های پیش‌بینی‌نشده روبه‌رو می‌شود. در مسیر هر پیوند زناشویی، مراحلی پیش می‌آید که فاصله‌ای نامرئی اما بسیار سنگین میان دو شریک عاطفی شکل می‌گیرد؛ صحبت‌های ساده روزمره به مشاجره‌های فرسایشی بدل می‌شوند، خنده‌ها جای خود را به سکوت‌های سرد می‌دهند و صمیمیت عاطفی و زناشویی رنگ می‌بازد. در چنین موقعیتی، دغدغه بنیادین بیشتر همسران این است که آیا رابطه ما هنوز قابل احیاست و مسیر علمی بازگشت به آرامش و تفاهم چیست؟</p>
@@ -443,5 +437,6 @@ targetArticle.bodyHtml = `
 <p>چنانچه مایل به دریافت نوبت مشاوره حضوری در کلینیک تهران (سعادت‌آباد) یا جلسات آنلاین تصویری اختصاصی هستید، می‌توانید با مراجعه به صفحه <a href="/contact" class="text-[#3E2F5B] font-bold underline decoration-[#C5A059]">رزرو وقت مشاوره و تماس با مرکز پیوند امن</a> با همکاران ما در ارتباط باشید تا زمان مناسب برای حضور شما و همسرتان هماهنگ گردد.</p>
 `;
 
-fs.writeFileSync(filePath, JSON.stringify(articles, null, 2), 'utf-8');
+writeArticle(targetArticle);
+rebuildIndex();
 console.log('Successfully updated what-is-couples-therapy with comprehensive internal links!');

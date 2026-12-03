@@ -1,11 +1,7 @@
-import fs from 'fs';
-import path from 'path';
+import { readArticle, writeArticle, rebuildIndex } from './articles-store.mjs';
 
-const filePath = path.resolve('src/data/articles.json');
-const articles = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-
-// 1. Update couples-therapy-mashhad (index 46 or find by slug)
-const mashhadArticle = articles.find(a => a.slug === 'couples-therapy-mashhad');
+// 1. Update couples-therapy-mashhad
+const mashhadArticle = readArticle('couples-therapy-mashhad');
 if (mashhadArticle) {
   mashhadArticle.title = "بهترین زوج درمانگر در مشهد | مشاوره آنلاین زوج درمانی مشهد با مهناز خوینی";
   mashhadArticle.h1 = "بهترین زوج درمانگر در مشهد؛ راهنمای انتخاب و مشاوره آنلاین تخصصی";
@@ -90,7 +86,7 @@ if (mashhadArticle) {
 }
 
 // 2. Update signs-marriage-is-over-test (index 35 or find by slug)
-const divorceArticle = articles.find(a => a.slug === 'signs-marriage-is-over-test');
+const divorceArticle = readArticle('signs-marriage-is-over-test');
 if (divorceArticle) {
   divorceArticle.title = "از کجا بدانیم باید طلاق بگیریم؟ تست ۵ نشانه پایان زندگی مشترک | مهناز خوینی";
   divorceArticle.h1 = "از کجا بدانیم باید طلاق بگیریم یا بمانیم؟ (تست ۵ نشانه پایان زندگی مشترک)";
@@ -126,7 +122,7 @@ if (divorceArticle) {
 }
 
 // 3. Update engagement-period-conflicts (index 13 or find by slug)
-const engagementArticle = articles.find(a => a.slug === 'engagement-period-conflicts');
+const engagementArticle = readArticle('engagement-period-conflicts');
 if (engagementArticle) {
   engagementArticle.title = "فرق نامزدی و عقد چیست؟ مقایسه تفاوت‌ها، تعارضات رایج و مرزبندی‌های رابطه | مهناز خوینی";
   engagementArticle.h1 = "فرق نامزدی و عقد چیست؟ راهنمای جامع تفاوت‌های روانی، عاطفی و حقوقی دوران عقد و نامزدی";
@@ -195,5 +191,9 @@ if (engagementArticle) {
   }
 }
 
-fs.writeFileSync(filePath, JSON.stringify(articles, null, 2), 'utf-8');
-console.log('Successfully updated Mashhad, Divorce signs, and Engagement articles in articles.json!');
+for (const article of [mashhadArticle, divorceArticle, engagementArticle]) {
+  if (article) writeArticle(article);
+}
+
+rebuildIndex();
+console.log('Successfully updated Mashhad, Divorce signs, and Engagement articles.');

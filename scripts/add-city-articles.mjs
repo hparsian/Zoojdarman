@@ -1,8 +1,4 @@
-import fs from 'fs';
-import path from 'path';
-
-const filePath = path.resolve('src/data/articles.json');
-const articles = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+import { readArticle, writeArticle, rebuildIndex } from './articles-store.mjs';
 
 const cityArticles = [
   {
@@ -98,10 +94,10 @@ const cityArticles = [
 ];
 
 cityArticles.forEach((art) => {
-  if (!articles.find((a) => a.slug === art.slug)) {
-    articles.push(art);
+  if (!readArticle(art.slug)) {
+    writeArticle(art);
   }
 });
 
-fs.writeFileSync(filePath, JSON.stringify(articles, null, 2), 'utf-8');
+rebuildIndex();
 console.log('Successfully added city articles for Tabriz, Ahvaz, and Rasht.');

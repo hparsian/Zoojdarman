@@ -8,7 +8,8 @@
     "build": "node -e \"import('fs').then(f => f.rmSync('dist', { recursive: true, force: true }))\" && vite build && node scripts/prerender.mjs",
     "prerender": "node scripts/prerender.mjs",
     "preview": "vite preview --host 0.0.0.0 --port 3000",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "articles:index": "node scripts/build-articles-index.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.62.0",
