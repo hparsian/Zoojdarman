@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { getArticleBySlug } from '../data/articles';
+import { loadArticle } from '../data/articles';
+import type { Article } from '../types';
 import { articlesMeta } from '../data/articlesMeta';
 import { registerFaqSchema } from '../seo';
 import { TableOfContents } from './TableOfContents';
@@ -36,9 +37,25 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
   onNavigateHome,
   onNavigateContact,
 }) => {
-  const article = getArticleBySlug(slug);
   const contentRef = useRef<HTMLDivElement>(null);
   const [readingProgress, setReadingProgress] = useState<number>(0);
+  // undefined = در حال دانلود، null = مقاله پیدا نشد
+  const [article, setArticle] = useState<Article | null | undefined>(undefined);
+
+  useEffect(() => {
+    let cancelled = false;
+    setArticle(undefined);
+    loadArticle(slug)
+      .then((loaded) => {
+        if (!cancelled) setArticle(loaded ?? null);
+      })
+      .catch(() => {
+        if (!cancelled) setArticle(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [slug]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -62,6 +79,16 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  if (article === undefined) {
+    return (
+      <div className="min-h-screen bg-[#F4F1EC] flex flex-col items-center justify-center p-6 text-center">
+        <p className="text-sm font-semibold text-[#555650]" role="status">
+          در حال بارگذاری مقاله…
+        </p>
+      </div>
+    );
+  }
 
   if (!article) {
     return (

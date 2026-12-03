@@ -89,13 +89,13 @@ const vite = await createServer({
 
 try {
   const { applySeo, seoForRoute, registerFaqSchema } = await vite.ssrLoadModule('/src/seo.ts');
-  const { getArticleBySlug } = await vite.ssrLoadModule('/src/data/articles.ts');
+  const { getArticleBySlug } = await vite.ssrLoadModule('/src/data/articlesFull.ts');
   const { getServiceBySlug } = await vite.ssrLoadModule('/src/data/services.ts');
   const { getTestBySlug } = await vite.ssrLoadModule('/src/data/testsData.ts');
   const { getCityBySlug } = await vite.ssrLoadModule('/src/data/citiesData.ts');
   const { getCountryBySlug } = await vite.ssrLoadModule('/src/data/countriesData.ts');
 
-  const { articles } = await vite.ssrLoadModule('/src/data/articles.ts');
+  const { articles } = await vite.ssrLoadModule('/src/data/articlesFull.ts');
   const { services } = await vite.ssrLoadModule('/src/data/services.ts');
   const { testsData } = await vite.ssrLoadModule('/src/data/testsData.ts');
   const { CITIES_DATA } = await vite.ssrLoadModule('/src/data/citiesData.ts');

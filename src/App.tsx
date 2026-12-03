@@ -19,7 +19,7 @@ import { FloatingActions } from './components/FloatingActions';
 import { RouteState } from './types';
 import { applySeo, seoForRoute } from './seo';
 
-// Code-split internal views and heavy data bundles (articles.json, services.json, tests, cities, countries)
+// Code-split internal views and heavy data bundles (services.json, tests, cities, countries)
 const ArticleView = lazy(() =>
   import('./components/ArticleView').then((m) => ({ default: m.ArticleView }))
 );

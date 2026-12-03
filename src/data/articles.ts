@@ -1,19 +1,20 @@
-import rawArticles from './articles.json';
-import { Article } from '../types';
+import type { Article } from '../types';
 
-export const articles: Article[] = rawArticles as Article[];
+/**
+ * بارگذاری تنبل مقاله: هر مقاله فایل JSON مستقل خودش را دارد
+ * (`src/data/articles/<slug>.json`) و فقط هنگام باز شدن همان صفحه
+ * دانلود می‌شود. فهرست متاها در `articlesIndex` می‌ماند.
+ */
+const articleLoaders = import.meta.glob<{ default: Article }>('./articles/*.json');
 
-export function getArticleBySlug(slug: string): Article | undefined {
+export const getArticleLoader = (slug: string) => {
   const normalized = slug.replace(/^\/+|\/+$/g, '');
-  return articles.find(a => a.slug === normalized);
-}
+  return articleLoaders[`./articles/${normalized}.json`];
+};
 
-export function getRelatedArticles(currentSlug: string, count = 3): Article[] {
-  const normalized = currentSlug.replace(/^\/+|\/+$/g, '');
-  const current = getArticleBySlug(normalized);
-  if (!current) return articles.slice(0, count);
-  return articles
-    .filter(a => a.slug !== normalized)
-    .sort((a, b) => (a.category === current.category ? -1 : 1))
-    .slice(0, count);
+export async function loadArticle(slug: string): Promise<Article | undefined> {
+  const loader = getArticleLoader(slug);
+  if (!loader) return undefined;
+  const module = await loader();
+  return module.default;
 }
