@@ -24,7 +24,7 @@ export const ServicesArchiveView: React.FC<ServicesArchiveViewProps> = ({
   }, []);
 
   return (
-    <div className="bg-[#F4F1EC] min-h-screen pb-24">
+    <div className="bg-[#F4F1EC] pb-12 sm:pb-16">
       <InnerPageTopBar
         onBack={onBack}
         backLabel="صفحه اصلی"

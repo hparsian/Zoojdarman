@@ -1,7 +1,35 @@
 import React, { useEffect, useState } from 'react';
 import { ChevronDown, HelpCircle } from 'lucide-react';
-import { getStandaloneSeo } from '../data/standaloneSeoContent';
+import type { StandaloneSeoEntry } from '../data/standaloneSeoContentPart1';
 import { registerFaqSchema } from '../seo';
+
+const PART1_KEYS = new Set([
+  'home',
+  'articles',
+  'services',
+  'tools',
+  'cities',
+  'countries',
+  'videos',
+  'about',
+]);
+
+const seoCache = new Map<string, StandaloneSeoEntry>();
+
+async function loadStandaloneSeo(key: string): Promise<StandaloneSeoEntry | undefined> {
+  const cached = seoCache.get(key);
+  if (cached) return cached;
+
+  if (PART1_KEYS.has(key)) {
+    const mod = await import('../data/standaloneSeoContentPart1');
+    Object.entries(mod.STANDALONE_SEO_PART1).forEach(([k, v]) => seoCache.set(k, v));
+    return mod.STANDALONE_SEO_PART1[key];
+  }
+
+  const mod = await import('../data/standaloneSeoContentPart2');
+  Object.entries(mod.STANDALONE_SEO_PART2).forEach(([k, v]) => seoCache.set(k, v));
+  return mod.STANDALONE_SEO_PART2[key];
+}
 
 interface StandaloneSeoGuideProps {
   routeKey: string;
@@ -14,8 +42,25 @@ export const StandaloneSeoGuide: React.FC<StandaloneSeoGuideProps> = ({
   skipFaqSchema = false,
   maxWidthClass = 'max-w-4xl',
 }) => {
-  const entry = getStandaloneSeo(routeKey);
+  const [entry, setEntry] = useState<StandaloneSeoEntry | undefined>(() => seoCache.get(routeKey));
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  useEffect(() => {
+    let active = true;
+    const hit = seoCache.get(routeKey);
+    if (hit) {
+      setEntry(hit);
+      return;
+    }
+    loadStandaloneSeo(routeKey).then((loaded) => {
+      if (active) {
+        setEntry(loaded);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [routeKey]);
 
   useEffect(() => {
     if (!entry || skipFaqSchema || !entry.faqs || entry.faqs.length === 0) return;

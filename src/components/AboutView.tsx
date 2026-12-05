@@ -30,7 +30,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
   }, []);
 
   return (
-    <div className="bg-[#F4F1EC] min-h-screen pb-24 text-[#292D2A]">
+    <div className="bg-[#F4F1EC] pb-12 sm:pb-16 text-[#292D2A]">
       <InnerPageTopBar
         onBack={onBack}
         backLabel="صفحه اصلی"
@@ -71,7 +71,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
                   decoding="async"
                   className="w-48 h-56 sm:w-52 sm:h-64 object-cover object-top rounded-2xl border border-[#E5E0D8] mx-auto"
                 />
-                <p className="mt-3 text-xs font-semibold text-[#3D5E4E]">
+                <p className="mt-3 text-xs font-semibold text-[#3D5E4E] tabular-nums">
                   پروانه نظام روان‌شناسی: ۱۴۱۴۰۸۳
                 </p>
               </div>
@@ -127,7 +127,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
             <ul className="space-y-3 text-xs sm:text-sm text-[#555650] leading-relaxed">
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-[#3D5E4E] mt-0.5 shrink-0" />
-                <span>
+                <span className="tabular-nums">
                   پروانه رسمی اشتغال تخصصی از سازمان نظام روان‌شناسی و مشاوره ایران (شماره پروانه:
                   ۱۴۱۴۰۸۳)
                 </span>

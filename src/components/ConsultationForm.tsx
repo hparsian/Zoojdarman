@@ -1,19 +1,52 @@
-import React, { useState } from 'react';
-import { Phone, MapPin, Clock, CheckCircle2, Copy, Check, MessageSquare, ExternalLink } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { Phone, MapPin, Clock, CheckCircle2, Copy, Check, MessageSquare, ExternalLink, AlertCircle } from 'lucide-react';
 import { PARENT_CLINIC_LINKS } from '../utils/parentClinicLinks';
+
+function toLatinDigits(value: string): string {
+  return value
+    .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+    .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+}
+
+function validateContactWay(raw: string): string | null {
+  const trimmed = raw.trim();
+  if (!trimmed) {
+    return 'لطفاً شماره موبایل، تلفن، ایمیل یا شناسه تلگرام خود را وارد کنید.';
+  }
+  const normalized = toLatinDigits(trimmed);
+  const compactPhone = normalized.replace(/[\s\-().]/g, '');
+  const isIranMobile = /^(\+98|0098|0)?9\d{9}$/.test(compactPhone);
+  const isIntlOrLandline = /^(\+\d{8,15}|0\d{7,10}|\d{8,15})$/.test(compactPhone);
+  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed);
+  const isTelegram = /^@[a-zA-Z0-9_]{4,32}$/.test(trimmed);
+
+  if (isIranMobile || isIntlOrLandline || isEmail || isTelegram) {
+    return null;
+  }
+  return 'فرمت معتبر نیست؛ شماره تماس معتبر (مثلاً ۰۹۱۲ یا +98)، ایمیل یا آیدی تلگرام (@...) وارد کنید.';
+}
 
 export const ConsultationForm: React.FC = () => {
   const [nameOrAlias, setNameOrAlias] = useState('');
   const [contactWay, setContactWay] = useState('');
+  const [contactError, setContactError] = useState<string | null>(null);
+  const [contactTouched, setContactTouched] = useState(false);
   const [topic, setTopic] = useState('زوج‌درمانی و بهبود گفت‌وگو');
   const [format, setFormat] = useState('آنلاین تصویری');
   const [timeSlot, setTimeSlot] = useState('عصر (۱۶ تا ۲۱)');
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
+  const contactInputRef = useRef<HTMLInputElement | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!contactWay.trim()) return;
+    const err = validateContactWay(contactWay);
+    setContactTouched(true);
+    setContactError(err);
+    if (err) {
+      contactInputRef.current?.focus();
+      return;
+    }
     setSubmitted(true);
   };
 
@@ -112,7 +145,7 @@ export const ConsultationForm: React.FC = () => {
           {/* Privacy-First Minimal Intake Form (7 cols) */}
           <div className="lg:col-span-7 bg-[#F4F1EC] border border-[#E5E0D8] rounded-2xl p-6 sm:p-9">
             {!submitted ? (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} noValidate className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label
@@ -139,15 +172,44 @@ export const ConsultationForm: React.FC = () => {
                       شماره تماس یا راه ارتباطی ترجیحی *
                     </label>
                     <input
+                      ref={contactInputRef}
                       id="intake-contact"
                       type="text"
                       required
                       dir="ltr"
                       value={contactWay}
-                      onChange={(e) => setContactWay(e.target.value)}
-                      placeholder="0912... یا ایمیل"
-                      className="w-full px-4 py-3 rounded-lg bg-[#FCFBF8] border border-[#CFC7BA] focus:border-[#344A42] focus:outline-none text-sm text-[#292D2A] placeholder:text-[#6E6E68] text-left"
+                      aria-invalid={Boolean(contactError)}
+                      aria-describedby={contactError ? 'intake-contact-error' : undefined}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setContactWay(val);
+                        if (contactTouched) {
+                          setContactError(validateContactWay(val));
+                        }
+                      }}
+                      onBlur={() => {
+                        setContactTouched(true);
+                        if (contactWay.trim()) {
+                          setContactError(validateContactWay(contactWay));
+                        }
+                      }}
+                      placeholder="0912... یا @telegram یا ایمیل"
+                      className={`w-full px-4 py-3 rounded-lg bg-[#FCFBF8] border focus:outline-none text-sm text-[#292D2A] placeholder:text-[#6E6E68] text-left transition-colors ${
+                        contactError
+                          ? 'border-[#8C3F30] bg-[#FAF1ED] focus:border-[#8C3F30]'
+                          : 'border-[#CFC7BA] focus:border-[#344A42]'
+                      }`}
                     />
+                    {contactError && (
+                      <p
+                        id="intake-contact-error"
+                        role="alert"
+                        className="mt-1.5 text-[11px] font-medium text-[#8C3F30] flex items-start gap-1.5 leading-relaxed"
+                      >
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                        <span>{contactError}</span>
+                      </p>
+                    )}
                   </div>
                 </div>
 

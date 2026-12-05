@@ -1,10 +1,27 @@
 import { TESTS_EXTRA_CONTENT } from './testsDetailedGuides';
 
+export type LoveLanguageTrait = 'words' | 'quality_time' | 'gifts' | 'acts' | 'touch';
+
+export interface LoveLanguageBreakdownItem {
+  key: LoveLanguageTrait;
+  label: string;
+  pct: number;
+}
+
+export interface TestDiagnosisResult {
+  level: string;
+  color: string;
+  badge: string;
+  summary: string;
+  advice: string[];
+  breakdown?: LoveLanguageBreakdownItem[];
+}
+
 export interface TestQuestion {
   id: number;
   text: string;
   category: string;
-  options: { label: string; score: number }[];
+  options: { label: string; score: number; trait?: LoveLanguageTrait }[];
 }
 
 export interface TestDetailData {
@@ -24,14 +41,37 @@ export interface TestDetailData {
   faqs: { q: string; a: string }[];
   detailedGuideHtml?: string;
   questions: TestQuestion[];
-  getDiagnosis: (scorePercentage: number) => {
-    level: string;
-    color: string;
-    badge: string;
-    summary: string;
-    advice: string[];
-  };
+  getDiagnosis: (scorePercentage: number) => TestDiagnosisResult;
+  getProfileDiagnosis?: (selectedOptionIndices: Record<number, number>) => TestDiagnosisResult;
 }
+
+const LOVE_TRAIT_META: Record<LoveLanguageTrait, { label: string; advice: string; partnerTip: string }> = {
+  words: {
+    label: 'کلمات تأییدبخش و قدردانی',
+    advice: 'ابراز قدردانی مشخص و صادقانه از تلاش‌ها و ویژگی‌های مثبت همسرتان به‌صورت روزانه.',
+    partnerTip: 'با شریک عاطفی خود در میان بگذارید که شنیدن قدردانی و جملات محبت‌آمیز تا چه اندازه به شما امنیت می‌دهد.',
+  },
+  quality_time: {
+    label: 'زمان باکیفیت دونفره',
+    advice: 'تعیین ۲۰ تا ۳۰ دقیقه گفت‌وگوی بدون موبایل و کار در پایان روز برای توجه کامل به یکدیگر.',
+    partnerTip: 'برنامه‌ریزی هفتگی برای یک قرار دونفره ثابت، حتی پیاده‌روی کوتاه بدون حواس‌پرتی.',
+  },
+  gifts: {
+    label: 'هدایا و نشانه‌های یادآوری',
+    advice: 'توجه به نشانه‌های کوچک یادآوری و به یاد داشتن مناسبت‌ها، نه لزوماً هدایای پرهزینه.',
+    partnerTip: 'یادآوری کنید که نشانه‌های کوچک «به یادت بودم» برای شما معنای عاطفی عمیق دارد.',
+  },
+  acts: {
+    label: 'خدمت‌رسانی و همراهی عملی',
+    advice: 'تقسیم داوطلبانه مسئولیت‌های روزمره و کمک عملی هنگام خستگی بدون نیاز به یادآوری.',
+    partnerTip: 'نیازهای عملی خود را شفاف و مشخص بیان کنید تا همسرتان بداند چه کمکی بار شما را سبک‌تر می‌کند.',
+  },
+  touch: {
+    label: 'لمس محبت‌آمیز و نزدیکی فیزیکی',
+    advice: 'گنجاندن تماس‌های گرم غیرکلامی مثل در آغوش گرفتن هنگام ورود، گرفتن دست و نوازش آرام‌بخش.',
+    partnerTip: 'درباره میزان و نوع تماس بدنی آرامش‌بخش با همسرتان صریح و محترمانه گفت‌وگو کنید.',
+  },
+};
 
 const RAW_TESTS_DATA: Record<string, TestDetailData> = {
   enrich: {
@@ -190,7 +230,7 @@ const RAW_TESTS_DATA: Record<string, TestDetailData> = {
       if (scorePercentage >= 80) {
         return {
           level: 'سلامت عالی و پیوند عاطفی مستحکم',
-          color: 'text-emerald-700 bg-emerald-50 border-emerald-200',
+          color: 'text-[#344A42] bg-[#EDF2EE] border-[#D3E0D7]',
           badge: 'رابطه پایدار و شکوفا',
           summary:
             'پیوند شما دارای ذخیره امنیت عاطفی بالایی است. شما مهارت‌های گفتگو، ترمیم تعارض و احترام متقابل را به خوبی به کار می‌گیرید. جهت ارتقای صمیمیت، جلسات غنی‌سازی سالانه پیشنهاد می‌شود.',
@@ -203,7 +243,7 @@ const RAW_TESTS_DATA: Record<string, TestDetailData> = {
       } else if (scorePercentage >= 60) {
         return {
           level: 'پایدار اما نیازمند مراقبت و ترمیم مهارت‌ها',
-          color: 'text-amber-800 bg-amber-50 border-amber-200',
+          color: 'text-[#7C4330] bg-[#FAF1ED] border-[#E8CEC4]',
           badge: 'زنگ هشدار فاصله عاطفی',
           summary:
             'پایه عاطفی رابطه هنوز زنده است، اما در بخش‌هایی مانند نحوه حل تعارض، دخالت اطرافیان یا صمیمیت جنسی دلخوری‌های پنهان وجود دارد. اگر این گره‌ها با زوج‌درمانی باز نشوند، احتمال ورود به طلاق عاطفی در ۲ سال آینده بالاست.',
@@ -216,7 +256,7 @@ const RAW_TESTS_DATA: Record<string, TestDetailData> = {
       } else if (scorePercentage >= 40) {
         return {
           level: 'وضعیت پرخطر: چرخه فرسایشی تعارض یا سردی مزمن',
-          color: 'text-orange-800 bg-orange-50 border-orange-200',
+          color: 'text-[#7C4330] bg-[#FAF1ED] border-[#E8CEC4]',
           badge: 'نیازمند مداخله تخصصی فوری',
           summary:
             'رابطه شما در چرخه منفی «انتقاد - دفاع - کناره‌گیری» به دام افتاده است. امنیت رابطه به شدت آسیب دیده و مکالمات روزمره به سرعت به میدان جنگ یا سکوت سنگین تبدیل می‌شود.',
@@ -229,7 +269,7 @@ const RAW_TESTS_DATA: Record<string, TestDetailData> = {
       } else {
         return {
           level: 'بحران حاد رابطه و طلاق عاطفی پیشرفته',
-          color: 'text-rose-800 bg-rose-50 border-rose-200',
+          color: 'text-[#8C3F30] bg-[#F7ECE9] border-[#E0C2BA]',
           badge: 'وضعیت اضطراری پیوند زناشویی',
           summary:
             'میزان ناامیدی، انباشت کینه و دیوارکشی سکوت در رابطه به حد نهایی رسیده است. این وضعیت بدون حضور متخصص بی‌طرف و مسلط بر ترومای رابطه و طرحواره‌درمانی، خودبه‌خود بهبود نخواهد یافت.',
@@ -375,7 +415,7 @@ const RAW_TESTS_DATA: Record<string, TestDetailData> = {
       if (scorePercentage >= 75) {
         return {
           level: 'ایمن: مکالمات سازنده بدون ۴ ویرانگر گاتمن',
-          color: 'text-emerald-700 bg-emerald-50 border-emerald-200',
+          color: 'text-[#344A42] bg-[#EDF2EE] border-[#D3E0D7]',
           badge: 'احترام متقابل فعال',
           summary:
             'خوشبختانه سموم چهارگانه رابطه (تحقیر، سرزنش، جبهه‌گیری و دیوارکشی) در رابطه شما بسیار اندک است و تلاش‌های ترمیم به ثمر می‌نشیند.',
@@ -387,7 +427,7 @@ const RAW_TESTS_DATA: Record<string, TestDetailData> = {
       } else if (scorePercentage >= 50) {
         return {
           level: 'هشدار جدی: نفوذ تحقیر و حالت تدافعی در مشاجرات',
-          color: 'text-amber-800 bg-amber-50 border-amber-200',
+          color: 'text-[#7C4330] bg-[#FAF1ED] border-[#E8CEC4]',
           badge: 'نیازمند توجه و گفت‌وگوی تخصصی',
           summary:
             'تحقیقات بالینی دکتر گاتمن نشان می‌دهد وجود تحقیر و کنایه پیوند عاطفی را به‌شدت فرسوده می‌کند. رابطه شما در مرحله لغزش به سوی انزوا و قطع ارتباط کلامی قرار دارد.',
@@ -399,7 +439,7 @@ const RAW_TESTS_DATA: Record<string, TestDetailData> = {
       } else {
         return {
           level: 'نیاز فوری به بازسازی حریم احترام و توقف دیوارکشی',
-          color: 'text-rose-800 bg-rose-50 border-rose-200',
+          color: 'text-[#8C3F30] bg-[#F7ECE9] border-[#E0C2BA]',
           badge: 'هشدار فرسایش شدید رابطه',
           summary:
             'دیوارکشی سکوت و انزجار عاطفی فعال است. در این مرحله، فیزیولوژی بدن شما در حضور همسر مدام در حالت جنگ یا گریز (Fight or Flight) قرار دارد.',
@@ -552,7 +592,7 @@ const RAW_TESTS_DATA: Record<string, TestDetailData> = {
       if (scorePercentage >= 70) {
         return {
           level: 'سبک دلبستگی غالب: ایمن و تاب‌آور (Secure)',
-          color: 'text-emerald-700 bg-emerald-50 border-emerald-200',
+          color: 'text-[#344A42] bg-[#EDF2EE] border-[#D3E0D7]',
           badge: 'دلبستگی ایمن',
           summary:
             'شما توانایی بالایی در ایجاد صمیمیت بدون ترس از دست دادن هویت شخصی دارید. در برابر قهر یا فاصله عاطفی، واکنش آرام و سازنده‌ای نشان می‌دهید.',
@@ -564,7 +604,7 @@ const RAW_TESTS_DATA: Record<string, TestDetailData> = {
       } else if (scorePercentage >= 45) {
         return {
           level: 'سبک دلبستگی غالب: اضطرابی - نگران (Anxious/Preoccupied)',
-          color: 'text-amber-800 bg-amber-50 border-amber-200',
+          color: 'text-[#7C4330] bg-[#FAF1ED] border-[#E8CEC4]',
           badge: 'ترس از رهاشدگی و تله تعقیب',
           summary:
             'شما شدیداً نگران میزان علاقه و وفاداری همسر هستید و در غیاب توجه مداوم، احساس طردشدگی و وحشت می‌کنید. این رفتار باعث می‌شود ناخودآگاه با پیام‌های رگباری یا شکایت، همسر را بیشتر به سمت فرار و اجتناب سوق دهید.',
@@ -576,7 +616,7 @@ const RAW_TESTS_DATA: Record<string, TestDetailData> = {
       } else {
         return {
           level: 'سبک دلبستگی غالب: اجتنابی - دوری‌گزین (Avoidant/Dismissive)',
-          color: 'text-purple-800 bg-purple-50 border-purple-200',
+          color: 'text-[#344A42] bg-[#F4F1EC] border-[#CFC7BA]',
           badge: 'ترس از خفگی و استقلال افراطی',
           summary:
             'شما صمیمیت زیاد را تهدیدی برای استقلال خود حس می‌کنید و هنگام بروز تعارض یا گریه همسر، سریعاً خاموش شده و دیوار می‌کشید. این رفتار از زخم‌های گذشته برای محافظت از خود نشأت می‌گیرد.',
@@ -622,10 +662,10 @@ const RAW_TESTS_DATA: Record<string, TestDetailData> = {
         text: 'کدام یک از این رفتارها بیشترین احساس ارزشمندی را به شما منتقل می‌کند؟',
         category: 'زبان عشق',
         options: [
-          { label: 'شنیدن تحسین، کلمات محبت‌آمیز و قدردانی زبانی (کلام تأیید)', score: 4 },
-          { label: 'پیاده‌روی دونفره و گفتگوی عمیق بدون نگاه به گوشی (زمان باکیفیت)', score: 4 },
-          { label: 'آوردن یک هدیه یا یادگاری کوچک بی‌بهانه (دریافت هدایا)', score: 4 },
-          { label: 'وقتی خسته‌ام بدون اینکه بگویم ظرف‌ها یا کاری را انجام دهد (خدمت‌رسانی)', score: 4 },
+          { label: 'شنیدن تحسین، کلمات محبت‌آمیز و قدردانی زبانی (کلام تأیید)', score: 4, trait: 'words' },
+          { label: 'پیاده‌روی دونفره و گفتگوی عمیق بدون نگاه به گوشی (زمان باکیفیت)', score: 4, trait: 'quality_time' },
+          { label: 'آوردن یک هدیه یا یادگاری کوچک بی‌بهانه (دریافت هدایا)', score: 4, trait: 'gifts' },
+          { label: 'وقتی خسته‌ام بدون اینکه بگویم ظرف‌ها یا کاری را انجام دهد (خدمت‌رسانی)', score: 4, trait: 'acts' },
         ],
       },
       {
@@ -633,10 +673,10 @@ const RAW_TESTS_DATA: Record<string, TestDetailData> = {
         text: 'بزرگترین کمبود عاطفی که در رابطه حس می‌کنید معمولاً مربوط به چیست؟',
         category: 'نیاز سرکوب‌شده',
         options: [
-          { label: 'نشنیدن ابراز علاقه و جملات محبت‌آمیز روزانه', score: 3 },
-          { label: 'نداشتن خلوت و تفریح دونفره مشترک', score: 3 },
-          { label: 'بی‌توجهی به مناسبت‌ها و بی‌ذوقی در هدیه دادن', score: 3 },
-          { label: 'کمبود لمس، نوازش، بغل گرفتن و صمیمیت فیزیکی', score: 3 },
+          { label: 'نشنیدن ابراز علاقه و جملات محبت‌آمیز روزانه', score: 3, trait: 'words' },
+          { label: 'نداشتن خلوت و تفریح دونفره مشترک', score: 3, trait: 'quality_time' },
+          { label: 'بی‌توجهی به مناسبت‌ها و بی‌ذوقی در هدیه دادن', score: 3, trait: 'gifts' },
+          { label: 'کمبود لمس، نوازش، بغل گرفتن و صمیمیت فیزیکی', score: 3, trait: 'touch' },
         ],
       },
       {
@@ -644,10 +684,10 @@ const RAW_TESTS_DATA: Record<string, TestDetailData> = {
         text: 'هنگام عذرخواهی، کدام رفتار همسر بیشترین اثر ترمیمی را روی شما دارد؟',
         category: 'ترمیم صمیمیت',
         options: [
-          { label: 'گفتن صادقانه «معذرت می‌خواهم، تو برام مهمی و دوستت دارم»', score: 4 },
-          { label: 'در آغوش گرفتن صمیمانه و نگاه آرام‌بخش', score: 4 },
-          { label: 'انجام دادن کاری عملی برای جبران ناراحتی', score: 4 },
-          { label: 'گذاشتن چند ساعت وقت اختصاصی برای صحبت و دلجویی', score: 4 },
+          { label: 'گفتن صادقانه «معذرت می‌خواهم، تو برام مهمی و دوستت دارم»', score: 4, trait: 'words' },
+          { label: 'در آغوش گرفتن صمیمانه و نگاه آرام‌بخش', score: 4, trait: 'touch' },
+          { label: 'انجام دادن کاری عملی برای جبران ناراحتی', score: 4, trait: 'acts' },
+          { label: 'گذاشتن چند ساعت وقت اختصاصی برای صحبت و دلجویی', score: 4, trait: 'quality_time' },
         ],
       },
       {
@@ -655,10 +695,10 @@ const RAW_TESTS_DATA: Record<string, TestDetailData> = {
         text: 'شما عشق خود را معمولاً چگونه به همسرتان ابراز می‌کنید؟',
         category: 'ابراز عشق',
         options: [
-          { label: 'با زبان و پیام‌های عاشقانه مداوم', score: 4 },
-          { label: 'با ماساژ، بغل کردن و لمس‌های محبت‌آمیز', score: 4 },
-          { label: 'با رسیدگی به کارهای خانه، خرید و آسایش مادی او', score: 4 },
-          { label: 'با غافلگیر کردن با هدایای خاص و یادداشت عاشقانه', score: 4 },
+          { label: 'با زبان و پیام‌های عاشقانه مداوم', score: 4, trait: 'words' },
+          { label: 'با ماساژ، بغل کردن و لمس‌های محبت‌آمیز', score: 4, trait: 'touch' },
+          { label: 'با رسیدگی به کارهای خانه، خرید و آسایش مادی او', score: 4, trait: 'acts' },
+          { label: 'با غافلگیر کردن با هدایای خاص و یادداشت عاشقانه', score: 4, trait: 'gifts' },
         ],
       },
       {
@@ -666,20 +706,81 @@ const RAW_TESTS_DATA: Record<string, TestDetailData> = {
         text: 'کدام رفتار همسرتان شما را عمیقاً سرد و دلزده می‌کند؟',
         category: 'تله‌های ناهماهنگی',
         options: [
-          { label: 'تحقیر کلامی و بددهنی هنگام ناراحتی', score: 2 },
-          { label: 'رد کردن تماس بدنی و پس زدن نوازش', score: 2 },
-          { label: 'بی‌توجهی کامل به وقت‌گذرانی مشترک و فرار از خانه', score: 2 },
-          { label: 'طلبکار بودن و نادیده گرفتن زحمات شبانه‌روزی من', score: 2 },
+          { label: 'تحقیر کلامی و بددهنی هنگام ناراحتی', score: 2, trait: 'words' },
+          { label: 'رد کردن تماس بدنی و پس زدن نوازش', score: 2, trait: 'touch' },
+          { label: 'بی‌توجهی کامل به وقت‌گذرانی مشترک و فرار از خانه', score: 2, trait: 'quality_time' },
+          { label: 'طلبکار بودن و نادیده گرفتن زحمات شبانه‌روزی من', score: 2, trait: 'acts' },
         ],
       },
     ],
-    getDiagnosis: (scorePercentage: number) => {
+    getProfileDiagnosis: (selectedOptionIndices: Record<number, number>) => {
+      const qs = RAW_TESTS_DATA['love-languages'].questions;
+      const allTraits: LoveLanguageTrait[] = ['words', 'quality_time', 'gifts', 'acts', 'touch'];
+      const appearances: Record<LoveLanguageTrait, number> = {
+        words: 0,
+        quality_time: 0,
+        gifts: 0,
+        acts: 0,
+        touch: 0,
+      };
+      const selected: Record<LoveLanguageTrait, number> = {
+        words: 0,
+        quality_time: 0,
+        gifts: 0,
+        acts: 0,
+        touch: 0,
+      };
+
+      qs.forEach((q) => {
+        q.options.forEach((opt) => {
+          if (opt.trait) appearances[opt.trait] += 1;
+        });
+        const chosenIdx = selectedOptionIndices[q.id];
+        const chosenTrait = chosenIdx !== undefined ? q.options[chosenIdx]?.trait : undefined;
+        if (chosenTrait) selected[chosenTrait] += 1;
+      });
+
+      const ratios = allTraits.map((key) => ({
+        key,
+        label: LOVE_TRAIT_META[key].label,
+        raw: appearances[key] > 0 ? selected[key] / appearances[key] : 0,
+      }));
+      const ratioSum = ratios.reduce((acc, item) => acc + item.raw, 0) || 1;
+      const breakdown = ratios
+        .map((item) => ({
+          key: item.key,
+          label: item.label,
+          pct: Math.round((item.raw / ratioSum) * 100),
+        }))
+        .sort((a, b) => b.pct - a.pct);
+
+      const primary = breakdown[0];
+      const secondary = breakdown[1];
+
+      return {
+        level: `زبان عشق اول: ${primary.label}${secondary.pct > 0 ? ` · زبان دوم: ${secondary.label}` : ''}`,
+        color: 'text-[#344A42] bg-[#EDF2EE] border-[#D3E0D7]',
+        badge: `اولین زبان عشق: ${primary.label}`,
+        summary: `بر اساس انتخاب‌های شما، زبان عشق اصلی شما «${primary.label}»${
+          secondary.pct > 0 ? ` و زبان مکمل شما «${secondary.label}»` : ''
+        } است. وقتی شریک عاطفی عشق خود را به این زبان ابراز کند، مخزن عاطفی شما سریع‌تر پر می‌شود و سوءتفاهم‌های فاصله عاطفی کاهش می‌یابد.`,
+        advice: [
+          LOVE_TRAIT_META[primary.key].advice,
+          LOVE_TRAIT_META[primary.key].partnerTip,
+          secondary.pct > 0
+            ? `برای زبان مکمل («${secondary.label}»): ${LOVE_TRAIT_META[secondary.key].advice}`
+            : 'کشف زبان عشق اول و دوم همسرتان و گفت‌وگو درباره نحوه دریافت محبت.',
+        ],
+        breakdown,
+      };
+    },
+    getDiagnosis: (_scorePercentage: number) => {
       return {
         level: 'زبان عشق شناسایی‌شده در رابطه شما',
-        color: 'text-purple-700 bg-purple-50 border-purple-200',
+        color: 'text-[#344A42] bg-[#EDF2EE] border-[#D3E0D7]',
         badge: 'شناخت مخزن عشق',
         summary:
-          'پاسخ‌های شما نشان می‌دهد که صمیمیت عاطفی شما پیوند تنگاتنگی با حس قدردانی کلامی و اختصاص زمان باکیفیت دونفره دارد. در صورتی که این نیازها با سکوت یا بی‌توجهی پاسخ داده شوند، مخزن عشق شما خالی شده و به فاصله زناشویی منجر می‌گردد.',
+          'پاسخ‌های شما نشان می‌دهد که صمیمیت عاطفی شما پیوند تنگاتنگی با زبان عاطفی غالب و اختصاص توجه هدفمند دونفره دارد. با تطبیق زبان محبت زوجین، سوءتفاهم‌های روزمره به سرعت کاهش می‌یابد.',
         advice: [
           'کشف زبان عشق اول و دوم همسرتان و صحبت کردن با آن زبان روزانه.',
           'تمرین ۵ دقیقه ابراز قدردانی خالصانه قبل از خواب.',
@@ -820,7 +921,7 @@ const RAW_TESTS_DATA: Record<string, TestDetailData> = {
       if (scorePercentage < 40) {
         return {
           level: 'شوک حاد ترومای خیانت (مداخله اورژانسی)',
-          color: 'text-red-700 bg-red-50 border-red-200',
+          color: 'text-[#8C3F30] bg-[#F7ECE9] border-[#E0C2BA]',
           badge: 'نیازمند تثبیت فوری',
           summary:
             'نتایج نشان‌دهنده طغیان شدید تروما، افکار هجوم‌آورنده فرساینده و ناامنی عمیق در رابطه است. در این مرحله نباید تصمیم قطعی برای طلاق یا ماندن بگیرید و ادامه بحث‌های فرسایشی شبانه تنها زخم‌ها را عمیق‌تر می‌کند. اولویت نخست، تثبیت روانی شما و مداخله سریع زوج‌درمانگر است.',
@@ -834,7 +935,7 @@ const RAW_TESTS_DATA: Record<string, TestDetailData> = {
       if (scorePercentage < 75) {
         return {
           level: 'بحران بی‌اعتمادی فعال؛ امکان‌پذیری ترمیم با مداخله تخصصی',
-          color: 'text-amber-700 bg-amber-50 border-amber-200',
+          color: 'text-[#7C4330] bg-[#FAF1ED] border-[#E8CEC4]',
           badge: 'پتانسیل بالای ترمیم',
           summary:
             'رابطه شما در میانه بحران قرار دارد اما نشانه‌های روشنی از درک اشتباه و پتانسیل جبران وجود دارد. آسیب جدی است اما اگر همسرتان شفافیت کامل را بپذیرد و شما مهارت پردازش خشم بدون تخریب را بیاموزید، این رابطه نجات‌یافتنی است.',
@@ -847,7 +948,7 @@ const RAW_TESTS_DATA: Record<string, TestDetailData> = {
       }
       return {
         level: 'آمادگی بالا برای بازسازی پایدار پیوند زناشویی',
-        color: 'text-emerald-700 bg-emerald-50 border-emerald-200',
+        color: 'text-[#344A42] bg-[#EDF2EE] border-[#D3E0D7]',
         badge: 'مسیر سبز بازسازی',
         summary:
           'با وجود تجربه تلخ خیانت، نشانه‌های ارزشمندی از مسئولیت‌پذیری، صداقت، قطع ارتباط با نفر سوم و احترام در رابطه شما دیده می‌شود. شما در موقعیت مناسبی برای ورود به فاز ۳ زوج‌درمانی (احیای دلبستگی امن و صمیمیت عمیق‌تر از قبل) قرار دارید.',
@@ -991,7 +1092,7 @@ const RAW_TESTS_DATA: Record<string, TestDetailData> = {
       if (scorePercentage < 45) {
         return {
           level: 'هشدارهای جدی و ریسک بالای تعارض در ازدواج (رد فلگ‌های فعال)',
-          color: 'text-red-700 bg-red-50 border-red-200',
+          color: 'text-[#8C3F30] bg-[#F7ECE9] border-[#E0C2BA]',
           badge: 'نیازمند تامل و بازنگری',
           summary:
             'پاسخ‌های شما نشان‌دهنده ناهمخوانی‌های بنیادین در سبک حل تعارض، عدم استقلال از خانواده یا وجود رد فلگ‌های رفتاری است. ازدواج در این شرایط بدون انجام مشاوره بالینی عمیق و آزمون‌های شخصیتی (مثل MMPI یا میلون)، با ریسک بسیار بالای طلاق در سال‌های ابتدایی همراه خواهد بود.',
@@ -1005,7 +1106,7 @@ const RAW_TESTS_DATA: Record<string, TestDetailData> = {
       if (scorePercentage < 75) {
         return {
           level: 'تناسب متوسط؛ نیازمند شفاف‌سازی انتظارات و مهارت‌آموزی',
-          color: 'text-amber-700 bg-amber-50 border-amber-200',
+          color: 'text-[#7C4330] bg-[#FAF1ED] border-[#E8CEC4]',
           badge: 'قابل ارتقا با مشاوره',
           summary:
             'پیوند شما دارای پتانسیل‌های مثبت است اما ابهاماتی در حوزه مسائل مالی، مرزبندی با خانواده‌ها یا بیان نیازها وجود دارد که نیازمند فرمول‌بندی شفاف است. این چالش‌ها با چند جلسه مشاوره پیش از ازدواج قابل پیشگیری و مهار هستند.',
@@ -1018,7 +1119,7 @@ const RAW_TESTS_DATA: Record<string, TestDetailData> = {
       }
       return {
         level: 'آمادگی بالا و تناسب چشمگیر برای ورود به زندگی مشترک',
-        color: 'text-emerald-700 bg-emerald-50 border-emerald-200',
+        color: 'text-[#344A42] bg-[#EDF2EE] border-[#D3E0D7]',
         badge: 'آمادگی سبز و تحسین‌برانگیز',
         summary:
           'پاسخ‌های شما بازتابی از بلوغ فکری، شفافیت، احترام متقابل و استقلال عاطفی طرفین است. ارکان زیربنایی این رابطه محکم است و ورود به زندگی مشترک با این سطح از تفاهم، پایه‌گذار یک ازدواج پایدار و آرامش‌بخش خواهد بود.',

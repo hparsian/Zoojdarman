@@ -1,8 +1,9 @@
-import React, { useId } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import { ZoojdarmanWordmark } from './BrandMark';
 
 interface PageLoaderProps {
   visible?: boolean;
+  delayMs?: number;
   label?: string;
 }
 
@@ -14,11 +15,26 @@ const HEART_PATH =
  */
 export const PageLoader: React.FC<PageLoaderProps> = ({
   visible = true,
+  delayMs = 0,
   label = 'در حال آماده‌سازی صفحه...',
 }) => {
   const gradientId = useId();
+  const [shown, setShown] = useState(delayMs === 0);
 
-  if (!visible) return null;
+  useEffect(() => {
+    if (!visible) {
+      setShown(false);
+      return;
+    }
+    if (delayMs === 0) {
+      setShown(true);
+      return;
+    }
+    const timer = window.setTimeout(() => setShown(true), delayMs);
+    return () => window.clearTimeout(timer);
+  }, [visible, delayMs]);
+
+  if (!visible || !shown) return null;
 
   return (
     <div

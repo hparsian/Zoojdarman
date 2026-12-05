@@ -36,6 +36,7 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
   const test = getTestBySlug(testSlug);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
+  const [selectedOptionIndices, setSelectedOptionIndices] = useState<Record<number, number>>({});
   const [testCompleted, setTestCompleted] = useState(false);
   const [copiedResult, setCopiedResult] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
@@ -44,6 +45,7 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setCurrentQuestionIndex(0);
     setSelectedAnswers({});
+    setSelectedOptionIndices({});
     setTestCompleted(false);
     setCopiedResult(false);
   }, [testSlug]);
@@ -55,31 +57,44 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
 
   if (!test) {
     return (
-      <div className="min-h-screen bg-[#F4F1EC] flex flex-col items-center justify-center p-6 text-center">
-        <AlertCircle className="w-14 h-14 text-[#344A42] mb-4" />
-        <h1 className="text-2xl font-extrabold text-[#292D2A] mb-2">آزمون مورد نظر یافت نشد</h1>
-        <p className="text-sm text-[#555650] mb-6">
-          آدرس آزمون تغییر کرده یا به صفحه دیگری منتقل شده است.
-        </p>
-        <button
-          type="button"
-          onClick={onBack}
-          className="px-6 py-3 bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] rounded-lg font-semibold text-xs cursor-pointer"
-        >
-          مشاهده سایر خودسنجی‌های رابطه
-        </button>
+      <div className="bg-[#F4F1EC] pb-16">
+        <InnerPageTopBar
+          onBack={onBack}
+          backLabel="سامانه خودسنجی‌ها"
+          onNavigateContact={onNavigateContact}
+          maxWidthClass="max-w-4xl"
+        />
+        <div className="min-h-[60vh] flex flex-col items-center justify-center p-6 text-center">
+          <AlertCircle className="w-14 h-14 text-[#344A42] mb-4" />
+          <h1 className="text-2xl font-extrabold text-[#292D2A] mb-2">آزمون مورد نظر یافت نشد</h1>
+          <p className="text-sm text-[#555650] mb-6">
+            آدرس آزمون تغییر کرده یا به صفحه دیگری منتقل شده است.
+          </p>
+          <button
+            type="button"
+            onClick={onBack}
+            className="px-6 py-3 bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] rounded-lg font-semibold text-xs cursor-pointer"
+          >
+            مشاهده سایر خودسنجی‌های رابطه
+          </button>
+        </div>
       </div>
     );
   }
 
   const currentQuestion = test.questions[currentQuestionIndex];
 
-  const handleSelectOption = (score: number) => {
+  const handleSelectOption = (score: number, optionIndex: number) => {
     const updated = {
       ...selectedAnswers,
       [currentQuestion.id]: score,
     };
+    const updatedIndices = {
+      ...selectedOptionIndices,
+      [currentQuestion.id]: optionIndex,
+    };
     setSelectedAnswers(updated);
+    setSelectedOptionIndices(updatedIndices);
 
     if (currentQuestionIndex < test.questions.length - 1) {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
@@ -91,6 +106,7 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
   const handleReset = () => {
     setCurrentQuestionIndex(0);
     setSelectedAnswers({});
+    setSelectedOptionIndices({});
     setTestCompleted(false);
     setCopiedResult(false);
   };
@@ -98,9 +114,13 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
   const totalScore = Object.values(selectedAnswers).reduce((a, b) => a + b, 0);
   const maxPossible = test.questions.length * 4;
   const scorePercentage = Math.round((totalScore / maxPossible) * 100);
-  const diagnosis = test.getDiagnosis(scorePercentage);
+  const diagnosis = test.getProfileDiagnosis
+    ? test.getProfileDiagnosis(selectedOptionIndices)
+    : test.getDiagnosis(scorePercentage);
 
-  const shareText = `خلاصه خودسنجی «${test.title}»:\nشاخص: ${scorePercentage} از ۱۰۰ (${diagnosis.level})\nتوضیح آموزشی: ${diagnosis.summary}\nلینک: https://zoojdarman.ir/tests/${test.slug}`;
+  const shareText = diagnosis.breakdown
+    ? `خلاصه خودسنجی «${test.title}»:\n${diagnosis.level}\nتوضیح آموزشی: ${diagnosis.summary}\nلینک: https://zoojdarman.ir/tests/${test.slug}`
+    : `خلاصه خودسنجی «${test.title}»:\nشاخص: ${scorePercentage} از ۱۰۰ (${diagnosis.level})\nتوضیح آموزشی: ${diagnosis.summary}\nلینک: https://zoojdarman.ir/tests/${test.slug}`;
 
   const copyToClipboard = () => {
     navigator.clipboard?.writeText(shareText);
@@ -111,7 +131,7 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
   const otherTests = Object.values(testsData).filter((t) => t.id !== test.id);
 
   return (
-    <div className="bg-[#F4F1EC] min-h-screen pb-24">
+    <div className="bg-[#F4F1EC] pb-12 sm:pb-16">
       <InnerPageTopBar
         onBack={onBack}
         backLabel="سامانه خودسنجی‌ها"
@@ -152,7 +172,7 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
         <div className="bg-[#FCFBF8] rounded-2xl p-6 sm:p-9 border border-[#E5E0D8] mb-8">
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-medium text-[#3D5E4E] mb-3">
             <span>{test.badge}</span>
-            <span className="flex items-center gap-1.5 text-[#555650]">
+            <span className="flex items-center gap-1.5 text-[#555650] tabular-nums">
               <Clock className="w-3.5 h-3.5" />
               <span>
                 {test.questionsCount} پرسش · {test.timeEstimate}
@@ -183,7 +203,7 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
             <div>
               <div className="flex items-center justify-between mb-5 pb-4 border-b border-[#E5E0D8]">
                 <div>
-                  <span className="text-xs font-semibold text-[#3D5E4E] block mb-1">
+                  <span className="text-xs font-semibold text-[#3D5E4E] block mb-1 tabular-nums">
                     پرسش {currentQuestionIndex + 1} از {test.questions.length}
                   </span>
                   <h2 className="text-base sm:text-lg font-bold text-[#292D2A]">
@@ -193,7 +213,7 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
 
                 <div className="text-left">
                   <span className="text-xs text-[#6E6E68] block">پیشرفت</span>
-                  <span className="text-sm font-bold text-[#344A42]" dir="ltr">
+                  <span className="text-sm font-bold text-[#344A42] tabular-nums" dir="ltr">
                     {Math.round(((currentQuestionIndex + 1) / test.questions.length) * 100)}%
                   </span>
                 </div>
@@ -218,17 +238,39 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
               </div>
 
               <div className="flex flex-col gap-3 mb-8">
-                {currentQuestion.options.map((opt, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => handleSelectOption(opt.score)}
-                    className="w-full p-4 sm:p-5 rounded-xl bg-[#F4F1EC] hover:bg-[#EDF2EE] text-right text-xs sm:text-sm font-semibold text-[#292D2A] border border-[#E5E0D8] hover:border-[#8FAE9B] transition-colors flex items-center justify-between group cursor-pointer"
-                  >
-                    <span className="flex-1">{opt.label}</span>
-                    <span className="w-5 h-5 rounded-full border border-[#CFC7BA] group-hover:border-[#344A42] shrink-0 mr-3" />
-                  </button>
-                ))}
+                {currentQuestion.options.map((opt, idx) => {
+                  const isOptionSelected = selectedOptionIndices[currentQuestion.id] === idx;
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      aria-pressed={isOptionSelected}
+                      onClick={() => handleSelectOption(opt.score, idx)}
+                      className={`w-full p-4 sm:p-5 rounded-xl text-right text-xs sm:text-sm font-semibold text-[#292D2A] border transition-colors flex items-center justify-between group cursor-pointer ${
+                        isOptionSelected
+                          ? 'bg-[#EDF2EE] border-[#344A42] ring-1 ring-[#344A42]'
+                          : 'bg-[#F4F1EC] hover:bg-[#EDF2EE] border-[#E5E0D8] hover:border-[#8FAE9B]'
+                      }`}
+                    >
+                      <span className="flex-1">{opt.label}</span>
+                      <span
+                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mr-3 transition-colors ${
+                          isOptionSelected
+                            ? 'border-[#344A42]'
+                            : 'border-[#CFC7BA] group-hover:border-[#344A42]'
+                        }`}
+                      >
+                        <span
+                          className={`w-2 h-2 rounded-full transition-colors ${
+                            isOptionSelected
+                              ? 'bg-[#344A42]'
+                              : 'bg-transparent group-hover:bg-[#344A42]'
+                          }`}
+                        />
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
 
               <div className="flex items-center justify-between text-xs text-[#6E6E68] pt-4 border-t border-[#E5E0D8]">
@@ -259,15 +301,44 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
                   {test.title}
                 </h3>
 
-                <div className="inline-flex flex-col items-center justify-center p-6 rounded-2xl bg-[#F4F1EC] border border-[#E5E0D8] mb-4">
-                  <span className="text-xs text-[#555650] font-semibold mb-1">شاخص تجمیعی</span>
-                  <div className="text-4xl font-extrabold text-[#344A42]" dir="ltr">
-                    {scorePercentage} <span className="text-xl font-semibold text-[#6E6E68]">/ ۱۰۰</span>
+                {diagnosis.breakdown ? (
+                  <div className="max-w-lg mx-auto bg-[#F4F1EC] border border-[#E5E0D8] rounded-2xl p-5 sm:p-6 mb-5 text-right space-y-3">
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="text-xs font-semibold text-[#555650]">توزیع زبان‌های عشق شما</span>
+                      <span className={`inline-block px-3 py-1 rounded-lg text-xs font-bold border ${diagnosis.color}`}>
+                        {diagnosis.badge}
+                      </span>
+                    </div>
+                    {diagnosis.breakdown.map((item, idx) => (
+                      <div key={item.key} className="space-y-1">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className={idx === 0 ? 'font-bold text-[#344A42]' : 'font-medium text-[#292D2A]'}>
+                            {item.label}
+                          </span>
+                          <span className="font-bold text-[#344A42] tabular-nums" dir="ltr">
+                            {item.pct}%
+                          </span>
+                        </div>
+                        <div className="w-full h-2 rounded-full bg-[#E5E0D8] overflow-hidden">
+                          <div
+                            className={`h-full rounded-full ${idx === 0 ? 'bg-[#344A42]' : 'bg-[#8FAE9B]'}`}
+                            style={{ width: `${Math.max(item.pct, 4)}%` }}
+                          />
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                  <span className="text-xs font-bold text-[#3D5E4E] mt-2">
-                    {diagnosis.badge}
-                  </span>
-                </div>
+                ) : (
+                  <div className="inline-flex flex-col items-center justify-center p-6 rounded-2xl bg-[#F4F1EC] border border-[#E5E0D8] mb-4">
+                    <span className="text-xs text-[#555650] font-semibold mb-1">شاخص تجمیعی</span>
+                    <div className="text-4xl font-extrabold text-[#344A42] tabular-nums" dir="ltr">
+                      {scorePercentage} <span className="text-xl font-semibold text-[#6E6E68]">/ ۱۰۰</span>
+                    </div>
+                    <span className={`inline-block px-3.5 py-1 rounded-lg text-xs font-bold mt-2 border ${diagnosis.color}`}>
+                      {diagnosis.badge}
+                    </span>
+                  </div>
+                )}
 
                 <h4 className="text-base sm:text-lg font-bold text-[#292D2A] max-w-xl mx-auto">
                   {diagnosis.level}

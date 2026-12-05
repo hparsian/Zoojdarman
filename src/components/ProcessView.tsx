@@ -67,7 +67,7 @@ export const ProcessView: React.FC<ProcessViewProps> = ({
   ];
 
   return (
-    <div className="bg-[#F4F1EC] min-h-screen pb-24 text-[#292D2A]">
+    <div className="bg-[#F4F1EC] pb-12 sm:pb-16 text-[#292D2A]">
       <InnerPageTopBar
         onBack={onBack}
         backLabel="صفحه اصلی"
@@ -112,7 +112,7 @@ export const ProcessView: React.FC<ProcessViewProps> = ({
               key={s.num}
               className="bg-[#FCFBF8] rounded-2xl p-6 sm:p-8 border border-[#E5E0D8]"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4 tabular-nums">
                 <span className="text-2xl sm:text-3xl font-extrabold text-[#344A42]/35 font-mono" dir="ltr">
                   {s.num}
                 </span>

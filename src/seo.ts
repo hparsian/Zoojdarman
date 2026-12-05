@@ -1,8 +1,8 @@
-import { getArticleMetaBySlug } from './data/articlesMeta';
-import { getServiceMetaBySlug } from './data/servicesMeta';
+import { articlesMeta, getArticleMetaBySlug } from './data/articlesMeta';
+import { getServiceMetaBySlug, servicesMeta } from './data/servicesMeta';
 import { getTestMetaBySlug } from './data/testsMeta';
-import { getCityMetaBySlug } from './data/citiesMeta';
-import { getCountryMetaBySlug } from './data/countriesMeta';
+import { CITIES_META, getCityMetaBySlug } from './data/citiesMeta';
+import { COUNTRIES_META, getCountryMetaBySlug } from './data/countriesMeta';
 import { VIDEOS_DATA } from './data/videosData';
 import type { FaqItem, RouteState } from './types';
 
@@ -49,6 +49,10 @@ export interface SeoPage {
   image?: string;
   ogType?: 'website' | 'article';
   robots?: string;
+  skipCanonical?: boolean;
+  webPageType?: string | string[];
+  mainEntity?: Record<string, unknown>;
+  webPageExtras?: Record<string, unknown>;
   breadcrumb?: SeoBreadcrumbItem[];
   /** گره‌های اضافی JSON-LD (Article، Service، Quiz و…) */
   jsonLd?: Record<string, unknown>[];
@@ -81,6 +85,10 @@ function upsertLink(rel: string, href: string): void {
     document.head.appendChild(el);
   }
   el.setAttribute('href', href);
+}
+
+function removeLink(rel: string): void {
+  document.head.querySelector(`link[rel="${rel}"]`)?.remove();
 }
 
 /** یک گره JSON-LD با شناسه مشخص را در <head> قرار می‌دهد یا جایگزین می‌کند */
@@ -129,7 +137,7 @@ export function faqPageNode(faqs: FaqItem[], pageUrl: string): Record<string, un
 
 function webPageNode(page: SeoPage, url: string, image: string): Record<string, unknown> {
   return {
-    '@type': 'WebPage',
+    '@type': page.webPageType ?? 'WebPage',
     '@id': `${url}#webpage`,
     url,
     name: page.title,
@@ -137,7 +145,12 @@ function webPageNode(page: SeoPage, url: string, image: string): Record<string, 
     inLanguage: 'fa-IR',
     isPartOf: { '@id': WEBSITE_ID },
     about: { '@id': THERAPIST_ID },
-    primaryImageOfPage: image,
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: image,
+    },
+    ...(page.mainEntity ? { mainEntity: page.mainEntity } : {}),
+    ...(page.webPageExtras ?? {}),
   };
 }
 
@@ -166,6 +179,7 @@ function notFoundSeo(): SeoPage {
       'این صفحه وجود ندارد یا آدرس آن تغییر کرده است. از صفحه اصلی، بانک مقالات یا ابزارهای خودسنجی رابطه بازدید کنید.',
     path,
     robots: NOT_FOUND_ROBOTS,
+    skipCanonical: true,
     breadcrumb: [{ name: 'صفحه اصلی', path: '/' }, { name: 'صفحه یافت نشد' }],
   };
 }
@@ -182,7 +196,11 @@ export function applySeo(page: SeoPage): void {
 
   upsertMeta('name', 'description', page.description);
   upsertMeta('name', 'robots', page.robots ?? DEFAULT_ROBOTS);
-  upsertLink('canonical', url);
+  if (page.skipCanonical) {
+    removeLink('canonical');
+  } else {
+    upsertLink('canonical', url);
+  }
 
   // Open Graph / WhatsApp & Instagram preview
   upsertMeta('property', 'og:title', page.title);
@@ -312,7 +330,7 @@ function articleSchema(slug: string, url: string): Record<string, unknown>[] {
       description: article.description,
       image: absoluteUrl(DEFAULT_IMAGE),
       inLanguage: 'fa-IR',
-      mainEntityOfPage: { '@id': url },
+      mainEntityOfPage: { '@id': `${url}#webpage` },
       datePublished: dateModified,
       dateModified,
       wordCount: article.wordCount,
@@ -486,7 +504,7 @@ function parentClinicNode(): Record<string, unknown> {
 
 function therapistEntityNode(): Record<string, unknown> {
   return {
-    '@type': 'Psychologist',
+    '@type': 'Person',
     '@id': THERAPIST_ID,
     name: 'مهناز خوینی',
     alternateName: ['Mahnaz Khoini'],
@@ -575,7 +593,7 @@ function therapistEntityNode(): Record<string, unknown> {
       'https://www.aparat.com/Mahnaz.khoini_psychology',
       'https://youtube.com/@mahnaz.khoini',
     ],
-    hasMap: GOOGLE_MAPS_URL,
+    workLocation: { '@id': CLINIC_ID },
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'منطقه ۲، پونک، کلینیک تخصصی پیوند امن',
@@ -762,49 +780,46 @@ function homeJsonLdSchema(url: string): Record<string, unknown>[] {
   ];
 }
 
-function videosJsonLdSchema(url: string): Record<string, unknown>[] {
-  return [
-    {
-      '@type': 'CollectionPage',
-      '@id': `${url}#collection`,
-      name: 'ویدیوهای آموزشی و کارگاه‌های روان‌شناسی مهناز خوینی',
-      url,
-      inLanguage: 'fa-IR',
-      mainEntity: {
-        '@type': 'ItemList',
-        itemListElement: VIDEOS_DATA.map((v, idx) => ({
-          '@type': 'ListItem',
-          position: idx + 1,
-          item: {
-            '@type': 'VideoObject',
-            '@id': `${url}#video-${v.id}`,
-            name: v.title,
-            description: v.description,
-            thumbnailUrl: [absoluteUrl(v.thumbnail)],
-            uploadDate: '2026-10-01T10:00:00+03:30',
-            contentUrl: v.youtubeUrl,
-            embedUrl: v.youtubeEmbedUrl,
-            inLanguage: 'fa-IR',
-            author: { '@id': THERAPIST_ID },
-            publisher: { '@id': `${SITE_URL}/#clinic` },
-          },
-        })),
+function videosMainEntity(url: string): Record<string, unknown> {
+  return {
+    '@type': 'ItemList',
+    itemListElement: VIDEOS_DATA.map((v, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      item: {
+        '@type': 'VideoObject',
+        '@id': `${url}#video-${v.id}`,
+        name: v.title,
+        description: v.description,
+        thumbnailUrl: [absoluteUrl(v.thumbnail)],
+        uploadDate: '2026-10-01T10:00:00+03:30',
+        contentUrl: v.youtubeUrl,
+        embedUrl: v.youtubeEmbedUrl,
+        inLanguage: 'fa-IR',
+        author: { '@id': THERAPIST_ID },
+        publisher: { '@id': CLINIC_ID },
       },
-    },
-  ];
+    })),
+  };
 }
 
 export function seoForRoute(route: RouteState): SeoPage {
   switch (route.type) {
-    case 'videos':
+    case 'videos': {
+      const url = absoluteUrl('/videos');
       return {
         title: 'ویدیوهای آموزشی و برنامه‌های آپارات و یوتیوب | مهناز خوینی',
         description:
           'مشاهده کارگاه‌ها و فیلم‌های آموزشی زوج‌درمانی، مشاوره خیانت، درمان طلاق عاطفی و مهارت‌های ارتباطی مهناز خوینی در آپارات و یوتیوب.',
         path: '/videos',
+        webPageType: 'CollectionPage',
+        mainEntity: videosMainEntity(url),
+        webPageExtras: {
+          name: 'ویدیوهای آموزشی و کارگاه‌های روان‌شناسی مهناز خوینی',
+        },
         breadcrumb: [{ name: 'صفحه اصلی', path: '/' }, { name: 'ویدیوهای آموزشی و رسانه' }],
-        jsonLd: videosJsonLdSchema(absoluteUrl('/videos')),
       };
+    }
 
     case 'home': {
       const path = '/';
@@ -843,6 +858,17 @@ export function seoForRoute(route: RouteState): SeoPage {
         description:
           '۶۳ مقاله تخصصی زوج درمان، خیانت، طلاق عاطفی، سردی رابطه و حل تعارض با رویکردهای شناختی-رفتاری (CBCT)، طرحواره‌درمانی و گاتمن؛ مطالعه رایگان و جستجوی موضوعی.',
         path: '/articles',
+        webPageType: 'CollectionPage',
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: articlesMeta.length,
+          itemListElement: articlesMeta.map((a, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            url: absoluteUrl(`/articles/${a.slug}`),
+            name: a.h1 || a.title,
+          })),
+        },
         breadcrumb: [{ name: 'صفحه اصلی', path: '/' }, { name: 'مقالات و راهنما' }],
       };
 
@@ -869,6 +895,17 @@ export function seoForRoute(route: RouteState): SeoPage {
         description:
           '۶ خدمت تخصصی زوج درمان شناختی-رفتاری (CBCT)، مشاوره خیانت، طلاق آگاهانه، پیش از ازدواج، الگوهای رابطه و مشاوره آنلاین با مهناز خوینی.',
         path: '/services',
+        webPageType: 'CollectionPage',
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: servicesMeta.length,
+          itemListElement: servicesMeta.map((s, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            url: absoluteUrl(`/services/${s.slug}`),
+            name: s.h1 || s.title,
+          })),
+        },
         breadcrumb: [{ name: 'صفحه اصلی', path: '/' }, { name: 'خدمات تخصصی' }],
       };
 
@@ -923,19 +960,10 @@ export function seoForRoute(route: RouteState): SeoPage {
         description:
           'مهناز خوینی، کارشناس ارشد روان‌شناسی بالینی (پروانه ۱۴۱۴۰۸۳)، مسئول فنی کلینیک پیوند امن و زوج‌درمانگر رویکرد شناختی-رفتاری (CBCT)؛ رزرو مشاوره حضوری تهران و آنلاین.',
         path: '/about',
+        webPageType: 'ProfilePage',
+        mainEntity: therapistEntityNode(),
         breadcrumb: [{ name: 'صفحه اصلی', path: '/' }, { name: 'درباره مهناز خوینی' }],
-        jsonLd: [
-          {
-            '@type': 'ProfilePage',
-            '@id': `${absoluteUrl('/about')}#profile`,
-            url: absoluteUrl('/about'),
-            inLanguage: 'fa-IR',
-            mainEntity: { '@id': THERAPIST_ID },
-          },
-          therapistEntityNode(),
-          clinicEntityNode(),
-          parentClinicNode(),
-        ],
+        jsonLd: [clinicEntityNode(), parentClinicNode()],
       };
 
     case 'process':
@@ -962,19 +990,10 @@ export function seoForRoute(route: RouteState): SeoPage {
         description:
           'رزرو وقت حضوری در تهران و مشاوره آنلاین سراسر جهان؛ آدرس کلینیک پیوند امن، ساعات کاری، تماس مستقیم و هماهنگی نوبت.',
         path: '/contact',
+        webPageType: 'ContactPage',
+        mainEntity: { '@id': CLINIC_ID },
         breadcrumb: [{ name: 'صفحه اصلی', path: '/' }, { name: 'تماس و نوبت‌دهی' }],
-        jsonLd: [
-          {
-            '@type': 'ContactPage',
-            '@id': `${absoluteUrl('/contact')}#contact`,
-            url: absoluteUrl('/contact'),
-            inLanguage: 'fa-IR',
-            mainEntity: { '@id': CLINIC_ID },
-          },
-          clinicEntityNode(),
-          therapistEntityNode(),
-          parentClinicNode(),
-        ],
+        jsonLd: [clinicEntityNode(), therapistEntityNode(), parentClinicNode()],
       };
 
     case 'bestTherapist': {
@@ -984,27 +1003,18 @@ export function seoForRoute(route: RouteState): SeoPage {
         description:
           'راهنمای انتخاب زوج درمانگر خوب در تهران و آنلاین؛ پروانه رسمی ۱۴۱۴۰۸۳ نظام روانشناسی، رویکردهای شناختی-رفتاری (CBCT) و گاتمن و کلینیک منطقه ۲ تهران.',
         path,
+        webPageType: 'MedicalWebPage',
+        webPageExtras: {
+          name: 'راهنمای انتخاب زوج درمانگر خوب در تهران و آنلاین',
+          author: { '@id': THERAPIST_ID },
+          reviewedBy: { '@id': THERAPIST_ID },
+          publisher: { '@id': CLINIC_ID },
+        },
         breadcrumb: [
           { name: 'صفحه اصلی', path: '/' },
           { name: 'راهنمای انتخاب زوج درمانگر' },
         ],
-        jsonLd: [
-          {
-            '@type': 'MedicalWebPage',
-            '@id': `${absoluteUrl(path)}#webpage`,
-            name: 'راهنمای انتخاب زوج درمانگر خوب در تهران و آنلاین',
-            description:
-              'راهنمای انتخاب زوج درمانگر در تهران و آنلاین؛ پروانه رسمی ۱۴۱۴۰۸۳ نظام روانشناسی، رویکرد تخصصی شناختی-رفتاری (CBCT) و مشاوره آنلاین با مهناز خوینی.',
-            url: absoluteUrl(path),
-            inLanguage: 'fa-IR',
-            about: { '@id': THERAPIST_ID },
-            author: { '@id': THERAPIST_ID },
-            reviewedBy: { '@id': THERAPIST_ID },
-            publisher: { '@id': CLINIC_ID },
-          },
-          therapistEntityNode(),
-          clinicEntityNode(),
-        ],
+        jsonLd: [therapistEntityNode(), clinicEntityNode()],
       };
     }
 
@@ -1014,19 +1024,12 @@ export function seoForRoute(route: RouteState): SeoPage {
         description:
           'تعهد مرکز تخصصی زوج درمان مهناز خوینی به محرمانگی جلسات بالینی، حفظ داده‌های مراجعان و تطابق با موازین سازمان نظام روان‌شناسی و مشاوره.',
         path: '/privacy-policy',
+        webPageExtras: {
+          name: 'منشور محرمانگی بالینی و حریم خصوصی کلینیک پیوند امن',
+          publisher: { '@id': CLINIC_ID },
+        },
         breadcrumb: [{ name: 'صفحه اصلی', path: '/' }, { name: 'حریم خصوصی' }],
-        jsonLd: [
-          {
-            '@type': 'WebPage',
-            '@id': `${absoluteUrl('/privacy-policy')}#privacy`,
-            name: 'منشور محرمانگی بالینی و حریم خصوصی کلینیک پیوند امن',
-            url: absoluteUrl('/privacy-policy'),
-            inLanguage: 'fa-IR',
-            publisher: { '@id': CLINIC_ID },
-            about: { '@id': THERAPIST_ID },
-          },
-          clinicEntityNode(),
-        ],
+        jsonLd: [clinicEntityNode()],
       };
 
     case 'city': {
@@ -1075,6 +1078,17 @@ export function seoForRoute(route: RouteState): SeoPage {
         description:
           'ارائه خدمات تخصصی مشاوره آنلاین زوج درمانی، درمان خیانت و طلاق عاطفی برای تهران، کرج، مشهد، اصفهان، شیراز، تبریز، اهواز، رشت، کرمان و سراسر ایران.',
         path: '/cities',
+        webPageType: 'CollectionPage',
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: CITIES_META.length,
+          itemListElement: CITIES_META.map((c, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            url: absoluteUrl(`/cities/${c.slug}`),
+            name: c.h1 || c.title,
+          })),
+        },
         breadcrumb: [{ name: 'صفحه اصلی', path: '/' }, { name: 'مراکز و شهرهای ایران' }],
       };
 
@@ -1124,6 +1138,17 @@ export function seoForRoute(route: RouteState): SeoPage {
         description:
           'ارائه خدمات تخصصی مشاوره زوج درمانی آنلاین فارسی‌زبان برای ایرانیان مقیم کانادا، آمریکا، آلمان، انگلیس، استرالیا، امارات (دبی)، سوئد و ترکیه با مهناز خوینی.',
         path: '/countries',
+        webPageType: 'CollectionPage',
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: COUNTRIES_META.length,
+          itemListElement: COUNTRIES_META.map((co, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            url: absoluteUrl(`/countries/${co.slug}`),
+            name: co.h1 || co.title,
+          })),
+        },
         breadcrumb: [{ name: 'صفحه اصلی', path: '/' }, { name: 'کشورها و ایرانیان خارج از کشور' }],
       };
 

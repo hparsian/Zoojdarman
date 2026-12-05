@@ -19,11 +19,13 @@ import {
   Layers
 } from 'lucide-react';
 
+type LoveTrait = 'words' | 'quality_time' | 'gifts' | 'acts' | 'touch';
+
 interface Question {
   id: number;
   text: string;
   category: string;
-  options: { label: string; score: number }[];
+  options: { label: string; score: number; trait?: LoveTrait }[];
 }
 
 interface TestConfig {
@@ -40,12 +42,41 @@ interface InteractiveToolsSuiteProps {
   onNavigateContact?: () => void;
 }
 
+const LOVE_TRAIT_META: Record<LoveTrait, { label: string; advice: string; partnerTip: string }> = {
+  words: {
+    label: 'کلمات تأییدبخش و قدردانی',
+    advice: 'ابراز قدردانی مشخص و صادقانه از تلاش‌ها و ویژگی‌های مثبت همسرتان به‌صورت روزانه.',
+    partnerTip: 'با شریک عاطفی خود در میان بگذارید که شنیدن قدردانی و جملات محبت‌آمیز تا چه اندازه به شما امنیت می‌دهد.',
+  },
+  quality_time: {
+    label: 'زمان باکیفیت دونفره',
+    advice: 'تعیین ۲۰ تا ۳۰ دقیقه گفت‌وگوی بدون موبایل و کار در پایان روز برای توجه کامل به یکدیگر.',
+    partnerTip: 'برنامه‌ریزی هفتگی برای یک قرار دونفره ثابت، حتی پیاده‌روی کوتاه بدون حواس‌پرتی.',
+  },
+  gifts: {
+    label: 'هدایا و نشانه‌های یادآوری',
+    advice: 'توجه به نشانه‌های کوچک یادآوری و به یاد داشتن مناسبت‌ها، نه لزوماً هدایای پرهزینه.',
+    partnerTip: 'یادآوری کنید که نشانه‌های کوچک «به یادت بودم» برای شما معنای عاطفی عمیق دارد.',
+  },
+  acts: {
+    label: 'خدمت‌رسانی و همراهی عملی',
+    advice: 'تقسیم داوطلبانه مسئولیت‌های روزمره و کمک عملی هنگام خستگی بدون نیاز به یادآوری.',
+    partnerTip: 'نیازهای عملی خود را شفاف و مشخص بیان کنید تا همسرتان بداند چه کمکی بار شما را سبک‌تر می‌کند.',
+  },
+  touch: {
+    label: 'لمس محبت‌آمیز و نزدیکی فیزیکی',
+    advice: 'گنجاندن تماس‌های گرم غیرکلامی مثل در آغوش گرفتن هنگام ورود، گرفتن دست و نوازش آرام‌بخش.',
+    partnerTip: 'درباره میزان و نوع تماس بدنی آرامش‌بخش با همسرتان صریح و محترمانه گفت‌وگو کنید.',
+  },
+};
+
 export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
   onNavigateContact,
 }) => {
   const [activeTestId, setActiveTestId] = useState<string>('enrich');
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState<number>(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
+  const [selectedOptionIndices, setSelectedOptionIndices] = useState<Record<number, number>>({});
   const [testCompleted, setTestCompleted] = useState<boolean>(false);
   const [copiedResult, setCopiedResult] = useState<boolean>(false);
 
@@ -402,10 +433,10 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
       text: 'کدام یک از این رفتارها بیشترین احساس ارزشمندی را به شما منتقل می‌کند؟',
       category: 'زبان عشق',
       options: [
-        { label: 'شنیدن تحسین، کلمات محبت‌آمیز و قدردانی زبانی (کلام تأیید)', score: 4 },
-        { label: 'پیاده‌روی دونفره و گفتگوی عمیق بدون نگاه به گوشی (زمان باکیفیت)', score: 4 },
-        { label: 'آوردن یک هدیه یا یادگاری کوچک بی‌بهانه (دریافت هدایا)', score: 4 },
-        { label: 'وقتی خسته‌ام بدون اینکه بگویم ظرف‌ها یا کاری را انجام دهد (خدمت‌رسانی)', score: 4 },
+        { label: 'شنیدن تحسین، کلمات محبت‌آمیز و قدردانی زبانی (کلام تأیید)', score: 4, trait: 'words' },
+        { label: 'پیاده‌روی دونفره و گفتگوی عمیق بدون نگاه به گوشی (زمان باکیفیت)', score: 4, trait: 'quality_time' },
+        { label: 'آوردن یک هدیه یا یادگاری کوچک بی‌بهانه (دریافت هدایا)', score: 4, trait: 'gifts' },
+        { label: 'وقتی خسته‌ام بدون اینکه بگویم ظرف‌ها یا کاری را انجام دهد (خدمت‌رسانی)', score: 4, trait: 'acts' },
       ],
     },
     {
@@ -413,10 +444,10 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
       text: 'بزرگترین کمبود عاطفی که در رابطه حس می‌کنید معمولاً مربوط به چیست؟',
       category: 'نیاز سرکوب‌شده',
       options: [
-        { label: 'نشنیدن ابراز علاقه و جملات محبت‌آمیز روزانه', score: 3 },
-        { label: 'نداشتن خلوت و تفریح دونفره مشترک', score: 3 },
-        { label: 'بی‌توجهی به مناسبت‌ها و بی‌ذوقی در هدیه دادن', score: 3 },
-        { label: 'کمبود لمس، نوازش، بغل گرفتن و صمیمیت فیزیکی', score: 3 },
+        { label: 'نشنیدن ابراز علاقه و جملات محبت‌آمیز روزانه', score: 3, trait: 'words' },
+        { label: 'نداشتن خلوت و تفریح دونفره مشترک', score: 3, trait: 'quality_time' },
+        { label: 'بی‌توجهی به مناسبت‌ها و بی‌ذوقی در هدیه دادن', score: 3, trait: 'gifts' },
+        { label: 'کمبود لمس، نوازش، بغل گرفتن و صمیمیت فیزیکی', score: 3, trait: 'touch' },
       ],
     },
     {
@@ -424,10 +455,10 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
       text: 'هنگام عذرخواهی، کدام رفتار همسر بیشترین اثر ترمیمی را روی شما دارد؟',
       category: 'ترمیم صمیمیت',
       options: [
-        { label: 'گفتن صادقانه «معذرت می‌خواهم، تو برام مهمی و دوستت دارم»', score: 4 },
-        { label: 'در آغوش گرفتن صمیمانه و نگاه آرام‌بخش', score: 4 },
-        { label: 'انجام دادن کاری عملی برای جبران ناراحتی', score: 4 },
-        { label: 'گذاشتن چند ساعت وقت اختصاصی برای صحبت و دلجویی', score: 4 },
+        { label: 'گفتن صادقانه «معذرت می‌خواهم، تو برام مهمی و دوستت دارم»', score: 4, trait: 'words' },
+        { label: 'در آغوش گرفتن صمیمانه و نگاه آرام‌بخش', score: 4, trait: 'touch' },
+        { label: 'انجام دادن کاری عملی برای جبران ناراحتی', score: 4, trait: 'acts' },
+        { label: 'گذاشتن چند ساعت وقت اختصاصی برای صحبت و دلجویی', score: 4, trait: 'quality_time' },
       ],
     },
     {
@@ -435,10 +466,10 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
       text: 'شما عشق خود را معمولاً چگونه به همسرتان ابراز می‌کنید؟',
       category: 'ابراز عشق',
       options: [
-        { label: 'با زبان و پیام‌های عاشقانه مداوم', score: 4 },
-        { label: 'با ماساژ، بغل کردن و لمس‌های محبت‌آمیز', score: 4 },
-        { label: 'با رسیدگی به کارهای خانه، خرید و آسایش مادی او', score: 4 },
-        { label: 'با غافلگیر کردن با هدایای خاص و یادداشت عاشقانه', score: 4 },
+        { label: 'با زبان و پیام‌های عاشقانه مداوم', score: 4, trait: 'words' },
+        { label: 'با ماساژ، بغل کردن و لمس‌های محبت‌آمیز', score: 4, trait: 'touch' },
+        { label: 'با رسیدگی به کارهای خانه، خرید و آسایش مادی او', score: 4, trait: 'acts' },
+        { label: 'با غافلگیر کردن با هدایای خاص و یادداشت عاشقانه', score: 4, trait: 'gifts' },
       ],
     },
     {
@@ -446,10 +477,10 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
       text: 'کدام رفتار همسرتان شما را عمیقاً سرد و دلزده می‌کند؟',
       category: 'تله‌های ناهماهنگی',
       options: [
-        { label: 'تحقیر کلامی و بددهنی هنگام ناراحتی', score: 2 },
-        { label: 'رد کردن تماس بدنی و پس زدن نوازش', score: 2 },
-        { label: 'بی‌توجهی کامل به وقت‌گذرانی مشترک و فرار از خانه', score: 2 },
-        { label: 'طلبکار بودن و نادیده گرفتن زحمات شبانه‌روزی من', score: 2 },
+        { label: 'تحقیر کلامی و بددهنی هنگام ناراحتی', score: 2, trait: 'words' },
+        { label: 'رد کردن تماس بدنی و پس زدن نوازش', score: 2, trait: 'touch' },
+        { label: 'بی‌توجهی کامل به وقت‌گذرانی مشترک و فرار از خانه', score: 2, trait: 'quality_time' },
+        { label: 'طلبکار بودن و نادیده گرفتن زحمات شبانه‌روزی من', score: 2, trait: 'acts' },
       ],
     },
   ];
@@ -470,12 +501,17 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
   const currentQuestions = getActiveQuestions();
   const currentQuestion = currentQuestions[currentQuestionIndex];
 
-  const handleSelectOption = (score: number) => {
+  const handleSelectOption = (score: number, optionIndex: number) => {
     const updatedAnswers = {
       ...selectedAnswers,
       [currentQuestion.id]: score,
     };
+    const updatedIndices = {
+      ...selectedOptionIndices,
+      [currentQuestion.id]: optionIndex,
+    };
     setSelectedAnswers(updatedAnswers);
+    setSelectedOptionIndices(updatedIndices);
 
     if (currentQuestionIndex < currentQuestions.length - 1) {
       setCurrentQuestionIndex(currentQuestionIndex + 1);
@@ -490,6 +526,7 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
     }
     setCurrentQuestionIndex(0);
     setSelectedAnswers({});
+    setSelectedOptionIndices({});
     setTestCompleted(false);
     setCopiedResult(false);
   };
@@ -504,7 +541,7 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
     if (scorePct >= 80) {
       return {
         level: 'سلامت عالی و پیوند عاطفی مستحکم',
-        color: 'text-emerald-700 bg-emerald-50 border-emerald-200',
+        color: 'text-[#344A42] bg-[#EDF2EE] border-[#D3E0D7]',
         badge: 'رابطه پایدار و شکوفا',
         summary:
           'پیوند شما دارای ذخیره امنیت عاطفی بالایی است. شما مهارت‌های گفتگو، ترمیم تعارض و احترام متقابل را به خوبی به کار می‌گیرید. جهت ارتقای صمیمیت، جلسات غنی‌سازی سالانه پیشنهاد می‌شود.',
@@ -517,7 +554,7 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
     } else if (scorePct >= 60) {
       return {
         level: 'پایدار اما نیازمند مراقبت و ترمیم مهارت‌ها',
-        color: 'text-amber-800 bg-amber-50 border-amber-200',
+        color: 'text-[#7C4330] bg-[#FAF1ED] border-[#E8CEC4]',
         badge: 'زنگ هشدار فاصله عاطفی',
         summary:
           'پایه عاطفی رابطه هنوز زنده است، اما در بخش‌هایی مانند نحوه حل تعارض، دخالت اطرافیان یا صمیمیت جنسی دلخوری‌های پنهان وجود دارد. اگر این گره‌ها با زوج‌درمانی باز نشوند، احتمال ورود به طلاق عاطفی در ۲ سال آینده بالاست.',
@@ -530,7 +567,7 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
     } else if (scorePct >= 40) {
       return {
         level: 'وضعیت پرخطر: چرخه فرسایشی تعارض یا سردی مزمن',
-        color: 'text-orange-800 bg-orange-50 border-orange-200',
+        color: 'text-[#7C4330] bg-[#FAF1ED] border-[#E8CEC4]',
         badge: 'نیازمند مداخله تخصصی فوری',
         summary:
           'رابطه شما در چرخه منفی «انتقاد - دفاع - کناره‌گیری» به دام افتاده است. امنیت رابطه به شدت آسیب دیده و مکالمات روزمره به سرعت به میدان جنگ یا سکوت سنگین تبدیل می‌شود.',
@@ -543,7 +580,7 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
     } else {
       return {
         level: 'بحران حاد رابطه و طلاق عاطفی پیشرفته',
-        color: 'text-rose-800 bg-rose-50 border-rose-200',
+        color: 'text-[#8C3F30] bg-[#F7ECE9] border-[#E0C2BA]',
         badge: 'وضعیت اضطراری پیوند زناشویی',
         summary:
           'میزان ناامیدی، انباشت کینه و دیوارکشی سکوت در رابطه به حد نهایی رسیده است. این وضعیت بدون حضور متخصص بی‌طرف و مسلط بر ترومای رابطه و طرحواره‌درمانی، خودبه‌خود بهبود نخواهد یافت.',
@@ -600,7 +637,7 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
     if (scorePct >= 70) {
       return {
         level: 'سبک دلبستگی غالب: ایمن و تاب‌آور (Secure)',
-        color: 'text-emerald-700 bg-emerald-50 border-emerald-200',
+        color: 'text-[#344A42] bg-[#EDF2EE] border-[#D3E0D7]',
         badge: 'دلبستگی ایمن',
         summary:
           'شما توانایی بالایی در ایجاد صمیمیت بدون ترس از دست دادن هویت شخصی دارید. در برابر قهر یا فاصله عاطفی، واکنش آرام و سازنده‌ای نشان می‌دهید.',
@@ -612,7 +649,7 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
     } else if (scorePct >= 45) {
       return {
         level: 'سبک دلبستگی غالب: اضطرابی - نگران (Anxious/Preoccupied)',
-        color: 'text-amber-800 bg-amber-50 border-amber-200',
+        color: 'text-[#7C4330] bg-[#FAF1ED] border-[#E8CEC4]',
         badge: 'ترس از رهاشدگی و تله تعقیب',
         summary:
           'شما شدیداً نگران میزان علاقه و وفاداری همسر هستید و در غیاب توجه مداوم، احساس طردشدگی و وحشت می‌کنید. این رفتار باعث می‌شود ناخودآگاه با پیام‌های رگباری یا شکایت، همسر را بیشتر به سمت فرار و اجتناب سوق دهید.',
@@ -624,7 +661,7 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
     } else {
       return {
         level: 'سبک دلبستگی غالب: اجتنابی - دوری‌گزین (Avoidant/Dismissive)',
-        color: 'text-purple-800 bg-purple-50 border-purple-200',
+        color: 'text-[#344A42] bg-[#F4F1EC] border-[#CFC7BA]',
         badge: 'ترس از خفگی و استقلال افراطی',
         summary:
           'شما صمیمیت زیاد را تهدیدی برای استقلال خود حس می‌کنید و هنگام بروز تعارض یا گریه همسر، سریعاً خاموش شده و دیوار می‌کشید. این رفتار از زخم‌های گذشته برای محافظت از خود نشأت می‌گیرد.',
@@ -636,15 +673,78 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
     }
   };
 
-  const diagnosis =
-    activeTestId === 'gottman'
+  const getLoveLanguageDiagnosis = () => {
+    const allTraits: LoveTrait[] = ['words', 'quality_time', 'gifts', 'acts', 'touch'];
+    const appearances: Record<LoveTrait, number> = { words: 0, quality_time: 0, gifts: 0, acts: 0, touch: 0 };
+    const selected: Record<LoveTrait, number> = { words: 0, quality_time: 0, gifts: 0, acts: 0, touch: 0 };
+
+    loveLanguageQuestions.forEach((q) => {
+      q.options.forEach((opt) => {
+        if (opt.trait) appearances[opt.trait] += 1;
+      });
+      const chosenIndex = selectedOptionIndices[q.id];
+      const chosenTrait = chosenIndex !== undefined ? q.options[chosenIndex]?.trait : undefined;
+      if (chosenTrait) selected[chosenTrait] += 1;
+    });
+
+    const ratios = allTraits.map((key) => ({
+      key,
+      label: LOVE_TRAIT_META[key].label,
+      raw: appearances[key] > 0 ? selected[key] / appearances[key] : 0,
+    }));
+    const ratioSum = ratios.reduce((acc, item) => acc + item.raw, 0) || 1;
+    const breakdown = ratios
+      .map((item) => ({
+        key: item.key,
+        label: item.label,
+        pct: Math.round((item.raw / ratioSum) * 100),
+      }))
+      .sort((a, b) => b.pct - a.pct);
+
+    const primary = breakdown[0];
+    const secondary = breakdown[1];
+
+    return {
+      isProfile: true as const,
+      level: `زبان عشق اول: ${primary.label}${secondary.pct > 0 ? ` · زبان دوم: ${secondary.label}` : ''}`,
+      color: 'text-[#344A42] bg-[#EDF2EE] border-[#D3E0D7]',
+      badge: `اولین زبان عشق: ${primary.label}`,
+      summary: `بر اساس انتخاب‌های شما، زبان عشق اصلی شما «${primary.label}»${
+        secondary.pct > 0 ? ` و زبان مکمل شما «${secondary.label}»` : ''
+      } است. زمانی که شریک عاطفی عشق خود را به این زبان ابراز کند، مخزن عاطفی شما سریع‌تر پر می‌شود و سوءتفاهم‌های فاصله عاطفی کاهش می‌یابد.`,
+      advice: [
+        LOVE_TRAIT_META[primary.key].advice,
+        LOVE_TRAIT_META[primary.key].partnerTip,
+        secondary.pct > 0
+          ? `برای زبان مکمل («${secondary.label}»): ${LOVE_TRAIT_META[secondary.key].advice}`
+          : 'از همسرتان نیز بخواهید این ۵ پرسش را پاسخ دهد تا دو زبان اصلی خود را با هم مقایسه کنید.',
+      ],
+      breakdown,
+    };
+  };
+
+  const diagnosis: {
+    isProfile?: boolean;
+    level: string;
+    color: string;
+    badge: string;
+    summary: string;
+    advice: string[];
+    breakdown?: { key: LoveTrait; label: string; pct: number }[];
+  } =
+    activeTestId === 'love-language'
+      ? getLoveLanguageDiagnosis()
+      : activeTestId === 'gottman'
       ? getGottmanDiagnosis(scorePercentage)
       : activeTestId === 'attachment'
       ? getAttachmentDiagnosis(scorePercentage)
       : getEnrichDiagnosis(scorePercentage);
 
   // Generate shareable WhatsApp text
-  const shareText = `سلام، من در آزمون آنلاین سلامت رابطه «زوج‌درمان» شرکت کردم.\nنتیجه شاخص رابطه من: ${scorePercentage}٪ (${diagnosis.level})\nتحلیل بالینی: ${diagnosis.summary}\nلینک شرکت رایگان در تست: https://zoojdarman.ir/#tools`;
+  const activeTestTitle = tests.find((t) => t.id === activeTestId)?.title ?? 'خودسنجی رابطه';
+  const shareText = diagnosis.isProfile
+    ? `خلاصه خودسنجی «${activeTestTitle}»:\n${diagnosis.level}\nتحلیل: ${diagnosis.summary}\nلینک خودسنجی رایگان: https://zoojdarman.ir/tools`
+    : `سلام، من در آزمون آنلاین سلامت رابطه «زوج‌درمان» شرکت کردم.\nنتیجه شاخص رابطه من: ${scorePercentage}٪ (${diagnosis.level})\nتحلیل بالینی: ${diagnosis.summary}\nلینک شرکت رایگان در تست: https://zoojdarman.ir/tools`;
 
   const copyToClipboard = () => {
     navigator.clipboard?.writeText(shareText);
@@ -723,7 +823,7 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
             <div>
               <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#E5E0D8]">
                 <div>
-                  <span className="text-xs font-semibold text-[#3D5E4E] block mb-1">
+                  <span className="text-xs font-semibold text-[#3D5E4E] block mb-1 tabular-nums">
                     سوال {currentQuestionIndex + 1} از {currentQuestions.length}
                   </span>
                   <h3 className="text-base sm:text-lg font-extrabold text-[#292D2A]">
@@ -733,7 +833,7 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
 
                 <div className="text-left">
                   <span className="text-xs font-medium text-[#6B6D67] block">پیشرفت</span>
-                  <span className="text-sm font-bold text-[#344A42]" dir="ltr">
+                  <span className="text-sm font-bold text-[#344A42] tabular-nums" dir="ltr">
                     {Math.round(((currentQuestionIndex + 1) / currentQuestions.length) * 100)}%
                   </span>
                 </div>
@@ -758,19 +858,39 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
               </div>
 
               <div className="flex flex-col gap-3 mb-8">
-                {currentQuestion.options.map((opt, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => handleSelectOption(opt.score)}
-                    className="w-full p-4 sm:p-5 rounded-xl bg-[#F4F1EC] hover:bg-[#EDF2EE] text-right text-xs sm:text-sm font-bold text-[#292D2A] border border-[#E5E0D8] hover:border-[#344A42] transition-colors flex items-center justify-between group cursor-pointer"
-                  >
-                    <span className="flex-1">{opt.label}</span>
-                    <span className="w-5 h-5 rounded-full border-2 border-[#C7C2B8] group-hover:border-[#344A42] flex items-center justify-center shrink-0 mr-3">
-                      <span className="w-2 h-2 rounded-full bg-transparent group-hover:bg-[#344A42] transition-colors" />
-                    </span>
-                  </button>
-                ))}
+                {currentQuestion.options.map((opt, idx) => {
+                  const isOptionSelected = selectedOptionIndices[currentQuestion.id] === idx;
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      aria-pressed={isOptionSelected}
+                      onClick={() => handleSelectOption(opt.score, idx)}
+                      className={`w-full p-4 sm:p-5 rounded-xl text-right text-xs sm:text-sm font-bold text-[#292D2A] border transition-colors flex items-center justify-between group cursor-pointer ${
+                        isOptionSelected
+                          ? 'bg-[#EDF2EE] border-[#344A42] ring-1 ring-[#344A42]'
+                          : 'bg-[#F4F1EC] hover:bg-[#EDF2EE] border-[#E5E0D8] hover:border-[#344A42]'
+                      }`}
+                    >
+                      <span className="flex-1">{opt.label}</span>
+                      <span
+                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mr-3 transition-colors ${
+                          isOptionSelected
+                            ? 'border-[#344A42]'
+                            : 'border-[#C7C2B8] group-hover:border-[#344A42]'
+                        }`}
+                      >
+                        <span
+                          className={`w-2 h-2 rounded-full transition-colors ${
+                            isOptionSelected
+                              ? 'bg-[#344A42]'
+                              : 'bg-transparent group-hover:bg-[#344A42]'
+                          }`}
+                        />
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
 
               <div className="flex items-center justify-between text-xs text-[#6B6D67] pt-4 border-t border-[#E5E0D8]">
@@ -799,19 +919,47 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
                 </span>
 
                 <h3 className="text-xl sm:text-2xl font-extrabold text-[#292D2A] mb-4">
-                  {tests.find((t) => t.id === activeTestId)?.title}
+                  {activeTestTitle}
                 </h3>
 
-                {/* Score Box */}
-                <div className="inline-flex flex-col items-center justify-center p-6 rounded-2xl bg-[#F4F1EC] border border-[#E5E0D8] mb-4">
-                  <span className="text-xs text-[#555650] font-semibold mb-1">شاخص کلی خودسنجی</span>
-                  <div className="text-4xl font-extrabold text-[#344A42]" dir="ltr">
-                    {scorePercentage} <span className="text-xl font-bold text-[#6B6D67]">/ ۱۰۰</span>
+                {diagnosis.breakdown ? (
+                  <div className="max-w-lg mx-auto bg-[#F4F1EC] border border-[#E5E0D8] rounded-2xl p-5 sm:p-6 mb-5 text-right space-y-3">
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="text-xs font-semibold text-[#555650]">توزیع زبان‌های عشق شما</span>
+                      <span className={`inline-block px-3 py-1 rounded-lg text-xs font-bold border ${diagnosis.color}`}>
+                        {diagnosis.badge}
+                      </span>
+                    </div>
+                    {diagnosis.breakdown.map((item, idx) => (
+                      <div key={item.key} className="space-y-1">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className={idx === 0 ? 'font-bold text-[#344A42]' : 'font-medium text-[#292D2A]'}>
+                            {item.label}
+                          </span>
+                          <span className="font-bold text-[#344A42] tabular-nums" dir="ltr">
+                            {item.pct}%
+                          </span>
+                        </div>
+                        <div className="w-full h-2 rounded-full bg-[#E5E0D8] overflow-hidden">
+                          <div
+                            className={`h-full rounded-full ${idx === 0 ? 'bg-[#344A42]' : 'bg-[#8FAE9B]'}`}
+                            style={{ width: `${Math.max(item.pct, 4)}%` }}
+                          />
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                  <span className={`inline-block px-3.5 py-1 rounded-lg text-xs font-bold mt-3 border ${diagnosis.color}`}>
-                    {diagnosis.badge}
-                  </span>
-                </div>
+                ) : (
+                  <div className="inline-flex flex-col items-center justify-center p-6 rounded-2xl bg-[#F4F1EC] border border-[#E5E0D8] mb-4">
+                    <span className="text-xs text-[#555650] font-semibold mb-1">شاخص کلی خودسنجی</span>
+                    <div className="text-4xl font-extrabold text-[#344A42] tabular-nums" dir="ltr">
+                      {scorePercentage} <span className="text-xl font-bold text-[#6B6D67]">/ ۱۰۰</span>
+                    </div>
+                    <span className={`inline-block px-3.5 py-1 rounded-lg text-xs font-bold mt-3 border ${diagnosis.color}`}>
+                      {diagnosis.badge}
+                    </span>
+                  </div>
+                )}
 
                 <h4 className="text-base sm:text-lg font-extrabold text-[#292D2A] max-w-xl mx-auto">
                   {diagnosis.level}

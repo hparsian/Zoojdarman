@@ -62,7 +62,7 @@ export const CountryLandingView: React.FC<CountryLandingViewProps> = ({
     .filter((a): a is NonNullable<typeof a> => Boolean(a));
 
   return (
-    <div className="bg-[#F4F1EC] min-h-screen pb-20 text-[#292D2A]">
+    <div className="bg-[#F4F1EC] pb-12 sm:pb-16 text-[#292D2A]">
       <InnerPageTopBar
         onBack={() => onSelectCountry('hub')}
         backLabel="کشورها"

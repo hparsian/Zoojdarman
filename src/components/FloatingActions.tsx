@@ -7,10 +7,15 @@ interface FloatingActionsProps {
 
 export const FloatingActions: React.FC<FloatingActionsProps> = ({ onNavigateContact }) => {
   const [showTopBtn, setShowTopBtn] = useState(false);
+  const [showMobileBar, setShowMobileBar] = useState(false);
   const [isInputFocused, setIsInputFocused] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setShowTopBtn(window.scrollY > 500);
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setShowTopBtn(y > 500);
+      setShowMobileBar(y > 360);
+    };
     const handleFocusIn = (e: FocusEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
@@ -19,6 +24,7 @@ export const FloatingActions: React.FC<FloatingActionsProps> = ({ onNavigateCont
     };
     const handleFocusOut = () => setIsInputFocused(false);
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('focusin', handleFocusIn);
     window.addEventListener('focusout', handleFocusOut);
@@ -51,9 +57,9 @@ export const FloatingActions: React.FC<FloatingActionsProps> = ({ onNavigateCont
         </button>
       )}
 
-      {/* Compact Mobile Bottom Action Bar (< 56px high, hides when typing) */}
-      {!isInputFocused && (
-        <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FCFBF8]/95 backdrop-blur-md border-t border-[#E5E0D8] px-4 py-2.5 flex items-center gap-2.5">
+      {/* Compact Mobile Bottom Action Bar (appears after scrolling past fold, hides when typing) */}
+      {showMobileBar && !isInputFocused && (
+        <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FCFBF8]/95 backdrop-blur-md border-t border-[#E5E0D8] px-4 py-2 flex items-center gap-2.5">
           <button
             type="button"
             onClick={handleBookClick}

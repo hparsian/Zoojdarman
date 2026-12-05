@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Header } from './components/Header';
 import { PageLoader } from './components/PageLoader';
 import { Hero } from './components/Hero';
@@ -165,38 +165,9 @@ function parseCurrentPath(): RouteState {
 
 export const App: React.FC = () => {
   const [route, setRoute] = useState<RouteState>(() => parseCurrentPath());
-  const [isRouteLoading, setIsRouteLoading] = useState(false);
-  const transitionTimerRef = useRef<number | null>(null);
-
-  const triggerPageTransition = () => {
-    if (typeof window === 'undefined') return;
-    if (transitionTimerRef.current !== null) {
-      window.clearTimeout(transitionTimerRef.current);
-      transitionTimerRef.current = null;
-    }
-    const prefersReduced =
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    setIsRouteLoading(true);
-    transitionTimerRef.current = window.setTimeout(() => {
-      setIsRouteLoading(false);
-      transitionTimerRef.current = null;
-    }, 420);
-  };
-
-  useEffect(() => {
-    return () => {
-      if (transitionTimerRef.current !== null) {
-        window.clearTimeout(transitionTimerRef.current);
-      }
-    };
-  }, []);
 
   useEffect(() => {
     const handlePopState = () => {
-      triggerPageTransition();
       setRoute(parseCurrentPath());
     };
     window.addEventListener('popstate', handlePopState);
@@ -219,7 +190,6 @@ export const App: React.FC = () => {
   };
 
   const pushRoute = (url: string, nextRoute: RouteState) => {
-    triggerPageTransition();
     window.history.pushState({}, '', url);
     setRoute(nextRoute);
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -227,9 +197,6 @@ export const App: React.FC = () => {
 
   const navigateToHome = (sectionId?: string) => {
     const wasHome = route.type === 'home';
-    if (!wasHome) {
-      triggerPageTransition();
-    }
     window.history.pushState({}, '', sectionId ? `/#${sectionId}` : '/');
     setRoute({ type: 'home', section: sectionId });
     setTimeout(() => scrollToSection(sectionId), wasHome ? 60 : 120);
@@ -444,19 +411,49 @@ export const App: React.FC = () => {
     }
   };
 
+  const sharedFooter = (
+    <Footer
+      onNavigateHome={navigateToHome}
+      onNavigateService={navigateToService}
+      onNavigateArticle={navigateToArticle}
+      onNavigatePrivacy={navigateToPrivacy}
+      onNavigateAbout={navigateToAbout}
+      onNavigateProcess={navigateToProcess}
+      onNavigateFaq={navigateToFaq}
+      onNavigateContact={navigateToContact}
+      onNavigateTools={navigateToTools}
+      onNavigateArticles={navigateToArticles}
+      onNavigateServices={navigateToServices}
+      onNavigateTopics={navigateToTopics}
+      onNavigateFees={navigateToFees}
+      onNavigateVideos={navigateToVideos}
+      onNavigateCities={navigateToCities}
+      onNavigateCountries={navigateToCountries}
+      onNavigateBestTherapist={navigateToBestTherapist}
+      onNavigateCity={navigateToCity}
+      onNavigateCountry={navigateToCountry}
+      onSelectTest={navigateToSingleTest}
+    />
+  );
+
   if (route.type !== 'home') {
     return (
-      <>
-        <PageLoader visible={isRouteLoading} />
-        <Suspense fallback={<PageLoader />}>{renderLazyRoute()}</Suspense>
-      </>
+      <div className="min-h-screen bg-[#F4F1EC] text-[#292D2A] flex flex-col">
+        <Suspense fallback={<PageLoader delayMs={120} />}>
+          <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+            {renderLazyRoute()}
+          </main>
+        </Suspense>
+        {sharedFooter}
+        <FloatingActions onNavigateContact={navigateToContact} />
+      </div>
     );
   }
 
   return (
     <div className="min-h-screen bg-[#F4F1EC] text-[#292D2A] flex flex-col">
-      <PageLoader visible={isRouteLoading} />
       <Header
+        activeRoute={route.type}
         onNavigateHome={navigateToHome}
         onNavigatePrivacy={navigateToPrivacy}
         onNavigateAbout={navigateToAbout}
@@ -473,7 +470,7 @@ export const App: React.FC = () => {
         onNavigateCountries={navigateToCountries}
       />
 
-      <main id="main-content" className="flex-1 home-page">
+      <main id="main-content" tabIndex={-1} className="flex-1 home-page outline-none">
         <Hero
           onScrollToTools={navigateToTools}
           onNavigateContact={navigateToContact}
@@ -538,28 +535,7 @@ export const App: React.FC = () => {
         <ConsultationForm />
       </main>
 
-      <Footer
-        onNavigateHome={navigateToHome}
-        onNavigateService={navigateToService}
-        onNavigateArticle={navigateToArticle}
-        onNavigatePrivacy={navigateToPrivacy}
-        onNavigateAbout={navigateToAbout}
-        onNavigateProcess={navigateToProcess}
-        onNavigateFaq={navigateToFaq}
-        onNavigateContact={navigateToContact}
-        onNavigateTools={navigateToTools}
-        onNavigateArticles={navigateToArticles}
-        onNavigateServices={navigateToServices}
-        onNavigateTopics={navigateToTopics}
-        onNavigateFees={navigateToFees}
-        onNavigateVideos={navigateToVideos}
-        onNavigateCities={navigateToCities}
-        onNavigateCountries={navigateToCountries}
-        onNavigateBestTherapist={navigateToBestTherapist}
-        onNavigateCity={navigateToCity}
-        onNavigateCountry={navigateToCountry}
-        onSelectTest={navigateToSingleTest}
-      />
+      {sharedFooter}
 
       <FloatingActions onNavigateContact={navigateToContact} />
     </div>

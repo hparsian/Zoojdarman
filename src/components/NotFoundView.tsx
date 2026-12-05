@@ -14,7 +14,7 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
   onNavigateTools,
 }) => {
   return (
-    <div className="min-h-screen bg-[#F4F1EC] text-[#292D2A] flex flex-col items-center justify-center px-4 py-16 text-center">
+    <div className="min-h-[60vh] bg-[#F4F1EC] text-[#292D2A] flex flex-col items-center justify-center px-4 py-16 text-center">
       <div className="max-w-md w-full bg-[#FCFBF8] border border-[#E5E0D8] rounded-2xl p-8 sm:p-10 space-y-5">
         <div className="flex flex-col items-center gap-2">
           <BrandMark className="w-12 h-12" />

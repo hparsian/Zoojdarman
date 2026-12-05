@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { BrandMark, ZoojdarmanWordmark } from './BrandMark';
 
 interface HeaderProps {
+  activeRoute?: string;
   onNavigateHome: (section?: string) => void;
   onNavigatePrivacy?: () => void;
   onNavigateAbout?: () => void;
@@ -20,6 +21,7 @@ interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({
+  activeRoute,
   onNavigateHome,
   onNavigateAbout,
   onNavigateProcess,
@@ -65,7 +67,7 @@ export const Header: React.FC<HeaderProps> = ({
       </a>
 
       <header className="sticky top-0 z-50 bg-[#F4F1EC]/95 backdrop-blur-md border-b border-[#E5E0D8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-6 sm:gap-8">
           {/* Zone 1: Brand Icon, Zoojdarman Wordmark, Therapist Name & License */}
           <a
             href="/"
@@ -91,41 +93,30 @@ export const Header: React.FC<HeaderProps> = ({
             aria-label="ناوبری اصلی"
             className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#292D2A]"
           >
-            <a
-              href="/services"
-              onClick={(e) => handleAction(e, onNavigateServices, 'services')}
-              className="hover:text-[#344A42] transition-colors whitespace-nowrap shrink-0 py-2"
-            >
-              خدمات تخصصی
-            </a>
-            <a
-              href="/tools"
-              onClick={(e) => handleAction(e, onNavigateTools, 'tools')}
-              className="hover:text-[#344A42] transition-colors whitespace-nowrap shrink-0 py-2"
-            >
-              خودسنجی رابطه
-            </a>
-            <a
-              href="/articles"
-              onClick={(e) => handleAction(e, onNavigateArticles, 'articles')}
-              className="hover:text-[#344A42] transition-colors whitespace-nowrap shrink-0 py-2"
-            >
-              دانشنامه و مقالات
-            </a>
-            <a
-              href="/about"
-              onClick={(e) => handleAction(e, onNavigateAbout, 'bio')}
-              className="hover:text-[#344A42] transition-colors whitespace-nowrap shrink-0 py-2"
-            >
-              درباره درمانگر
-            </a>
-            <a
-              href="/fees"
-              onClick={(e) => handleAction(e, onNavigateFees, 'faq')}
-              className="hover:text-[#344A42] transition-colors whitespace-nowrap shrink-0 py-2"
-            >
-              تعرفه جلسات
-            </a>
+            {[
+              { key: 'services', href: '/services', label: 'خدمات تخصصی', cb: onNavigateServices, fallback: 'services' },
+              { key: 'tools', href: '/tools', label: 'خودسنجی رابطه', cb: onNavigateTools, fallback: 'tools' },
+              { key: 'articles', href: '/articles', label: 'دانشنامه و مقالات', cb: onNavigateArticles, fallback: 'articles' },
+              { key: 'about', href: '/about', label: 'درباره درمانگر', cb: onNavigateAbout, fallback: 'bio' },
+              { key: 'fees', href: '/fees', label: 'تعرفه جلسات', cb: onNavigateFees, fallback: 'faq' },
+            ].map((item) => {
+              const isActive = activeRoute === item.key;
+              return (
+                <a
+                  key={item.key}
+                  href={item.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={(e) => handleAction(e, item.cb, item.fallback)}
+                  className={`relative whitespace-nowrap shrink-0 py-2 transition-colors border-b-2 ${
+                    isActive
+                      ? 'text-[#344A42] font-bold border-[#344A42]'
+                      : 'border-transparent hover:text-[#344A42] hover:border-[#8FAE9B]'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Zone 3: Single Calm Primary CTA + Mobile Trigger */}

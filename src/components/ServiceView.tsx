@@ -77,17 +77,25 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
 
   if (!service) {
     return (
-      <div className="min-h-screen bg-[#F4F1EC] flex flex-col items-center justify-center p-6 text-center">
-        <AlertCircle className="w-14 h-14 text-[#344A42] mb-4" />
-        <h1 className="text-2xl font-extrabold text-[#292D2A] mb-2">خدمت مورد نظر یافت نشد</h1>
-        <p className="text-sm text-[#555650] mb-6">صفحه مورد نظر در حال حاضر در دسترس نیست.</p>
-        <button
-          type="button"
-          onClick={onBack}
-          className="px-6 py-3 bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] rounded-lg font-semibold text-xs cursor-pointer"
-        >
-          مشاهده خدمات تخصصی
-        </button>
+      <div className="bg-[#F4F1EC] min-h-[60vh] flex flex-col">
+        <InnerPageTopBar
+          onBack={onBack}
+          backLabel="بازگشت به خدمات"
+          onNavigateContact={onNavigateContact}
+          maxWidthClass="max-w-6xl"
+        />
+        <div className="flex-1 flex flex-col items-center justify-center p-6 text-center">
+          <AlertCircle className="w-14 h-14 text-[#344A42] mb-4" />
+          <h1 className="text-2xl font-extrabold text-[#292D2A] mb-2">خدمت مورد نظر یافت نشد</h1>
+          <p className="text-sm text-[#555650] mb-6">صفحه مورد نظر در حال حاضر در دسترس نیست.</p>
+          <button
+            type="button"
+            onClick={onBack}
+            className="px-6 py-3 bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] rounded-lg font-semibold text-xs cursor-pointer"
+          >
+            مشاهده خدمات تخصصی
+          </button>
+        </div>
       </div>
     );
   }
@@ -128,7 +136,7 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
   const parentService = getParentServiceLink(service.slug);
 
   return (
-    <div className="bg-[#F4F1EC] min-h-screen pb-24">
+    <div className="bg-[#F4F1EC] pb-12 sm:pb-16">
       <div className="sticky top-0 z-40">
         <div
           className="h-1 bg-[#344A42] transition-all duration-150"
@@ -182,7 +190,7 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
           {service.description}
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6 tabular-nums">
           <div className="bg-[#FCFBF8] p-4 rounded-xl border border-[#E5E0D8] flex items-center gap-3">
             <ShieldCheck className="w-5 h-5 text-[#3D5E4E] shrink-0" />
             <span className="text-xs font-semibold text-[#292D2A]">پروانه نظام روان‌شناسی ۱۴۱۴۰۸۳</span>
@@ -224,7 +232,7 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
             />
           </aside>
 
-          <main className="lg:col-span-8 lg:order-2 order-1 w-full">
+          <div className="lg:col-span-8 lg:order-2 order-1 w-full">
             <div className="block lg:hidden mb-8">
               <TableOfContents
                 contentRef={contentRef}
@@ -334,7 +342,7 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
                 </p>
               </div>
             </div>
-          </main>
+          </div>
         </div>
 
         {relatedArticles.length > 0 && (

@@ -50,7 +50,7 @@ export const HomeToolsTeaser: React.FC<HomeToolsTeaserProps> = ({
               className="group bg-[#FCFBF8] border border-[#E5E0D8] hover:border-[#8FAE9B] rounded-xl p-6 flex flex-col justify-between transition-all duration-200"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 text-xs font-medium text-[#6E6E68] mb-3">
+                <div className="flex items-center justify-between gap-2 text-xs font-medium text-[#6E6E68] mb-3 tabular-nums">
                   <span>{test.clinicalFocus}</span>
                   <span>
                     {test.questionsCount} پرسش · {test.timeEstimate}

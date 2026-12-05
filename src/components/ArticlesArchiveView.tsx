@@ -40,7 +40,7 @@ export const ArticlesArchiveView: React.FC<ArticlesArchiveViewProps> = ({
   });
 
   return (
-    <div className="bg-[#F4F1EC] min-h-screen pb-24">
+    <div className="bg-[#F4F1EC] pb-12 sm:pb-16">
       <InnerPageTopBar
         onBack={onBack}
         backLabel="صفحه اصلی"
@@ -66,7 +66,7 @@ export const ArticlesArchiveView: React.FC<ArticlesArchiveViewProps> = ({
         </nav>
 
         <div className="max-w-2xl mb-10">
-          <p className="text-xs font-semibold text-[#3D5E4E] mb-2">
+          <p className="text-xs font-semibold text-[#3D5E4E] mb-2 tabular-nums">
             {articlesMeta.length} مقاله پژوهشی و راهنمای بالینی
           </p>
           <h1 className="text-2xl sm:text-4xl font-extrabold text-[#292D2A] mb-3 leading-snug">
@@ -112,7 +112,7 @@ export const ArticlesArchiveView: React.FC<ArticlesArchiveViewProps> = ({
         </div>
 
         <div className="flex items-center justify-between mb-6 text-xs text-[#555650]">
-          <span>نمایش {filteredArticles.length} مقاله تخصصی</span>
+          <span className="tabular-nums">نمایش {filteredArticles.length} مقاله تخصصی</span>
           {(searchTerm || selectedCategory !== 'all') && (
             <button
               type="button"

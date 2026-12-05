@@ -114,7 +114,7 @@ export const FeesView: React.FC<FeesViewProps> = ({
   const currentPlan = issuePlans[selectedIssue];
 
   return (
-    <div className="bg-[#F4F1EC] min-h-screen pb-24 text-[#292D2A]">
+    <div className="bg-[#F4F1EC] pb-12 sm:pb-16 text-[#292D2A]">
       <InnerPageTopBar
         onBack={onBack}
         backLabel="صفحه اصلی"
@@ -123,7 +123,7 @@ export const FeesView: React.FC<FeesViewProps> = ({
       />
 
       {/* Hero Header */}
-      <header className="py-12 sm:py-16 bg-[#FCFBF8] border-b border-[#E5E0D8]">
+      <section className="py-12 sm:py-16 bg-[#FCFBF8] border-b border-[#E5E0D8]">
         <div className="container-custom text-center max-w-3xl mx-auto">
           <p className="text-xs font-semibold text-[#3D5E4E] mb-3">
             شفافیت مالی · مطابق تعرفه مصوب سازمان نظام روان‌شناسی (پروانه ۱۴۱۴۰۸۳)
@@ -153,9 +153,9 @@ export const FeesView: React.FC<FeesViewProps> = ({
             </div>
           </div>
         </div>
-      </header>
+      </section>
 
-      <main className="container-custom max-w-5xl py-12">
+      <div className="container-custom max-w-5xl py-12">
         {/* Interactive Session Estimator */}
         <div className="bg-[#FCFBF8] rounded-2xl p-6 sm:p-10 border border-[#E5E0D8] mb-12">
           <div className="flex items-center gap-3 mb-5">
@@ -260,7 +260,7 @@ export const FeesView: React.FC<FeesViewProps> = ({
                   {currentPlan.title}
                 </h3>
               </div>
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3 tabular-nums">
                 <div className="bg-[#FCFBF8] px-4 py-2.5 rounded-lg border border-[#E5E0D8] text-center">
                   <span className="block text-[11px] text-[#555650]">تعداد جلسات معمول</span>
                   <span className="text-sm font-extrabold text-[#344A42]">{currentPlan.sessions}</span>
@@ -328,7 +328,7 @@ export const FeesView: React.FC<FeesViewProps> = ({
                   { step: '۳', title: 'ارائه به شرکت بیمه تکمیلی', desc: 'بارگذاری در سامانه آنلاین بیمه یا تحویل به کارشناس بیمه تکمیلی.' },
                 ].map((s) => (
                   <div key={s.step} className="flex items-start gap-3 bg-[#F4F1EC] p-3.5 rounded-xl border border-[#E5E0D8]">
-                    <span className="w-6 h-6 rounded-md bg-[#344A42] text-[#FCFBF8] flex items-center justify-center font-bold text-xs shrink-0">
+                    <span className="w-6 h-6 rounded-md bg-[#344A42] text-[#FCFBF8] flex items-center justify-center font-bold text-xs shrink-0 tabular-nums">
                       {s.step}
                     </span>
                     <div>
@@ -456,7 +456,7 @@ export const FeesView: React.FC<FeesViewProps> = ({
         </div>
 
         <StandaloneSeoGuide routeKey="fees" skipFaqSchema maxWidthClass="max-w-5xl" />
-      </main>
+      </div>
     </div>
   );
 };
