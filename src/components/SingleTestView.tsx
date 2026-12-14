@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { getTestBySlug, testsData } from '../data/testsData';
 import { registerFaqSchema } from '../seo';
 import { InnerPageTopBar } from './InnerPageTopBar';
+import { CoupleTestFlow } from './CoupleTestFlow';
 import { ClinicalTrustFooter } from './ClinicalTrustFooter';
 import { sanitizeHtml } from '../utils/sanitizeHtml';
 import {
@@ -41,6 +42,7 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
   const [testCompleted, setTestCompleted] = useState(false);
   const [copiedResult, setCopiedResult] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const [coupleMode, setCoupleMode] = useState(false);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -50,6 +52,7 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
     setSelectedOptionIndices({});
     setTestCompleted(false);
     setCopiedResult(false);
+    setCoupleMode(false);
     if (copyTimerRef.current) {
       clearTimeout(copyTimerRef.current);
       copyTimerRef.current = null;
@@ -91,6 +94,16 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
           </button>
         </div>
       </div>
+    );
+  }
+
+  if (coupleMode && test) {
+    return (
+      <CoupleTestFlow
+        test={test}
+        onBack={() => setCoupleMode(false)}
+        onNavigateContact={onNavigateContact}
+      />
     );
   }
 
@@ -231,6 +244,14 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
               خودآگاهی دارد و جایگزین تشخیص یا جلسه بالینی نیست.
             </span>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setCoupleMode(true)}
+            className="mt-3 w-full sm:w-auto px-5 py-2.5 bg-[#F4F1EC] hover:bg-[#ECE7DF] text-[#344A42] border border-[#CFC7BA] rounded-lg text-xs font-semibold cursor-pointer"
+          >
+            حالت پاسخ مستقل دو شریک (مقایسه بدون قضاوت)
+          </button>
         </div>
 
         {/* Interactive Test Card */}
