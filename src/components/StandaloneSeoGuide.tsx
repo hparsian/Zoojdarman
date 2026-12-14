@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ChevronDown, HelpCircle } from 'lucide-react';
 import type { StandaloneSeoEntry } from '../data/standaloneSeoContentPart1';
 import { registerFaqSchema } from '../seo';
+import { sanitizeHtml } from '../utils/sanitizeHtml';
 
 const PART1_KEYS = new Set([
   'home',
@@ -85,7 +86,7 @@ export const StandaloneSeoGuide: React.FC<StandaloneSeoGuideProps> = ({
 
         <div
           className="article-rendered-content text-sm sm:text-base text-[#292D2A] leading-[2.05] space-y-5"
-          dangerouslySetInnerHTML={{ __html: entry.bodyHtml }}
+          dangerouslySetInnerHTML={{ __html: sanitizeHtml(entry.bodyHtml) }}
         />
       </div>
 
@@ -126,7 +127,7 @@ export const StandaloneSeoGuide: React.FC<StandaloneSeoGuideProps> = ({
                   {isOpen && (
                     <div
                       className="px-4 pb-5 sm:px-5 sm:pb-5 pt-1 text-xs sm:text-sm text-[#555650] leading-[1.9] border-t border-[#E5E0D8] text-justify"
-                      dangerouslySetInnerHTML={{ __html: faq.a }}
+                      dangerouslySetInnerHTML={{ __html: sanitizeHtml(faq.a) }}
                     />
                   )}
                 </div>

@@ -25,6 +25,7 @@ import { getServiceSocialMeta } from '../utils/socialShareSeo';
 import { PARENT_CLINIC_LINKS, getParentServiceLink } from '../utils/parentClinicLinks';
 import { ClinicSpaceFigure, ClinicSpaceKey } from './ClinicSpaceFigure';
 import { ClinicalTrustFooter } from './ClinicalTrustFooter';
+import { sanitizeHtml } from '../utils/sanitizeHtml';
 
 const SERVICE_SPACE_MAP: Record<string, ClinicSpaceKey> = {
   'couples-therapy': 'tehran-sunlit-mustard-room',
@@ -249,7 +250,7 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
                 onClick={handleContentClick}
                 className="article-rendered-content"
               >
-                <div dangerouslySetInnerHTML={{ __html: service.bodyHtml }} />
+                <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(service.bodyHtml) }} />
                 <StructuredTablesSection tables={service.structuredTables} />
               </div>
             </article>

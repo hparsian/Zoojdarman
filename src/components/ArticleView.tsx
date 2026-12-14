@@ -21,6 +21,7 @@ import {
 import { SocialShareButtons } from './SocialShareButtons';
 import { ClinicalTrustFooter } from './ClinicalTrustFooter';
 import { getArticleSocialMeta } from '../utils/socialShareSeo';
+import { sanitizeHtml } from '../utils/sanitizeHtml';
 
 interface ArticleViewProps {
   slug: string;
@@ -261,7 +262,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
 
             <article className="bg-[#FCFBF8] rounded-2xl p-6 sm:p-11 border border-[#E5E0D8] mb-10">
               <div ref={contentRef} onClick={handleContentClick} className="article-rendered-content">
-                <div dangerouslySetInnerHTML={{ __html: article.bodyHtml }} />
+                <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(article.bodyHtml) }} />
                 <StructuredTablesSection tables={article.structuredTables} />
               </div>
             </article>

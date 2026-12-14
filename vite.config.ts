@@ -11,12 +11,17 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 3000,
-    allowedHosts: true,
+    allowedHosts: ['zoojdarman.ir', 'www.zoojdarman.ir', 'localhost', '127.0.0.1'],
   },
   preview: {
     host: '0.0.0.0',
     port: 3000,
-    allowedHosts: true,
+    allowedHosts: ['zoojdarman.ir', 'www.zoojdarman.ir', 'localhost', '127.0.0.1'],
+  },
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./src/test/setup.ts'],
+    globals: true,
   },
   build: {
     rollupOptions: {

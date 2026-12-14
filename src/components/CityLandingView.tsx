@@ -3,6 +3,7 @@ import { getCityBySlug } from '../data/citiesData';
 import { CITIES_META } from '../data/citiesMeta';
 import { getArticleMetaBySlug } from '../data/articlesMeta';
 import { registerFaqSchema } from '../seo';
+import { sanitizeHtml } from '../utils/sanitizeHtml';
 import { InnerPageTopBar } from './InnerPageTopBar';
 import { CitiesHubView } from './CitiesHubView';
 import { ClinicSpaceFigure } from './ClinicSpaceFigure';
@@ -216,7 +217,7 @@ export const CityLandingView: React.FC<CityLandingViewProps> = ({
           <article className="bg-[#FCFBF8] p-6 sm:p-10 rounded-2xl border border-[#E5E0D8]">
             <div
               className="article-rendered-content"
-              dangerouslySetInnerHTML={{ __html: cityData.detailedGuideHtml }}
+              dangerouslySetInnerHTML={{ __html: sanitizeHtml(cityData.detailedGuideHtml) }}
             />
           </article>
         )}

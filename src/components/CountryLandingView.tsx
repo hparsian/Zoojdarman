@@ -3,6 +3,7 @@ import { getCountryBySlug } from '../data/countriesData';
 import { COUNTRIES_META } from '../data/countriesMeta';
 import { getArticleMetaBySlug } from '../data/articlesMeta';
 import { registerFaqSchema } from '../seo';
+import { sanitizeHtml } from '../utils/sanitizeHtml';
 import { InnerPageTopBar } from './InnerPageTopBar';
 import { CountriesHubView } from './CountriesHubView';
 import { ClinicSpaceFigure } from './ClinicSpaceFigure';
@@ -203,7 +204,7 @@ export const CountryLandingView: React.FC<CountryLandingViewProps> = ({
           <article className="bg-[#FCFBF8] p-6 sm:p-10 rounded-2xl border border-[#E5E0D8]">
             <div
               className="article-rendered-content"
-              dangerouslySetInnerHTML={{ __html: countryData.detailedGuideHtml }}
+              dangerouslySetInnerHTML={{ __html: sanitizeHtml(countryData.detailedGuideHtml) }}
             />
           </article>
         )}

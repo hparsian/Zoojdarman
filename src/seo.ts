@@ -279,32 +279,67 @@ function jalaliToGregorian(
   return { year: gy, month: gm, day: gd };
 }
 
+function isLeapJalali(jy: number): boolean {
+  // Standard jalaali leap-year rule.
+  const a = (jy + 1595) % 33;
+  return [1, 5, 9, 13, 17, 22, 26, 30].includes(a);
+}
+
+function jalaliMonthLength(jy: number, jm: number): number {
+  if (jm <= 6) return 31;
+  if (jm <= 11) return 30;
+  return isLeapJalali(jy) ? 30 : 29;
+}
+
+function isValidGregorianDate(year: number, month: number, day: number): boolean {
+  if (!Number.isInteger(year) || !Number.isInteger(month) || !Number.isInteger(day)) return false;
+  if (month < 1 || month > 12 || day < 1) return false;
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return (
+    date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day
+  );
+}
+
 /**
  * تاریخ مقاله را از قالب‌های «۲۲ آبان ۱۴۰۵»، «آبان ۱۴۰۵» یا ISO به ISO تبدیل می‌کند.
  * اگر روز ذکر نشده باشد، اول ماه در نظر گرفته می‌شود.
  */
-function parsePersianDateToIso(raw?: string): string {
-  const fallback = '2026-11-12T10:00:00+03:30';
-  if (!raw) return fallback;
+export function parsePersianDateToIso(raw?: string): string | undefined {
+  if (!raw) return undefined;
   const toEn = (s: string) =>
     s
       .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
       .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
   const normalized = toEn(raw).trim();
-  const isoMatch = normalized.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if (isoMatch) {
-    return `${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}T10:00:00+03:30`;
+
+  // ISO date or datetime: validate without changing meaning.
+  const isoDateMatch = normalized.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (isoDateMatch) {
+    const [, y, m, d] = isoDateMatch;
+    if (!isValidGregorianDate(Number(y), Number(m), Number(d))) return undefined;
+    return `${y}-${m}-${d}T10:00:00+03:30`;
   }
-  const yearMatch = normalized.match(/(14\d{2})/);
+  const isoDateTimeMatch = normalized.match(/^(\d{4})-(\d{2})-(\d{2})T.+$/);
+  if (isoDateTimeMatch) {
+    const [, y, m, d] = isoDateTimeMatch;
+    if (!isValidGregorianDate(Number(y), Number(m), Number(d))) return undefined;
+    return normalized;
+  }
+
+  // Jalali (Persian) date: "22 آبان 1405" or "آبان 1405".
+  const yearMatch = normalized.match(/(1[34]\d{2})/);
   const monthIndex = JALALI_MONTHS.findIndex((m) => normalized.includes(m));
-  if (!yearMatch || monthIndex === -1) return fallback;
-  const dayMatch = normalized.replace(/14\d{2}/, ' ').match(/(\d{1,2})/);
-  const day = dayMatch ? Number(dayMatch[1]) : 1;
-  const { year, month, day: gregDay } = jalaliToGregorian(
-    Number(yearMatch[1]),
-    monthIndex + 1,
-    Math.min(Math.max(day, 1), 31)
-  );
+  if (!yearMatch || monthIndex === -1) return undefined;
+  const jy = Number(yearMatch[1]);
+  const jm = monthIndex + 1;
+  const withoutYear = normalized.replace(yearMatch[1], ' ');
+  const dayMatch = withoutYear.match(/(\d{1,2})/);
+  const jd = dayMatch ? Number(dayMatch[1]) : 1;
+  if (!Number.isInteger(jd) || jd < 1 || jd > jalaliMonthLength(jy, jm)) return undefined;
+  const { year, month, day: gregDay } = jalaliToGregorian(jy, jm, jd);
+  if (!isValidGregorianDate(year, month, gregDay)) return undefined;
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${year}-${pad(month)}-${pad(gregDay)}T10:00:00+03:30`;
 }
@@ -322,6 +357,9 @@ function articleSchema(slug: string, url: string): Record<string, unknown>[] {
     ])
   );
   const dateModified = parsePersianDateToIso(article.updatedAt);
+  const datePublished = (article as { publishedAt?: string }).publishedAt
+    ? parsePersianDateToIso((article as { publishedAt?: string }).publishedAt)
+    : undefined;
   return [
     {
       '@type': 'Article',
@@ -331,8 +369,8 @@ function articleSchema(slug: string, url: string): Record<string, unknown>[] {
       image: absoluteUrl(DEFAULT_IMAGE),
       inLanguage: 'fa-IR',
       mainEntityOfPage: { '@id': `${url}#webpage` },
-      datePublished: dateModified,
-      dateModified,
+      ...(datePublished ? { datePublished } : {}),
+      ...(dateModified ? { dateModified } : {}),
       wordCount: article.wordCount,
       keywords,
       publishingPrinciples: `${SITE_URL}/privacy-policy`,
@@ -792,7 +830,6 @@ function videosMainEntity(url: string): Record<string, unknown> {
         name: v.title,
         description: v.description,
         thumbnailUrl: [absoluteUrl(v.thumbnail)],
-        uploadDate: '2026-10-01T10:00:00+03:30',
         contentUrl: v.youtubeUrl,
         embedUrl: v.youtubeEmbedUrl,
         inLanguage: 'fa-IR',

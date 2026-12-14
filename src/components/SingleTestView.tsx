@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { getTestBySlug, testsData } from '../data/testsData';
 import { registerFaqSchema } from '../seo';
 import { InnerPageTopBar } from './InnerPageTopBar';
 import { ClinicalTrustFooter } from './ClinicalTrustFooter';
+import { sanitizeHtml } from '../utils/sanitizeHtml';
 import {
   ShieldCheck,
   Brain,
@@ -40,6 +41,7 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
   const [testCompleted, setTestCompleted] = useState(false);
   const [copiedResult, setCopiedResult] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -48,7 +50,17 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
     setSelectedOptionIndices({});
     setTestCompleted(false);
     setCopiedResult(false);
+    if (copyTimerRef.current) {
+      clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
   }, [testSlug]);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (!test?.faqs || test.faqs.length === 0) return;
@@ -85,22 +97,22 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
   const currentQuestion = test.questions[currentQuestionIndex];
 
   const handleSelectOption = (score: number, optionIndex: number) => {
-    const updated = {
-      ...selectedAnswers,
-      [currentQuestion.id]: score,
-    };
-    const updatedIndices = {
-      ...selectedOptionIndices,
-      [currentQuestion.id]: optionIndex,
-    };
-    setSelectedAnswers(updated);
-    setSelectedOptionIndices(updatedIndices);
+    // ثبت/ویرایش پاسخ بدون پیشروی خودکار، برای جلوگیری از ثبت تکراری.
+    setSelectedAnswers((prev) => ({ ...prev, [currentQuestion.id]: score }));
+    setSelectedOptionIndices((prev) => ({ ...prev, [currentQuestion.id]: optionIndex }));
+  };
 
+  const handleNext = () => {
+    if (selectedAnswers[currentQuestion.id] === undefined) return;
     if (currentQuestionIndex < test.questions.length - 1) {
-      setCurrentQuestionIndex(currentQuestionIndex + 1);
+      setCurrentQuestionIndex((i) => i + 1);
     } else {
       setTestCompleted(true);
     }
+  };
+
+  const handlePrev = () => {
+    if (currentQuestionIndex > 0) setCurrentQuestionIndex((i) => i - 1);
   };
 
   const handleReset = () => {
@@ -122,10 +134,34 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
     ? `خلاصه خودسنجی «${test.title}»:\n${diagnosis.level}\nتوضیح آموزشی: ${diagnosis.summary}\nلینک: https://zoojdarman.ir/tests/${test.slug}`
     : `خلاصه خودسنجی «${test.title}»:\nشاخص: ${scorePercentage} از ۱۰۰ (${diagnosis.level})\nتوضیح آموزشی: ${diagnosis.summary}\nلینک: https://zoojdarman.ir/tests/${test.slug}`;
 
-  const copyToClipboard = () => {
-    navigator.clipboard?.writeText(shareText);
-    setCopiedResult(true);
-    setTimeout(() => setCopiedResult(false), 3000);
+  const copyToClipboard = async () => {
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('clipboard-unavailable');
+      await navigator.clipboard.writeText(shareText);
+      setCopiedResult(true);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopiedResult(false), 3000);
+    } catch {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = shareText;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) {
+          setCopiedResult(true);
+          if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+          copyTimerRef.current = setTimeout(() => setCopiedResult(false), 3000);
+        } else {
+          setCopiedResult(false);
+        }
+      } catch {
+        setCopiedResult(false);
+      }
+    }
   };
 
   const otherTests = Object.values(testsData).filter((t) => t.id !== test.id);
@@ -214,7 +250,7 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
                 <div className="text-left">
                   <span className="text-xs text-[#6E6E68] block">پیشرفت</span>
                   <span className="text-sm font-bold text-[#344A42] tabular-nums" dir="ltr">
-                    {Math.round(((currentQuestionIndex + 1) / test.questions.length) * 100)}%
+                    {Math.round((Object.keys(selectedAnswers).length / test.questions.length) * 100)}%
                   </span>
                 </div>
               </div>
@@ -223,7 +259,7 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
                 <div
                   className="bg-[#344A42] h-full rounded-full transition-all duration-300"
                   style={{
-                    width: `${((currentQuestionIndex + 1) / test.questions.length) * 100}%`,
+                    width: `${(Object.keys(selectedAnswers).length / test.questions.length) * 100}%`,
                   }}
                 />
               </div>
@@ -273,17 +309,31 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
                 })}
               </div>
 
-              <div className="flex items-center justify-between text-xs text-[#6E6E68] pt-4 border-t border-[#E5E0D8]">
-                <span>پاسخ‌ها فقط در مرورگر شما پردازش می‌شوند و جایی ذخیره نمی‌گردند.</span>
-                {currentQuestionIndex > 0 && (
+              <div className="space-y-4 pt-4 border-t border-[#E5E0D8]">
+                <div className="flex items-center justify-between text-xs text-[#6E6E68]">
+                  <span>پاسخ‌ها فقط در مرورگر شما پردازش می‌شوند و جایی ذخیره نمی‌گردند.</span>
+                  <span className="tabular-nums">
+                    پاسخ‌داده‌شده: {Object.keys(selectedAnswers).length} از {test.questions.length}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-3">
                   <button
                     type="button"
-                    onClick={() => setCurrentQuestionIndex(currentQuestionIndex - 1)}
-                    className="font-semibold text-[#344A42] hover:underline cursor-pointer shrink-0 mr-3"
+                    onClick={handlePrev}
+                    disabled={currentQuestionIndex === 0}
+                    className="px-4 py-2.5 rounded-lg border border-[#CFC7BA] text-[#344A42] text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
                     پرسش قبلی
                   </button>
-                )}
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    disabled={selectedAnswers[currentQuestion.id] === undefined}
+                    className="flex-1 py-2.5 px-6 bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] rounded-lg text-xs font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    {currentQuestionIndex < test.questions.length - 1 ? 'پرسش بعدی' : 'مشاهده نتیجه'}
+                  </button>
+                </div>
               </div>
             </div>
           ) : (
@@ -441,7 +491,7 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
           <article className="bg-[#FCFBF8] rounded-2xl p-6 sm:p-10 border border-[#E5E0D8] mb-10">
             <div
               className="article-rendered-content"
-              dangerouslySetInnerHTML={{ __html: test.detailedGuideHtml }}
+              dangerouslySetInnerHTML={{ __html: sanitizeHtml(test.detailedGuideHtml) }}
             />
           </article>
         )}
