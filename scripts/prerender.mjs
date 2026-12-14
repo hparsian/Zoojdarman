@@ -128,9 +128,9 @@ try {
       .join('');
   }
 
-  function renderFaqsHtml(faqs) {
+  function renderFaqsHtml(faqs, label = 'سوالات متداول') {
     if (!faqs || faqs.length === 0) return '';
-    return `<section aria-label="سوالات متداول"><h2>پرسش‌های متداول</h2>${faqs
+    return `<section aria-label="${escapeHtml(label)}"><h2>پرسش‌های متداول</h2>${faqs
       .map((f) => `<article><h3>${escapeHtml(f.q)}</h3><p>${escapeHtml(f.a)}</p></article>`)
       .join('')}</section>`;
   }
@@ -160,7 +160,7 @@ try {
 
     const standaloneEntry = STANDALONE_SEO_CONTENT[route.type];
     const standaloneBlock = standaloneEntry
-      ? `<section><h2>${escapeHtml(standaloneEntry.heading)}</h2><article>${standaloneEntry.bodyHtml}</article>${renderFaqsHtml(standaloneEntry.faqs)}</section>`
+      ? `<section><h2>${escapeHtml(standaloneEntry.heading)}</h2><article>${standaloneEntry.bodyHtml}</article>${renderFaqsHtml(standaloneEntry.faqs, 'پرسش‌های تکمیلی')}</section>`
       : '';
 
     if (route.type === 'article') {

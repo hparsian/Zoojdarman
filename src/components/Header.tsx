@@ -62,9 +62,11 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <a href="#main-content" className="skip-link">
-        رفتن به محتوای اصلی
-      </a>
+      <nav aria-label="پرش به محتوا" className="skip-nav">
+        <a href="#main-content" className="skip-link">
+          رفتن به محتوای اصلی
+        </a>
+      </nav>
 
       <header className="sticky top-0 z-50 bg-[#F4F1EC]/95 backdrop-blur-md border-b border-[#E5E0D8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-6 sm:gap-8">
