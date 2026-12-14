@@ -81,7 +81,7 @@ const NotFoundView = lazy(() =>
   import('./components/NotFoundView').then((m) => ({ default: m.NotFoundView }))
 );
 
-function parseCurrentPath(): RouteState {
+export function parseCurrentPath(): RouteState {
   if (typeof window === 'undefined') return { type: 'home' };
   const path = window.location.pathname.replace(/\/$/, '');
   const hash = window.location.hash.replace(/^#/, '');
