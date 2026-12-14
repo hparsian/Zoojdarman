@@ -282,6 +282,20 @@ export const CoupleTestFlow: React.FC<CoupleTestFlowProps> = ({ test, onBack, on
             <ul className="mt-2 space-y-1">
               {safety.resources.map((r, i) => <li key={i}>• {r}</li>)}
             </ul>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button type="button" onClick={onBack} className="px-4 py-2 bg-[#F4F1EC] border border-[#CFC7BA] rounded-lg text-xs font-semibold cursor-pointer">
+                خروج از این صفحه
+              </button>
+              <a href="tel:110" className="px-4 py-2 bg-[#F4F1EC] border border-[#CFC7BA] rounded-lg text-xs font-semibold no-underline text-[#8C3F30]">
+                تماس با ۱۱۰
+              </a>
+              <a href="tel:123" className="px-4 py-2 bg-[#F4F1EC] border border-[#CFC7BA] rounded-lg text-xs font-semibold no-underline text-[#8C3F30]">
+                تماس با ۱۲۳
+              </a>
+            </div>
+            {safety.level === 'high-risk' && (
+              <p className="mt-2 font-semibold">گفت‌وگوی مشترک پیشنهاد نمی‌شود؛ برای امنیت خود از کمک تخصصی استفاده کنید.</p>
+            )}
           </div>
         )}
 
