@@ -56,7 +56,7 @@ export const ConsultationForm: React.FC = () => {
 
   const handleCopySummary = async () => {
     try {
-      await navigator.clipboard.writeText(summaryText);
+      await navigator.clipboard.writeText(`${summaryText}\nراه ارتباطی: ${contactWay.trim()}`);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
@@ -79,7 +79,7 @@ export const ConsultationForm: React.FC = () => {
               </h2>
               <p className="text-sm sm:text-base text-[#555650] leading-relaxed">
                 نیازی به نوشتن جزئیات خصوصی زندگی خود در فرم سایت نیست. تنها با انتخاب موضوع کلی و
-                شیوه جلسه، همکاران پذیرش برای هماهنگی ساعت مناسب با شما تماس می‌گیرند.
+                شیوه جلسه، می‌توانید درخواست آماده‌شده را برای هماهنگی ساعت مناسب به پذیرش ارسال کنید.
               </p>
             </div>
 
@@ -280,7 +280,7 @@ export const ConsultationForm: React.FC = () => {
                 </div>
 
                 <p className="text-xs text-[#555650] leading-relaxed">
-                  برای حفظ حریم خصوصی شما، هیچ اطلاعات حساس بالینی در این فرم ذخیره یا به پیام‌رسان‌ها منتقل نمی‌شود.
+                  اطلاعات فرم در سایت ذخیره یا خودکار ارسال نمی‌شود. در صورت انتخاب واتساپ یا ایمیل، خلاصه درخواست شامل راه ارتباطی و موضوع کلی به سرویس انتخابی منتقل می‌شود. از درج جزئیات حساس خودداری کنید.
                 </p>
 
                 <button
