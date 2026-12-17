@@ -26,3 +26,8 @@ describe('safetyScreening', () => {
     expect(r.level).toBe('caution');
   });
 });
+
+it.each(['خود‌آزاری', 'خود کشی', 'او مرا كتك زد', 'کنترل می‌کند'])('recognizes spelling variant %s', (note) => {
+  expect(screenText(note).level).toBe('high-risk');
+  expect(screenText(note).jointConversationRecommended).toBe(false);
+});
