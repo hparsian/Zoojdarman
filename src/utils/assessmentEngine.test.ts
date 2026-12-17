@@ -118,3 +118,13 @@ describe('assessmentEngine count', () => {
     if (r.kind === 'count') expect(r.score).toBe(1);
   });
 });
+
+ describe('assessment evaluation validation', () => {
+  it('rejects missing required responses', () => {
+    expect(() => evaluate(def, { q1: 3 })).toThrow('Invalid assessment answers');
+  });
+  it('rejects invalid and unknown responses', () => {
+    expect(() => evaluate(def, { q1: 9, q2: 1 })).toThrow();
+    expect(() => evaluate(def, { q1: 3, q2: 1, unknown: 2 })).toThrow();
+  });
+});
