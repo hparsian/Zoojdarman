@@ -163,6 +163,10 @@ export function validateAnswers(def: AssessmentDefinition, answers: AnswerMap): 
 }
 
 export function evaluate(def: AssessmentDefinition, answers: AnswerMap): EvaluationResult {
+  const validation = validateAnswers(def, answers);
+  if (!validation.valid) {
+    throw new Error('Invalid assessment answers: ' + validation.issues.map((issue) => issue.code).join(', '));
+  }
   const scoring = def.scoring;
   if (!scoring) {
     // default: sum
