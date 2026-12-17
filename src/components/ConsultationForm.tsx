@@ -36,6 +36,7 @@ export const ConsultationForm: React.FC = () => {
   const [timeSlot, setTimeSlot] = useState('عصر (۱۶ تا ۲۱)');
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
   const contactInputRef = useRef<HTMLInputElement | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -55,12 +56,13 @@ export const ConsultationForm: React.FC = () => {
   }\nموضوع کلی: ${topic}\nشیوه جلسه: ${format}\nبازه زمانی مناسب: ${timeSlot}`;
 
   const handleCopySummary = async () => {
+    setCopyError(false);
     try {
       await navigator.clipboard.writeText(`${summaryText}\nراه ارتباطی: ${contactWay.trim()}`);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      // clipboard blocked fallback ignored
+      setCopyError(true);
     }
   };
 
@@ -156,6 +158,7 @@ export const ConsultationForm: React.FC = () => {
                     </label>
                     <input
                       id="intake-name"
+                      maxLength={100}
                       type="text"
                       value={nameOrAlias}
                       onChange={(e) => setNameOrAlias(e.target.value)}
@@ -174,6 +177,7 @@ export const ConsultationForm: React.FC = () => {
                     <input
                       ref={contactInputRef}
                       id="intake-contact"
+                      maxLength={254}
                       type="text"
                       required
                       dir="ltr"
@@ -309,6 +313,7 @@ export const ConsultationForm: React.FC = () => {
                   {`${summaryText}\nراه ارتباطی: ${contactWay.trim()}`}
                 </div>
 
+                {copyError && <p role="alert" className="text-xs text-[#8C3F30]">کپی خودکار ممکن نیست؛ لطفاً متن خلاصه بالا را انتخاب و دستی کپی کنید.</p>}
                 <div className="flex flex-wrap items-center gap-3">
                   <a
                     href={`https://wa.me/989199087264?text=${encodeURIComponent(
