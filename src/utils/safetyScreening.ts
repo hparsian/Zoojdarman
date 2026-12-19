@@ -16,8 +16,8 @@ export interface SafetyScreeningResult {
 }
 
 const HIGH_RISK_KEYWORDS = [
-  'کتک', 'ضربه', 'خون', 'قتل', 'خودکشی', 'خود آزاری', 'تهدید', 'اسلحه', 'چاقو',
-  'کنترل می‌کند', 'اجبار', 'اجباری', 'زندانی', 'نمی‌گذارد', 'ضرب و شتم',
+  'کتک', 'ضربه', 'خون', 'قتل', 'خودکشی', 'خود آزاری', 'خودآزاری', 'خود کشی', 'خفه کردن', 'خفه می کند', 'تهدید', 'اسلحه', 'چاقو',
+  'کنترل می کند', 'اجبار', 'اجباری', 'زندانی', 'نمی گذارد', 'ضرب و شتم',
   'violence', 'hit', 'kill', 'suicide', 'threat', 'weapon', 'coercive', 'abuse',
 ];
 
@@ -27,8 +27,8 @@ const CAUTION_KEYWORDS = [
 ];
 
 const RESOURCES_HIGH = [
-  'در صورت خطر فوری با پلیس (۱۱۰) یا اورژانس اجتماعی (۱۲۳) تماس بگیرید.',
-  'در صورت احساس خطر جانی، فوراً محل را ترک کرده و به مکان امن بروید.',
+  'در ایران در صورت خطر فوری با پلیس (۱۱۰) یا اورژانس اجتماعی (۱۲۳) تماس بگیرید؛ در سایر کشورها با خدمات اضطراری محل زندگی خود تماس بگیرید.',
+  'اگر بدون افزایش خطر امکان‌پذیر است، به مکان امن بروید و از فرد مورد اعتماد کمک بخواهید.',
   'با یک متخصص سلامت روان یا مرکز مشاوره معتبر تماس بگیرید.',
 ];
 
@@ -37,19 +37,21 @@ const RESOURCES_CAUTION = [
 ];
 
 export function screenText(text: string): SafetyScreeningResult {
-  const normalized = (text || '').toLowerCase();
+  const normalized = (text || '').normalize('NFKC').toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\u200d]/g, ' ').replace(/\s+/g, ' ');
+  // Preserve existing matches while also recognizing Arabic vowel marks and tatweel.
+  const withoutArabicMarks = normalized.replace(/[\u0640\u064b-\u065f\u0670]/g, '');
   const flags: string[] = [];
   let level: SafetyLevel = 'safe';
 
   for (const kw of HIGH_RISK_KEYWORDS) {
-    if (normalized.includes(kw.toLowerCase())) {
+    if (normalized.includes(kw.toLowerCase()) || withoutArabicMarks.includes(kw.toLowerCase())) {
       flags.push(kw);
       level = 'high-risk';
     }
   }
   if (level !== 'high-risk') {
     for (const kw of CAUTION_KEYWORDS) {
-      if (normalized.includes(kw.toLowerCase())) {
+      if (normalized.includes(kw.toLowerCase()) || withoutArabicMarks.includes(kw.toLowerCase())) {
         flags.push(kw);
         level = 'caution';
       }
