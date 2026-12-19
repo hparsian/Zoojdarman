@@ -128,3 +128,14 @@ describe('assessmentEngine count', () => {
     expect(() => evaluate(def, { q1: 3, q2: 1, unknown: 2 })).toThrow();
   });
 });
+
+describe('optional answer score bounds', () => {
+  it('excludes unanswered optional items from sum bounds', () => {
+    expect(evaluate(def, { q1: 1, q2: 3 })).toMatchObject({ kind: 'scale', score: 2, min: 2, max: 6 });
+    expect(evaluate(def, { q1: 1, q2: 3, q3: 1 })).toMatchObject({ kind: 'scale', score: 3, min: 3, max: 9 });
+  });
+  it('excludes unanswered optional items from subscale bounds', () => {
+    const sub: AssessmentDefinition = { ...def, scoring: { kind: 'subscales', subscales: [{ id: 's', label: 'S', questionIds: ['q1', 'q2', 'q3'], multiplier: 2 }] } };
+    expect(evaluate(sub, { q1: 1, q2: 3 })).toMatchObject({ kind: 'multiscale', scales: [{ score: 4, min: 4, max: 12 }] });
+  });
+});
