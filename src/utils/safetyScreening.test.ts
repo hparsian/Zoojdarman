@@ -31,3 +31,8 @@ it.each(['خود‌آزاری', 'خود کشی', 'او مرا كتك زد', 'ک�
   expect(screenText(note).level).toBe('high-risk');
   expect(screenText(note).jointConversationRecommended).toBe(false);
 });
+
+it.each(['او مرا کَتک زد', 'خودکُشی', 'تهـدید'])('recognizes marked risk text %s', (note) => {
+  expect(screenText(note).level).toBe('high-risk');
+  expect(screenText(note).jointConversationRecommended).toBe(false);
+});
