@@ -36,3 +36,8 @@ it.each(['او مرا کَتک زد', 'خودکُشی', 'تهـدید'])('recogn
   expect(screenText(note).level).toBe('high-risk');
   expect(screenText(note).jointConversationRecommended).toBe(false);
 });
+
+it.each(['نمیگذارد', 'خفه میکند', 'کنترل میکند'])('recognizes joined Persian risk phrase %s', (note) => {
+  expect(screenText(note).level).toBe('high-risk');
+  expect(screenText(note).jointConversationRecommended).toBe(false);
+});

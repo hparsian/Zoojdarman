@@ -40,18 +40,24 @@ export function screenText(text: string): SafetyScreeningResult {
   const normalized = (text || '').normalize('NFKC').toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\u200d]/g, ' ').replace(/\s+/g, ' ');
   // Preserve existing matches while also recognizing Arabic vowel marks and tatweel.
   const withoutArabicMarks = normalized.replace(/[\u0640\u064b-\u065f\u0670]/g, '');
+  const compactPersian = withoutArabicMarks.replace(/ /g, '');
+  const matches = (kw: string) => {
+    const key = kw.toLowerCase();
+    return normalized.includes(key) || withoutArabicMarks.includes(key) ||
+      (/[\u0600-\u06ff]/.test(key) && key.includes(' ') && compactPersian.includes(key.replace(/ /g, '')));
+  };
   const flags: string[] = [];
   let level: SafetyLevel = 'safe';
 
   for (const kw of HIGH_RISK_KEYWORDS) {
-    if (normalized.includes(kw.toLowerCase()) || withoutArabicMarks.includes(kw.toLowerCase())) {
+    if (matches(kw)) {
       flags.push(kw);
       level = 'high-risk';
     }
   }
   if (level !== 'high-risk') {
     for (const kw of CAUTION_KEYWORDS) {
-      if (normalized.includes(kw.toLowerCase()) || withoutArabicMarks.includes(kw.toLowerCase())) {
+      if (matches(kw)) {
         flags.push(kw);
         level = 'caution';
       }
