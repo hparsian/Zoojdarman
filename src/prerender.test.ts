@@ -4,6 +4,17 @@ import path from 'node:path';
 import { getRelatedArticleMeta } from './data/relatedArticles';
 
 describe('prerender output', () => {
+
+  it('ships the public crawl policy and sitemap in the build output', () => {
+    const publicRobots = fs.readFileSync(path.resolve(process.cwd(), 'public', 'robots.txt'), 'utf8');
+    const robots = fs.readFileSync(path.resolve(process.cwd(), 'dist', 'robots.txt'), 'utf8');
+    expect(robots).toBe(publicRobots);
+    expect(robots).toMatch(/^Sitemap:\s*https:\/\/zoojdarman\.ir\/sitemap\.xml\s*$/im);
+    expect(robots).not.toMatch(/^Disallow:[ \t]*\/[ \t]*(?:#.*)?$/im);
+    expect(fs.readFileSync(path.resolve(process.cwd(), 'dist', 'sitemap.xml'), 'utf8'))
+      .toBe(fs.readFileSync(path.resolve(process.cwd(), 'public', 'sitemap.xml'), 'utf8'));
+  });
+
   it('home HTML has an H1 and canonical', () => {
     const file = path.resolve(process.cwd(), 'dist', 'index.html');
     const html = fs.readFileSync(file, 'utf8');
