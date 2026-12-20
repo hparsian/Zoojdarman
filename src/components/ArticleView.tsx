@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { loadArticle } from '../data/articles';
 import type { Article } from '../types';
-import { articlesMeta } from '../data/articlesMeta';
+import { getRelatedArticleMeta } from '../data/relatedArticles';
 import { registerFaqSchema } from '../seo';
 import { TableOfContents } from './TableOfContents';
 import { InnerPageTopBar } from './InnerPageTopBar';
@@ -126,13 +126,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
     );
   }
 
-  const relatedSameCat = articlesMeta.filter(
-    (a) => a.slug !== article.slug && a.category === article.category
-  );
-  const related = (relatedSameCat.length >= 3
-    ? relatedSameCat
-    : [...relatedSameCat, ...articlesMeta.filter((a) => a.slug !== article.slug && a.category !== article.category)]
-  ).slice(0, 3);
+  const related = getRelatedArticleMeta(article.slug);
 
   const navigateInternal = (path: string) => {
     const cleanPath = path.replace(/\/+$/, '') || '/';
