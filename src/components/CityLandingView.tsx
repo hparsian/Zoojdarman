@@ -6,6 +6,7 @@ import { registerFaqSchema } from '../seo';
 import { sanitizeHtml } from '../utils/sanitizeHtml';
 import { InnerPageTopBar } from './InnerPageTopBar';
 import { CitiesHubView } from './CitiesHubView';
+import { ParentClinicBridge } from './ParentClinicBridge';
 import { ClinicSpaceFigure } from './ClinicSpaceFigure';
 import {
   MapPin,
@@ -285,6 +286,8 @@ export const CityLandingView: React.FC<CityLandingViewProps> = ({
             </div>
           </div>
         )}
+
+        <ParentClinicBridge topic={cityData.slug === 'couples-therapist-tehran' ? 'tehran' : 'online'} />
 
         {/* Other Major Iranian Cities Directory */}
         <div className="bg-[#344A42] text-[#FCFBF8] p-6 sm:p-8 rounded-2xl space-y-5">

@@ -79,7 +79,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onBack, onNavigateTool
             </div>
             <span className="text-xs text-[#6B6D67] font-medium mb-1">تماس تلفنی مستقیم</span>
             <span className="text-sm font-bold text-[#292D2A]" dir="ltr">۰۹۱۹ ۹۰۸ ۷۲۶۴</span>
-            <span className="text-[11px] text-[#6B6D67] mt-1">شنبه تا چهارشنبه ۹ تا ۲۱ · پنج‌شنبه تا ۱۸</span>
+            <span className="text-[11px] text-[#6B6D67] mt-1">شنبه تا چهارشنبه ۱۱ تا ۱۹ · پنج‌شنبه ۱۱ تا ۱۵ · جمعه تعطیل</span>
           </a>
 
           <a
@@ -120,7 +120,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onBack, onNavigateTool
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm text-[#555650]">
             <div className="space-y-3 leading-relaxed">
               <p>
-                <strong className="text-[#292D2A]">آدرس جلسات حضوری:</strong> تهران، پونک (منطقه ۲)، کلینیک تخصصی روان‌شناسی{' '}
+                <strong className="text-[#292D2A]">آدرس جلسات حضوری:</strong> تهران، پونک، بلوار عدل شمالی، کوچه کربلایی، کلینیک تخصصی روان‌شناسی{' '}
                 <a
                   href={PARENT_CLINIC_LINKS.aboutClinic}
                   target="_blank"
@@ -172,8 +172,9 @@ export const ContactView: React.FC<ContactViewProps> = ({ onBack, onNavigateTool
                 <span>ساعات کاری پذیرش کلینیک:</span>
               </p>
               <ul className="space-y-1.5 text-xs">
-                <li>شنبه تا چهارشنبه: ۹:۰۰ صبح الی ۲۱:۰۰ شب</li>
-                <li>پنج‌شنبه‌ها: ۹:۰۰ صبح الی ۱۸:۰۰ عصر</li>
+                <li>شنبه تا چهارشنبه: ۱۱:۰۰ صبح الی ۱۹:۰۰</li>
+                <li>پنج‌شنبه‌ها: ۱۱:۰۰ صبح الی ۱۵:۰۰</li>
+                <li>جمعه‌ها: تعطیل</li>
                 <li>جمعه‌ها و ایام تعطیل رسمی: پذیرش آنلاین با هماهنگی قبلی</li>
               </ul>
               <div className="pt-3 border-t border-[#E5E0D8] text-[11px] text-[#6B6D67]">

@@ -498,7 +498,7 @@ function parentClinicNode(): Record<string, unknown> {
     hasMap: GOOGLE_MAPS_URL,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'منطقه ۲، پونک، کلینیک تخصصی پیوند امن',
+      streetAddress: 'پونک، بلوار عدل شمالی، کوچه کربلایی',
       addressLocality: 'تهران',
       addressRegion: 'منطقه ۲',
       addressCountry: 'IR',
@@ -634,7 +634,7 @@ function therapistEntityNode(): Record<string, unknown> {
     workLocation: { '@id': CLINIC_ID },
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'منطقه ۲، پونک، کلینیک تخصصی پیوند امن',
+      streetAddress: 'پونک، بلوار عدل شمالی، کوچه کربلایی',
       addressLocality: 'تهران',
       addressRegion: 'منطقه ۲',
       addressCountry: 'IR',
@@ -725,14 +725,14 @@ function clinicEntityNode(): Record<string, unknown> {
       {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday'],
-        opens: '09:00',
-        closes: '21:00',
+        opens: '11:00',
+        closes: '19:00',
       },
       {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Thursday'],
-        opens: '09:00',
-        closes: '18:00',
+        opens: '11:00',
+        closes: '15:00',
       },
     ],
     contactPoint: [
@@ -753,7 +753,7 @@ function clinicEntityNode(): Record<string, unknown> {
     ],
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'منطقه ۲، پونک، کلینیک تخصصی پیوند امن',
+      streetAddress: 'پونک، بلوار عدل شمالی، کوچه کربلایی',
       addressLocality: 'تهران',
       addressRegion: 'منطقه ۲',
       addressCountry: 'IR',
@@ -786,7 +786,7 @@ function homeJsonLdSchema(url: string): Record<string, unknown>[] {
         {
           '@type': 'SiteNavigationElement',
           position: 1,
-          name: 'زوج درمانگر در تهران (حضوری و آنلاین)',
+          name: 'راهنمای آموزشی انتخاب زوج‌درمانگر در تهران',
           url: `${SITE_URL}/services/couples-therapy`,
         },
         {
@@ -804,7 +804,7 @@ function homeJsonLdSchema(url: string): Record<string, unknown>[] {
         {
           '@type': 'SiteNavigationElement',
           position: 4,
-          name: 'تعرفه جلسات ۱۴۰۵',
+          name: 'راهنمای آموزشی تعرفه جلسات',
           url: `${SITE_URL}/fees`,
         },
         {
@@ -928,9 +928,9 @@ export function seoForRoute(route: RouteState): SeoPage {
 
     case 'services':
       return {
-        title: 'خدمات تخصصی زوج درمان، مشاوره خیانت و بهبود روابط عاطفی | مهناز خوینی',
+        title: 'راهنمای آموزشی موضوعات زوج‌درمانی، خیانت و روابط عاطفی | مهناز خوینی',
         description:
-          '۶ خدمت تخصصی زوج درمان شناختی-رفتاری (CBCT)، مشاوره خیانت، طلاق آگاهانه، پیش از ازدواج، الگوهای رابطه و مشاوره آنلاین با مهناز خوینی.',
+          'راهنمای آموزشی ۶ موضوع زوج‌درمانی، خیانت، طلاق، پیش از ازدواج، الگوهای رابطه و مشاوره آنلاین؛ رزرو جلسه در کلینیک پیوند امن.',
         path: '/services',
         webPageType: 'CollectionPage',
         mainEntity: {
@@ -975,7 +975,7 @@ export function seoForRoute(route: RouteState): SeoPage {
 
     case 'fees':
       return {
-        title: 'تعرفه و هزینه زوج درمانی ۱۴۰۵ و بیمه تکمیلی | مهناز خوینی',
+        title: 'راهنمای آموزشی تعرفه زوج‌درمانی و بیمه تکمیلی | مهناز خوینی',
         description:
           'تعرفه مصوب زوج درمانی، مشاوره خیانت و پیش از ازدواج، شرایط فاکتور بیمه تکمیلی، پرداخت ارزی و راهنمای برنامه‌ریزی جلسات.',
         path: '/fees',
@@ -1023,7 +1023,7 @@ export function seoForRoute(route: RouteState): SeoPage {
 
     case 'contact':
       return {
-        title: 'رزرو وقت و تماس با مرکز تخصصی زوج درمان مهناز خوینی | تهران و آنلاین',
+        title: 'تماس با مرکز آموزشی زوج‌درمان و راهنمای رزرو در پیوند امن | مهناز خوینی',
         description:
           'رزرو وقت حضوری در تهران و مشاوره آنلاین سراسر جهان؛ آدرس کلینیک پیوند امن، ساعات کاری، تماس مستقیم و هماهنگی نوبت.',
         path: '/contact',
@@ -1087,7 +1087,7 @@ export function seoForRoute(route: RouteState): SeoPage {
           {
             '@type': 'Service',
             '@id': `${url}#service`,
-            name: `مشاوره آنلاین زوج درمانی و درمان خیانت در ${city.cityName}`,
+            name: `راهنمای آموزشی زوج‌درمانی برای زوج‌های ${city.cityName}`,
             description: city.metaDescription,
             url,
             inLanguage: 'fa-IR',
@@ -1111,9 +1111,9 @@ export function seoForRoute(route: RouteState): SeoPage {
 
     case 'cities':
       return {
-        title: 'پایگاه سراسری پوشش زوج درمانی آنلاین در شهرهای ایران | مهناز خوینی',
+        title: 'راهنمای آموزشی زوج‌درمانی برای شهرهای ایران؛ معیارهای انتخاب درمانگر | مهناز خوینی',
         description:
-          'ارائه خدمات تخصصی مشاوره آنلاین زوج درمانی، درمان خیانت و طلاق عاطفی برای تهران، کرج، مشهد، اصفهان، شیراز، تبریز، اهواز، رشت، کرمان و سراسر ایران.',
+          'راهنمای آموزشی انتخاب زوج‌درمانگر برای تهران، کرج، مشهد، اصفهان، شیراز، تبریز، اهواز، رشت و کرمان؛ رزرو جلسه در کلینیک پیوند امن.',
         path: '/cities',
         webPageType: 'CollectionPage',
         mainEntity: {
@@ -1147,7 +1147,7 @@ export function seoForRoute(route: RouteState): SeoPage {
           {
             '@type': 'Service',
             '@id': `${url}#service`,
-            name: `مشاوره آنلاین زوج درمانی برای ایرانیان مقیم ${country.countryNameFa}`,
+            name: `راهنمای آموزشی زوج‌درمانی آنلاین برای ایرانیان مقیم ${country.countryNameFa}`,
             description: country.metaDescription,
             url,
             inLanguage: 'fa-IR',
@@ -1171,9 +1171,9 @@ export function seoForRoute(route: RouteState): SeoPage {
 
     case 'countries':
       return {
-        title: 'زوج درمانی آنلاین برای ایرانیان خارج از کشور | مهناز خوینی',
+        title: 'راهنمای آموزشی زوج‌درمانی آنلاین برای ایرانیان خارج از کشور | مهناز خوینی',
         description:
-          'ارائه خدمات تخصصی مشاوره زوج درمانی آنلاین فارسی‌زبان برای ایرانیان مقیم کانادا، آمریکا، آلمان، انگلیس، استرالیا، امارات (دبی)، سوئد و ترکیه با مهناز خوینی.',
+          'راهنمای آموزشی مشاوره آنلاین فارسی‌زبان برای ایرانیان مقیم کانادا، آمریکا، آلمان، انگلیس، استرالیا، امارات، سوئد و ترکیه؛ رزرو در کلینیک پیوند امن.',
         path: '/countries',
         webPageType: 'CollectionPage',
         mainEntity: {

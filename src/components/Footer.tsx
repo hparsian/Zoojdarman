@@ -86,7 +86,7 @@ export const Footer: React.FC<FooterProps> = ({
                   rel="noopener noreferrer"
                   className="hover:text-[#FCFBF8] underline underline-offset-4 decoration-[#8FAE9B]/50 transition-colors"
                 >
-                  تهران، پونک (منطقه ۲)، کلینیک پیوند امن
+                  تهران، پونک، بلوار عدل شمالی، کوچه کربلایی
                 </a>
               </div>
               <div className="flex items-center gap-2">

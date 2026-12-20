@@ -123,7 +123,7 @@ export const ConsultationForm: React.FC = () => {
                 <div>
                   <span className="font-bold text-[#292D2A] block">ساعات پاسخگویی و جلسات</span>
                   <p className="text-xs sm:text-sm text-[#555650] leading-relaxed mt-1">
-                    شنبه تا چهارشنبه ۹ تا ۲۱ · پنج‌شنبه‌ها تا ۱۸ (جمعه‌ها ویژه ایرانیان خارج از کشور با هماهنگی قبلی)
+                    شنبه تا چهارشنبه ۱۱ تا ۱۹ · پنج‌شنبه ۱۱ تا ۱۵ · جمعه تعطیل
                   </p>
                 </div>
               </div>

@@ -6,6 +6,7 @@ import { registerFaqSchema } from '../seo';
 import { sanitizeHtml } from '../utils/sanitizeHtml';
 import { InnerPageTopBar } from './InnerPageTopBar';
 import { CountriesHubView } from './CountriesHubView';
+import { ParentClinicBridge } from './ParentClinicBridge';
 import { ClinicSpaceFigure } from './ClinicSpaceFigure';
 import {
   Globe,
@@ -272,6 +273,8 @@ export const CountryLandingView: React.FC<CountryLandingViewProps> = ({
         )}
 
         {/* Global Countries Directory */}
+        <ParentClinicBridge topic="abroad" />
+
         <div className="bg-[#344A42] text-[#FCFBF8] p-6 sm:p-8 rounded-2xl space-y-5">
           <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#DCE4DE] border-b border-[#8FAE9B]/20 pb-3">
             <Globe className="w-4 h-4" />

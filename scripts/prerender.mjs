@@ -103,6 +103,35 @@ try {
   const { VIDEOS_DATA } = await vite.ssrLoadModule('/src/data/videosData.ts');
   const { STANDALONE_SEO_CONTENT } = await vite.ssrLoadModule('/src/data/standaloneSeoContent.ts');
   const { mainFaqsList } = await vite.ssrLoadModule('/src/data/faqsData.ts');
+  const { getParentLinksForTopic, parentTopicForArticle } =
+    await vite.ssrLoadModule('/src/utils/parentClinicLinks.ts');
+
+  // زوج‌درمان آموزشی است؛ بلوک رزرو پیوند امن باید در HTML پیش‌رندر هم باشد.
+  function renderParentBridgeHtml(route) {
+    let topic = null;
+    if (route.type === 'article') {
+      const a = getArticleBySlug(route.slug);
+      topic = parentTopicForArticle(route.slug, a?.category || '');
+    } else if (route.type === 'service') {
+      topic =
+        {
+          'infidelity-counseling': 'infidelity',
+          'divorce-counseling': 'divorce',
+          'premarital-counseling': 'premarital',
+          'online-counseling': 'abroad',
+          'relationship-patterns-therapy': 'family',
+        }[route.slug] || 'couples';
+    } else if (route.type === 'city') {
+      topic = route.citySlug === 'couples-therapist-tehran' ? 'tehran' : 'online';
+    } else if (route.type === 'country') {
+      topic = 'abroad';
+    }
+    if (!topic) return '';
+    const links = getParentLinksForTopic(topic)
+      .map((l) => `<li><a href="${escapeHtml(l.url)}">${escapeHtml(l.label)}</a></li>`)
+      .join('');
+    return `<section aria-label="رزرو و خدمات کلینیک پیوند امن"><h2>رزرو و خدمات کلینیک پیوند امن</h2><p>این صفحه راهنمای آموزشی است؛ برای رزرو جلسه و مشاهده خدمات کلینیک، به وب‌سایت کلینیک پیوند امن مراجعه کنید. ساعت کاری کلینیک: شنبه تا چهارشنبه ۱۱ تا ۱۹، پنج‌شنبه ۱۱ تا ۱۵، جمعه تعطیل.</p><ul>${links}</ul></section>`;
+  }
 
   const escapeHtml = (str = '') =>
     String(str)
@@ -250,7 +279,7 @@ try {
       mainHtml += renderFaqsHtml(faqs);
     }
 
-    return `<div style="direction:rtl;text-align:right;max-width:960px;margin:0 auto;padding:24px;font-family:Vazirmatn,sans-serif"><header>${navLinks}</header>${bcHtml}<main>${mainHtml}</main></div>`;
+    return `<div style="direction:rtl;text-align:right;max-width:960px;margin:0 auto;padding:24px;font-family:Vazirmatn,sans-serif"><header>${navLinks}</header>${bcHtml}<main>${mainHtml}${renderParentBridgeHtml(route)}</main></div>`;
   }
 
   function faqsForRoute(route) {
