@@ -12,8 +12,8 @@ export const CLINIC_PROFILE = {
   membershipValidUntilIso: '2028-04-20',
   pcoiranHomeUrl: 'https://pcoiran.ir',
   clinicName: 'کلینیک تخصصی روان‌شناسی پیوند امن',
-  addressShort: 'تهران، پونک (منطقه ۲)، کلینیک تخصصی پیوند امن',
-  addressStreet: 'منطقه ۲ تهران، پونک، کلینیک تخصصی پیوند امن',
+  addressShort: 'تهران، پونک، بلوار عدل شمالی، کوچه کربلایی',
+  addressStreet: 'پونک، بلوار عدل شمالی، کوچه کربلایی',
   googleMapsUrl: 'https://maps.app.goo.gl/b9dx9xeA69wJJPzd6',
   phoneLandlineDisplay: '۰۲۱ ۴۴۶۰۰۹۸۰',
   phoneLandlineTel: '+982144600980',
@@ -21,5 +21,5 @@ export const CLINIC_PROFILE = {
   phoneMobileTel: '+989199087264',
   whatsappBase: 'https://wa.me/989199087264',
   email: 'Khoini.1988@gmail.com',
-  hoursSummary: 'شنبه تا چهارشنبه ۹ تا ۲۱ · پنج‌شنبه‌ها تا ۱۸ (جمعه آنلاین با هماهنگی)',
+  hoursSummary: 'شنبه تا چهارشنبه ۱۱ تا ۱۹ · پنج‌شنبه ۱۱ تا ۱۵ · جمعه تعطیل',
 } as const;

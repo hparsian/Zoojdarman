@@ -23,6 +23,7 @@ import {
 import { SocialShareButtons } from './SocialShareButtons';
 import { getServiceSocialMeta } from '../utils/socialShareSeo';
 import { PARENT_CLINIC_LINKS, getParentServiceLink } from '../utils/parentClinicLinks';
+import { ParentClinicBridge } from './ParentClinicBridge';
 import { ClinicSpaceFigure, ClinicSpaceKey } from './ClinicSpaceFigure';
 import { ClinicalTrustFooter } from './ClinicalTrustFooter';
 import { sanitizeHtml } from '../utils/sanitizeHtml';
@@ -317,6 +318,22 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
                 </a>
               </div>
             </div>
+
+            <ParentClinicBridge
+              topic={
+                service.slug === 'infidelity-counseling'
+                  ? 'infidelity'
+                  : service.slug === 'divorce-counseling'
+                    ? 'divorce'
+                    : service.slug === 'premarital-counseling'
+                      ? 'premarital'
+                      : service.slug === 'online-counseling'
+                        ? 'abroad'
+                        : service.slug === 'relationship-patterns-therapy'
+                          ? 'family'
+                          : 'couples'
+              }
+            />
 
             <ClinicalTrustFooter
               context="service"

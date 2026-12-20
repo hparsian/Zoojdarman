@@ -20,6 +20,8 @@ import {
 } from './StructuredContentBlocks';
 import { SocialShareButtons } from './SocialShareButtons';
 import { ClinicalTrustFooter } from './ClinicalTrustFooter';
+import { ParentClinicBridge } from './ParentClinicBridge';
+import { parentTopicForArticle } from '../utils/parentClinicLinks';
 import { getArticleSocialMeta } from '../utils/socialShareSeo';
 import { sanitizeHtml } from '../utils/sanitizeHtml';
 
@@ -298,6 +300,8 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
                 </a>
               </div>
             </div>
+
+            <ParentClinicBridge topic={parentTopicForArticle(article.slug, article.category)} />
 
             <ClinicalTrustFooter
               context="article"
