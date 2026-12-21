@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
+// jsdom is installed for the test runtime but has no bundled declarations.
+// @ts-expect-error TS7016: keep the untyped boundary limited to this import.
 import { JSDOM } from 'jsdom';
 import path from 'node:path';
 import { getRelatedArticleMeta } from './data/relatedArticles';
@@ -28,7 +30,7 @@ describe('prerender output', () => {
       const html = fs.readFileSync(file, 'utf8');
       const dom = new JSDOM(html);
       try {
-        const doc = dom.window.document;
+        const doc: Document = dom.window.document;
         expect(doc.head.querySelectorAll('title').length, url).toBe(1);
         expect(doc.head.querySelectorAll('meta[name="description"]').length, url).toBe(1);
         const title = normalize(doc.title);
