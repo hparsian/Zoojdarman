@@ -90,6 +90,7 @@ const vite = await createServer({
 try {
   const { applySeo, seoForRoute, registerFaqSchema } = await vite.ssrLoadModule('/src/seo.ts');
   const { getArticleBySlug } = await vite.ssrLoadModule('/src/data/articlesFull.ts');
+  const { getRelatedArticleMeta } = await vite.ssrLoadModule('/src/data/relatedArticles.ts');
   const { getServiceBySlug } = await vite.ssrLoadModule('/src/data/services.ts');
   const { getTestBySlug } = await vite.ssrLoadModule('/src/data/testsData.ts');
   const { getCityBySlug } = await vite.ssrLoadModule('/src/data/citiesData.ts');
@@ -199,7 +200,13 @@ try {
           a.takeaways && a.takeaways.length > 0
             ? `<section><h2>نکات کلیدی</h2><ul>${a.takeaways.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul></section>`
             : '';
-        mainHtml = `<h1>${escapeHtml(a.h1 || a.title)}</h1><p>${escapeHtml(a.description)}</p>${takeawaysHtml}<article>${a.bodyHtml || ''}${renderStructuredTablesHtml(a.structuredTables)}</article>${renderFaqsHtml(a.faqs)}`;
+        const relatedLinks = getRelatedArticleMeta(a.slug)
+          .map((related) => `<li><a href="/articles/${escapeHtml(related.slug)}">${escapeHtml(related.h1 || related.title)}</a></li>`)
+          .join('');
+        const relatedHtml = relatedLinks
+          ? `<section aria-label="مقالات مرتبط پیشنهادی"><h2>مقالات مرتبط پیشنهادی</h2><ul>${relatedLinks}</ul></section>`
+          : '';
+        mainHtml = `<h1>${escapeHtml(a.h1 || a.title)}</h1><p>${escapeHtml(a.description)}</p>${takeawaysHtml}<article>${a.bodyHtml || ''}${renderStructuredTablesHtml(a.structuredTables)}</article>${renderFaqsHtml(a.faqs)}${relatedHtml}`;
       }
     } else if (route.type === 'service') {
       const s = getServiceBySlug(route.slug);

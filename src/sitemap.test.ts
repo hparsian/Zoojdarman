@@ -34,4 +34,18 @@ describe('sitemap and routes', () => {
     const paths = readSitemapPaths();
     expect(paths).not.toContain('/404');
   });
+  it('keeps permanent legacy redirects out of the sitemap and their destinations in it', () => {
+    const paths = readSitemapPaths();
+    const config = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf8')) as {
+      redirects: { source: string; destination: string; permanent: boolean }[];
+    };
+    expect(config.redirects.length).toBeGreaterThan(0);
+    for (const redirect of config.redirects) {
+      expect(redirect.permanent, redirect.source).toBe(true);
+      expect(paths, redirect.source).not.toContain(redirect.source);
+      expect(paths, redirect.destination).toContain(redirect.destination);
+      expect(config.redirects.map(r => r.source), redirect.destination).not.toContain(redirect.destination);
+    }
+  });
+
 });

@@ -163,6 +163,10 @@ export function validateAnswers(def: AssessmentDefinition, answers: AnswerMap): 
 }
 
 export function evaluate(def: AssessmentDefinition, answers: AnswerMap): EvaluationResult {
+  const validation = validateAnswers(def, answers);
+  if (!validation.valid) {
+    throw new Error('Invalid assessment answers: ' + validation.issues.map((issue) => issue.code).join(', '));
+  }
   const scoring = def.scoring;
   if (!scoring) {
     // default: sum
@@ -183,10 +187,10 @@ function evaluateSum(def: AssessmentDefinition, answers: AnswerMap, scoring: Sum
     const vals = opts.map((o) => o.value);
     const qMin = Math.min(...vals);
     const qMax = Math.max(...vals);
-    minRaw += qMin;
-    maxRaw += qMax;
     const a = answers[q.id];
     if (a === undefined) continue;
+    minRaw += qMin;
+    maxRaw += qMax;
     const v = reverseIfNeeded(q, a, opts);
     raw += v;
   }
@@ -210,10 +214,10 @@ function evaluateSubscales(def: AssessmentDefinition, answers: AnswerMap, scorin
       const vals = opts.map((o) => o.value);
       const qMin = Math.min(...vals);
       const qMax = Math.max(...vals);
-      minRaw += qMin;
-      maxRaw += qMax;
       const a = answers[qid];
       if (a === undefined) continue;
+      minRaw += qMin;
+      maxRaw += qMax;
       const v = reverseIfNeeded(q, a, opts);
       raw += v;
     }
