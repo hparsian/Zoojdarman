@@ -483,7 +483,7 @@ export const STANDALONE_SEO_PART2: Record<string, StandaloneSeoEntry> = {
       <tr>
         <td><strong>سردی عاطفی و طلاق خاموش</strong></td>
         <td>زندگی هم‌خانه‌ای، قهرهای طولانی، بی‌تفاوتی، فکر مداوم به جدایی و طلاق</td>
-        <td><a href="/articles/emotional-divorce">طلاق عاطفی</a> | <a href="/articles/silent-divorce-emotional-separation">طلاق خاموش</a> | <a href="/tests/gottman-divorce-predictor">تست طلاق گاتمن</a></td>
+        <td><a href="/articles/emotional-divorce">طلاق عاطفی</a> | <a href="/articles/emotional-divorce">طلاق خاموش</a> | <a href="/tests/gottman-divorce-predictor">تست طلاق گاتمن</a></td>
       </tr>
       <tr>
         <td><strong>مشاجره، خشم و گسلایتینگ</strong></td>
