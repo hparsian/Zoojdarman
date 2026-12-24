@@ -1,22 +1,141 @@
 {
   "trailingSlash": false,
   "redirects": [
-    { "source": "/bio", "destination": "/about", "permanent": true },
-    { "source": "/treatment-process", "destination": "/process", "permanent": true },
-    { "source": "/assessments", "destination": "/tools", "permanent": true },
-    { "source": "/tests", "destination": "/tools", "permanent": true },
-    { "source": "/qa", "destination": "/topics", "permanent": true },
-    { "source": "/appointment", "destination": "/contact", "permanent": true },
-    { "source": "/pricing", "destination": "/fees", "permanent": true },
-    { "source": "/costs", "destination": "/fees", "permanent": true },
-    { "source": "/tariffs", "destination": "/fees", "permanent": true },
-    { "source": "/best-couples-therapist", "destination": "/best-couples-therapist-tehran", "permanent": true },
-    { "source": "/best-couples-therapist-tehran-online", "destination": "/best-couples-therapist-tehran", "permanent": true },
-    { "source": "/media", "destination": "/videos", "permanent": true },
-    { "source": "/aparat", "destination": "/videos", "permanent": true },
-    { "source": "/youtube", "destination": "/videos", "permanent": true },
-    { "source": "/centers", "destination": "/cities", "permanent": true },
-    { "source": "/international", "destination": "/countries", "permanent": true }
+    {
+      "source": "/bio",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/treatment-process",
+      "destination": "/process",
+      "permanent": true
+    },
+    {
+      "source": "/assessments",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tests",
+      "destination": "/tools",
+      "permanent": true
+    },
+    {
+      "source": "/qa",
+      "destination": "/topics",
+      "permanent": true
+    },
+    {
+      "source": "/appointment",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/pricing",
+      "destination": "/fees",
+      "permanent": true
+    },
+    {
+      "source": "/costs",
+      "destination": "/fees",
+      "permanent": true
+    },
+    {
+      "source": "/tariffs",
+      "destination": "/fees",
+      "permanent": true
+    },
+    {
+      "source": "/best-couples-therapist",
+      "destination": "/best-couples-therapist-tehran",
+      "permanent": true
+    },
+    {
+      "source": "/best-couples-therapist-tehran-online",
+      "destination": "/best-couples-therapist-tehran",
+      "permanent": true
+    },
+    {
+      "source": "/media",
+      "destination": "/videos",
+      "permanent": true
+    },
+    {
+      "source": "/aparat",
+      "destination": "/videos",
+      "permanent": true
+    },
+    {
+      "source": "/youtube",
+      "destination": "/videos",
+      "permanent": true
+    },
+    {
+      "source": "/centers",
+      "destination": "/cities",
+      "permanent": true
+    },
+    {
+      "source": "/international",
+      "destination": "/countries",
+      "permanent": true
+    },
+    {
+      "source": "/articles/couples-therapy-karaj",
+      "destination": "/cities/couples-therapy-karaj",
+      "permanent": true
+    },
+    {
+      "source": "/articles/couples-therapy-mashhad",
+      "destination": "/cities/couples-therapy-mashhad",
+      "permanent": true
+    },
+    {
+      "source": "/articles/couples-therapy-esfahan",
+      "destination": "/cities/couples-therapy-esfahan",
+      "permanent": true
+    },
+    {
+      "source": "/articles/couples-therapy-shiraz",
+      "destination": "/cities/couples-therapy-shiraz",
+      "permanent": true
+    },
+    {
+      "source": "/articles/couples-therapy-tabriz",
+      "destination": "/cities/couples-therapy-tabriz",
+      "permanent": true
+    },
+    {
+      "source": "/articles/couples-therapy-ahvaz",
+      "destination": "/cities/couples-therapy-ahvaz",
+      "permanent": true
+    },
+    {
+      "source": "/articles/couples-therapy-rasht",
+      "destination": "/cities/couples-therapy-rasht",
+      "permanent": true
+    },
+    {
+      "source": "/articles/couples-therapy-kerman",
+      "destination": "/cities/couples-therapy-kerman",
+      "permanent": true
+    },
+    {
+      "source": "/articles/online-couples-therapist",
+      "destination": "/cities/online-couples-therapist",
+      "permanent": true
+    },
+    {
+      "source": "/articles/rebuilding-relationship-after-infidelity",
+      "destination": "/articles/rebuilding-trust-after-infidelity",
+      "permanent": true
+    },
+    {
+      "source": "/articles/silent-divorce-emotional-separation",
+      "destination": "/articles/emotional-divorce",
+      "permanent": true
+    }
   ],
   "headers": [
     {

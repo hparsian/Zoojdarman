@@ -74,7 +74,7 @@ export const STANDALONE_SEO_PART1: Record<string, StandaloneSeoEntry> = {
 <p>یکی از رایج‌ترین پرسش‌ها در صفحه اول سایت این است که «من مشکل را می‌بینم اما همسرم می‌گوید نیازی به مشاور نیست!». در <a href="/services/couples-therapy">پروتکل شروع تک‌نفره</a>، شما با رزرو یک جلسه ارزیابی فردی ارتباطی یاد می‌گیرید چگونه بدون تهدید، التماس یا سرزنش، واکنش‌های خودتان را در چرخه دعوا تغییر دهید. وقتی دینامیک دفاعی خانه تغییر کند، همسر مقاوم نیز کنجکاو می‌شود و در بسیاری از موارد پس از چند هفته با رضایت وارد جلسات زوجی می‌شود.</p>
 
 <div class="callout">
-  <strong>نخستین گام مطمئن برای بازگشت آرامش به خانه:</strong> اگر این روزها میان ماندن و جدایی مردد هستید، از سردی و <a href="/articles/silent-divorce-emotional-separation">طلاق خاموش</a> رنج می‌برید یا با بحران اعتماد دست‌به‌گریبانید، منتظر گذر زمان نباشید. از طریق <a href="/contact">صفحه نوبت‌دهی و تماس با کلینیک</a> اولین جلسه ارزیابی خود را هماهنگ کنید تا با نقشه علمی واضح مسیر ترمیم را آغاز نماییم.
+  <strong>نخستین گام مطمئن برای بازگشت آرامش به خانه:</strong> اگر این روزها میان ماندن و جدایی مردد هستید، از سردی و <a href="/articles/emotional-divorce">طلاق خاموش</a> رنج می‌برید یا با بحران اعتماد دست‌به‌گریبانید، منتظر گذر زمان نباشید. از طریق <a href="/contact">صفحه نوبت‌دهی و تماس با کلینیک</a> اولین جلسه ارزیابی خود را هماهنگ کنید تا با نقشه علمی واضح مسیر ترمیم را آغاز نماییم.
 </div>`,
     faqs: [
       {
@@ -123,7 +123,7 @@ export const STANDALONE_SEO_PART1: Record<string, StandaloneSeoEntry> = {
       </tr>
       <tr>
         <td><strong>سردی، قهر طولانی و فکر به طلاق</strong></td>
-        <td><a href="/articles/emotional-divorce">طلاق عاطفی چیست؟</a>، <a href="/articles/silent-divorce-emotional-separation">طلاق خاموش</a> و <a href="/articles/deciding-about-divorce">تردید در طلاق</a></td>
+        <td><a href="/articles/emotional-divorce">طلاق عاطفی چیست؟</a>، <a href="/articles/emotional-divorce">طلاق خاموش</a> و <a href="/articles/deciding-about-divorce">تردید در طلاق</a></td>
         <td><a href="/tests/gottman-divorce-predictor">تست پیش‌بینی طلاق گاتمن</a></td>
       </tr>
       <tr>
@@ -375,7 +375,7 @@ export const STANDALONE_SEO_PART1: Record<string, StandaloneSeoEntry> = {
 <h2>راهنمای تفسیر تخصصی الگوهای رایج کارنامه زوجین در کلینیک مهناز خوینی</h2>
 <p>در تجربه بالینی ما در کلینیک پیوند امن، زوج‌هایی که آزمون‌های این صفحه را هم‌زمان تکمیل می‌کنند معمولاً در یکی از چهار الگوی شناخته‌شده زیر قرار می‌گیرند و هر کدام نیازمند مداخله دقیق خود است:</p>
 <ol>
-  <li><strong>الگوی اول — اختلاف نمره شدید میان زن و شوهر در تست انریچ و گاتمن:</strong> یکی از همسران امتیاز ۷۵ تا ۸۵ درصد می‌گیرد و احساس می‌کند زندگی خوب است، در حالی که همسر دیگر نمره ۳۵ تا ۴۵ درصد ثبت می‌کند! این شکاف ادراکی هشداردهنده‌ترین نشانه <a href="/articles/silent-divorce-emotional-separation">طلاق خاموش</a> است و نشان می‌دهد یکی از زوجین مدام احساسات واقعی خود را از ترس دعوا سرکوب می‌کند.</li>
+  <li><strong>الگوی اول — اختلاف نمره شدید میان زن و شوهر در تست انریچ و گاتمن:</strong> یکی از همسران امتیاز ۷۵ تا ۸۵ درصد می‌گیرد و احساس می‌کند زندگی خوب است، در حالی که همسر دیگر نمره ۳۵ تا ۴۵ درصد ثبت می‌کند! این شکاف ادراکی هشداردهنده‌ترین نشانه <a href="/articles/emotional-divorce">طلاق خاموش</a> است و نشان می‌دهد یکی از زوجین مدام احساسات واقعی خود را از ترس دعوا سرکوب می‌کند.</li>
   <li><strong>الگوی دوم — نمره بالای اضطراب دلبستگی در یکی و اجتناب بالا در دیگری:</strong> کلاسیک‌ترین چرخه تعقیب و گریز که در آن فرد اضطرابی با گلایه و تماس مکرر به دنبال اطمینان می‌گردد و فرد اجتنابی با سکوت و پناه بردن به کار یا گوشی فرار می‌کند (<a href="/articles/what-is-couples-therapy">درمان با رویکرد CBCT و شناختی-رفتاری</a>).</li>
   <li><strong>الگوی سوم — امتیاز قرمز در تست ترومای خیانت با وجود قطع رابطه سوم:</strong> حتی وقتی همسر خاطی رابطه سوم را تمام کرده و پشیمان است، نمره بالای PISD نشان می‌دهد سیستم عصبی طرف آسیب‌دیده هنوز در وضعیت تهدید و <a href="/articles/dealing-with-infidelity-shock">شوک تروما</a> گیر کرده و بدون راهنمایی بالینی نمی‌تواند به گفتگوهای عادی برگردد.</li>
   <li><strong>الگوی چهارم — اختلاف زبان عشق همراه با سوءبرداشت از بی‌محبتی:</strong> وقتی هر دو نفر عمیقاً برای زندگی زحمت می‌کشند اما یکی با خدمات مالی و کار خانه ابراز عشق می‌کند و دیگری تشنه کلام محبت‌آمیز و زمان دونفره است (<a href="/tests/five-love-languages">آزمون ۵ زبان عشق</a>).</li>
@@ -451,42 +451,42 @@ export const STANDALONE_SEO_PART1: Record<string, StandaloneSeoEntry> = {
       <tr>
         <td><strong><a href="/cities/couples-therapy-karaj">کرج و البرز</a></strong></td>
         <td>ترکیبی پونک (اتوبان/بزرگراه همت) + آنلاین</td>
-        <td>خستگی شغلی، خانواده، دوران عقد (<a href="/articles/couples-therapy-karaj">راهنمای کرج</a>)</td>
+        <td>خستگی شغلی، خانواده، دوران عقد (<a href="/cities/couples-therapy-karaj">راهنمای کرج</a>)</td>
       </tr>
       <tr>
         <td><strong><a href="/cities/couples-therapy-mashhad">مشهد و خراسان رضوی</a></strong></td>
         <td>آنلاین تصویری محرمانه</td>
-        <td>مشاوره خیانت و تعارض خانوادگی (<a href="/articles/couples-therapy-mashhad">راهنمای مشهد</a>)</td>
+        <td>مشاوره خیانت و تعارض خانوادگی (<a href="/cities/couples-therapy-mashhad">راهنمای مشهد</a>)</td>
       </tr>
       <tr>
         <td><strong><a href="/cities/couples-therapy-esfahan">اصفهان و کاشان</a></strong></td>
         <td>آنلاین تصویری محرمانه</td>
-        <td>طلاق خاموش، پول و پیش از ازدواج (<a href="/articles/couples-therapy-esfahan">راهنمای اصفهان</a>)</td>
+        <td>طلاق خاموش، پول و پیش از ازدواج (<a href="/cities/couples-therapy-esfahan">راهنمای اصفهان</a>)</td>
       </tr>
       <tr>
         <td><strong><a href="/cities/couples-therapy-shiraz">شیراز و فارس</a></strong></td>
         <td>آنلاین تصویری محرمانه</td>
-        <td>دلبستگی، سکس‌تراپی و تفاوت نسلی (<a href="/articles/couples-therapy-shiraz">راهنمای شیراز</a>)</td>
+        <td>دلبستگی، سکس‌تراپی و تفاوت نسلی (<a href="/cities/couples-therapy-shiraz">راهنمای شیراز</a>)</td>
       </tr>
       <tr>
         <td><strong><a href="/cities/couples-therapy-tabriz">تبریز و آذربایجان شرقی</a></strong></td>
         <td>آنلاین تصویری محرمانه</td>
-        <td>مهار خشم، غرور و مرزبندی خانواده (<a href="/articles/couples-therapy-tabriz">راهنمای تبریز</a>)</td>
+        <td>مهار خشم، غرور و مرزبندی خانواده (<a href="/cities/couples-therapy-tabriz">راهنمای تبریز</a>)</td>
       </tr>
       <tr>
         <td><strong><a href="/cities/couples-therapy-ahvaz">اهواز و خوزستان</a></strong></td>
         <td>آنلاین تصویری (مناسب کار اقماری)</td>
-        <td>فشار شیفتی، خشم و بیمه تکمیلی نفت (<a href="/articles/couples-therapy-ahvaz">راهنمای اهواز</a>)</td>
+        <td>فشار شیفتی، خشم و بیمه تکمیلی نفت (<a href="/cities/couples-therapy-ahvaz">راهنمای اهواز</a>)</td>
       </tr>
       <tr>
         <td><strong><a href="/cities/couples-therapy-kerman">کرمان، رفسنجان و سیرجان</a></strong></td>
         <td>آنلاین تصویری (مناسب مشاغل معدنی)</td>
-        <td>فاصله کاری، اعتماد و پیش از ازدواج (<a href="/articles/couples-therapy-kerman">راهنمای کرمان</a>)</td>
+        <td>فاصله کاری، اعتماد و پیش از ازدواج (<a href="/cities/couples-therapy-kerman">راهنمای کرمان</a>)</td>
       </tr>
       <tr>
         <td><strong><a href="/cities/couples-therapy-rasht">رشت و گیلان</a></strong></td>
         <td>آنلاین تصویری محرمانه</td>
-        <td>استقلال زوجی، پول و سردی عاطفی (<a href="/articles/couples-therapy-rasht">راهنمای رشت</a>)</td>
+        <td>استقلال زوجی، پول و سردی عاطفی (<a href="/cities/couples-therapy-rasht">راهنمای رشت</a>)</td>
       </tr>
     </tbody>
   </table>
