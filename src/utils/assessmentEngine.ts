@@ -123,14 +123,6 @@ function questionOptions(def: AssessmentDefinition, q: AssessmentQuestion): Asse
   return q.options && q.options.length > 0 ? q.options : def.options;
 }
 
-function rawValue(q: AssessmentQuestion, opt: AssessmentOption): number {
-  if (q.reverseScored) {
-    // reversal happens against the option scale of this question
-    return opt.value;
-  }
-  return opt.value;
-}
-
 function reverseIfNeeded(q: AssessmentQuestion, value: number, options: AssessmentOption[]): number {
   if (!q.reverseScored) return value;
   const vals = options.map((o) => o.value);
@@ -229,7 +221,7 @@ function evaluateSubscales(def: AssessmentDefinition, answers: AnswerMap, scorin
 function evaluateCount(def: AssessmentDefinition, answers: AnswerMap, scoring: CountScoring): CountResult {
   const itemMap = new Map(scoring.items.map((i) => [i.questionId, i]));
   let count = 0;
-  let total = scoring.items.length;
+  const total = scoring.items.length;
   for (const item of scoring.items) {
     const q = def.questions.find((x) => x.id === item.questionId);
     if (!q) continue;

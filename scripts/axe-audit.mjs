@@ -1,8 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 
-const root = '/workspace/chats/a984081bea08cd1144337045/dist';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
+if (!fs.existsSync(root)) {
+  console.error('dist پیدا نشد؛ اول `npm run build` اجرا شود.');
+  process.exit(1);
+}
 const files = [];
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

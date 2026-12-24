@@ -4,7 +4,6 @@ import { fileURLToPath } from 'node:url';
 import { readArticle, writeArticle, rebuildIndex } from './articles-store.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const sitemapPath = path.join(root, 'sitemap.xml');
 const publicSitemapPath = path.join(root, 'public', 'sitemap.xml');
 
 const articleData = {
@@ -465,7 +464,7 @@ if (readArticle(articleData.slug)) {
   console.log(`Added ${articleData.slug}; index now has ${total} articles`);
 }
 
-// 2. Update sitemap.xml & public/sitemap.xml
+// 2. Update public/sitemap.xml
 function updateSitemap(filePath) {
   if (!fs.existsSync(filePath)) return;
   let content = fs.readFileSync(filePath, 'utf8');
@@ -486,5 +485,4 @@ function updateSitemap(filePath) {
   }
 }
 
-updateSitemap(sitemapPath);
 updateSitemap(publicSitemapPath);
