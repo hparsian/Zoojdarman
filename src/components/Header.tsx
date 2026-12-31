@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
 import { BrandMark, ZoojdarmanWordmark } from './BrandMark';
+import { BookingActions } from './BookingActions';
+import { CLINIC_PROFILE } from '../data/clinicProfile';
 
 interface HeaderProps {
   activeRoute?: string;
@@ -124,11 +126,13 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Zone 3: Single Calm Primary CTA + Mobile Trigger */}
           <div className="flex items-center gap-3 shrink-0">
             <a
-              href="/contact"
-              onClick={(e) => handleAction(e, onNavigateContact, 'contact')}
-              className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-forest hover:bg-forest-hover text-surface text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+              href={CLINIC_PROFILE.bookingUrl}
+              target="_blank"
+              rel="noopener"
+              className="hidden sm:inline-flex items-center justify-center min-h-11 px-5 rounded-lg bg-forest hover:bg-forest-hover text-surface text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
             >
-              رزرو جلسه مشاوره
+              رزرو نوبت
+              <span className="sr-only">(در سایت پیوند امن)</span>
             </a>
 
             <button
@@ -254,20 +258,7 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
 
             <div className="pt-6 mt-6 border-t border-line space-y-3">
-              <a
-                href="/contact"
-                onClick={(e) => handleAction(e, onNavigateContact, 'contact')}
-                className="w-full py-3 rounded-lg bg-forest text-surface text-sm font-semibold flex items-center justify-center"
-              >
-                رزرو جلسه مشاوره
-              </a>
-              <a
-                href="tel:02144600980"
-                className="w-full py-2.5 rounded-lg border border-line-strong text-forest text-xs font-semibold flex items-center justify-center"
-                dir="ltr"
-              >
-                ۰۲۱-۴۴۶۰۰۹۸۰
-              </a>
+              <BookingActions onNavigateContact={(() => { onNavigateContact?.(); setMobileMenuOpen(false); })} />
             </div>
           </div>
         </div>

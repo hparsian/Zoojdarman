@@ -29,6 +29,7 @@ import { ClinicSpaceFigure, ClinicSpaceKey } from './ClinicSpaceFigure';
 import { ClinicalTrustFooter } from './ClinicalTrustFooter';
 import { sanitizeHtml } from '../utils/sanitizeHtml';
 import { CLINIC_PROFILE } from '../data/clinicProfile';
+import { BookingActions } from './BookingActions';
 
 const SERVICE_SPACE_MAP: Record<string, ClinicSpaceKey> = {
   'couples-therapy': 'tehran-sunlit-mustard-room',
@@ -202,7 +203,7 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
           <div className="bg-surface p-4 rounded-xl border border-line flex items-center gap-3">
             <Clock className="w-5 h-5 text-forest shrink-0" />
             <span className="text-xs font-semibold text-ink">
-              مدت جلسه: {service.sessionDuration || '۶۰ دقیقه استاندارد'}
+              مدت جلسه: {service.sessionDuration || '۴۵ دقیقه فردی · ۹۰ دقیقه مشترک'}
             </span>
           </div>
           <div className="bg-surface p-4 rounded-xl border border-line flex items-center gap-3">
@@ -229,33 +230,7 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
               حضوری در {CLINIC_PROFILE.addressShort} یا آنلاین · پاسخ‌گویی پذیرش: {CLINIC_PROFILE.hoursSummary}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2 tabular-nums">
-            <a
-              href={`tel:${CLINIC_PROFILE.phoneLandlineTel}`}
-              className="inline-flex items-center gap-2 bg-forest hover:bg-forest-hover text-surface text-xs sm:text-sm font-semibold px-5 py-3 rounded-lg transition-colors"
-            >
-              <Phone className="w-4 h-4" />
-              <span>تماس: {CLINIC_PROFILE.phoneLandlineDisplay}</span>
-            </a>
-            <a
-              href={CLINIC_PROFILE.whatsappBase}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-forest bg-surface hover:bg-canvas text-forest text-xs sm:text-sm font-semibold px-5 py-3 rounded-lg transition-colors"
-            >
-              <MessageSquare className="w-4 h-4" />
-              <span>واتساپ پذیرش: {CLINIC_PROFILE.phoneMobileDisplay}</span>
-            </a>
-            {onNavigateContact && (
-              <button
-                type="button"
-                onClick={onNavigateContact}
-                className="inline-flex items-center gap-2 text-forest underline underline-offset-4 text-xs sm:text-sm font-semibold px-3 py-3 cursor-pointer"
-              >
-                فرم درخواست نوبت
-              </button>
-            )}
-          </div>
+          <BookingActions onNavigateContact={onNavigateContact} className="lg:max-w-xl" />
         </section>
 
         <div className="mb-8">
@@ -321,24 +296,7 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
                 آنلاین در سراسر ایران و جهان برگزار می‌شوند.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3">
-                {onNavigateContact && (
-                  <button
-                    type="button"
-                    onClick={onNavigateContact}
-                    className="inline-flex items-center gap-2 bg-forest hover:bg-forest-hover text-surface text-xs sm:text-sm font-semibold px-7 py-3 rounded-lg transition-colors cursor-pointer"
-                  >
-                    <span>درخواست رزرو نوبت</span>
-                  </button>
-                )}
-                <a
-                  href="https://wa.me/989199087264"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-forest bg-surface hover:bg-canvas text-forest text-xs sm:text-sm font-semibold px-6 py-3 rounded-lg transition-colors"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                  <span>واتساپ پذیرش (۰۹۱۹۹۰۸۷۲۶۴)</span>
-                </a>
+                <BookingActions onNavigateContact={onNavigateContact} />
               </div>
               <div className="mt-5 pt-4 border-t border-line-sage flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-forest">
                 <a

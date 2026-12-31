@@ -5,6 +5,8 @@ import { ConsultationForm } from './ConsultationForm';
 import { StandaloneSeoGuide } from './StandaloneSeoGuide';
 import { ClinicSpaceFigure } from './ClinicSpaceFigure';
 import { PARENT_CLINIC_LINKS } from '../utils/parentClinicLinks';
+import { BookingActions } from './BookingActions';
+import { CLINIC_PROFILE } from '../data/clinicProfile';
 
 interface ContactViewProps {
   onBack: () => void;
@@ -53,6 +55,15 @@ export const ContactView: React.FC<ContactViewProps> = ({ onBack, onNavigateTool
             جلسات حضوری در کلینیک پیوند امن (منطقه ۲ تهران) و جلسات آنلاین برای مراجعان سراسر ایران و خارج از کشور با هماهنگی قبلی برگزار می‌شود.
           </p>
         </div>
+
+        {/* Primary booking path: checkout on the parent clinic site */}
+        <section aria-labelledby="booking-heading" className="max-w-2xl mx-auto mb-10 bg-surface-sage border border-line-sage rounded-2xl p-5 sm:p-6">
+          <h2 id="booking-heading" className="text-base sm:text-lg font-extrabold text-ink mb-1">رزرو نوبت</h2>
+          <p className="text-sm text-ink-soft leading-relaxed mb-4">
+            مدت جلسه: {CLINIC_PROFILE.sessionLengthIndividualFa} فردی، {CLINIC_PROFILE.sessionLengthJointFa} مشترک (حضوری، آنلاین و تلفنی یکسان) · پرداخت: {CLINIC_PROFILE.paymentMethodsFa}
+          </p>
+          <BookingActions />
+        </section>
 
         {/* Quick Contact Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">

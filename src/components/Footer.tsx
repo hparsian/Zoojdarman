@@ -1,4 +1,5 @@
 import React from 'react';
+import { CLINIC_PROFILE } from '../data/clinicProfile';
 import { Phone, MapPin } from 'lucide-react';
 import { BrandMark, ZoojdarmanWordmark } from './BrandMark';
 import { FooterCredentials } from './FooterCredentials';
@@ -94,7 +95,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <span dir="ltr">021-44600980 · 0919-908-7264</span>
               </div>
               <p className="text-xs text-sand pt-1 leading-relaxed">
-                بخش تخصصی زوج‌درمانی و زیرمجموعه رسمی{' '}
+                زوج‌درمان، زیرمجموعه آموزشی{' '}
                 <a
                   href={PARENT_CLINIC_LINKS.home}
                   target="_blank"
@@ -104,6 +105,18 @@ export const Footer: React.FC<FooterProps> = ({
                   کلینیک پیوند امن (peyvandamn.ir)
                 </a>{' '}
                 · پروانه نظام روان‌شناسی: ۱۴۱۴۰۸۳
+              </p>
+              <p className="text-xs text-on-dark-muted leading-relaxed">
+                رزرو نوبت و پرداخت در{' '}
+                <a
+                  href={CLINIC_PROFILE.bookingUrl}
+                  target="_blank"
+                  rel="noopener"
+                  className="text-on-dark underline underline-offset-4 hover:text-surface transition-colors"
+                >
+                  صفحه رزرو پیوند امن
+                </a>
+                {' '}· پذیرش: <a href={`tel:${CLINIC_PROFILE.receptionPhoneTel}`} className="underline underline-offset-4 text-on-dark" dir="ltr">{CLINIC_PROFILE.receptionPhoneDisplay}</a>
               </p>
             </div>
           </div>

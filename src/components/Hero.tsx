@@ -5,8 +5,10 @@ import {
   Calendar,
   Compass,
   MapPin,
+  Phone,
   ShieldCheck,
 } from 'lucide-react';
+import { CLINIC_PROFILE } from '../data/clinicProfile';
 
 interface HeroProps {
   onScrollToAssessment?: () => void;
@@ -87,20 +89,23 @@ export const Hero: React.FC<HeroProps> = ({
 
             {/* Primary & Secondary Action Row */}
             <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 mb-9">
-              <button
-                type="button"
-                onClick={() => {
-                  if (onNavigateContact) {
-                    onNavigateContact();
-                  } else {
-                    scrollTo('contact');
-                  }
-                }}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-forest hover:bg-forest-hover text-surface text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              <a
+                href={CLINIC_PROFILE.bookingUrl}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center justify-center gap-2.5 min-h-12 px-7 rounded-lg bg-forest hover:bg-forest-hover text-surface text-sm font-semibold transition-colors whitespace-nowrap"
               >
-                <Calendar className="w-4 h-4 shrink-0" />
-                <span>رزرو جلسه ارزیابی</span>
-              </button>
+                <Calendar className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>رزرو نوبت</span>
+                <span className="sr-only">(در سایت پیوند امن، پنجره جدید)</span>
+              </a>
+              <a
+                href={`tel:${CLINIC_PROFILE.receptionPhoneTel}`}
+                className="inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-lg border border-line-strong bg-surface hover:border-forest text-forest text-sm font-semibold transition-colors whitespace-nowrap tabular-nums"
+              >
+                <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>پذیرش: <span dir="ltr">{CLINIC_PROFILE.receptionPhoneDisplay}</span></span>
+              </a>
 
               <button
                 type="button"

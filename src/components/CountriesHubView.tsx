@@ -55,7 +55,7 @@ export const CountriesHubView: React.FC<CountriesHubViewProps> = ({
           </nav>
 
           <p className="text-xs font-semibold text-sage-ink mb-2">
-            مشاوره آنلاین زوج‌درمانی فارسی‌زبان و دوزبانه
+            مشاوره آنلاین زوج‌درمانی به زبان فارسی
           </p>
           <h1 className="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight">
             مشاوره آنلاین زوج‌درمانی برای ایرانیان مقیم خارج از کشور

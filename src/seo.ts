@@ -693,9 +693,8 @@ function clinicEntityNode(): Record<string, unknown> {
     telephone: '+989199087264',
     email: 'Khoini.1988@gmail.com',
     priceRange: '$$',
-    currenciesAccepted: 'IRR, USD, EUR, CAD, GBP, AED',
-    paymentAccepted:
-      'کارت‌خوان (POS)، واریز بانکی، پی‌پال (PayPal)، وایز (Wise)، کردیت‌کارت بین‌المللی، پذیرش فاکتور بیمه تکمیلی',
+    currenciesAccepted: 'IRR',
+    paymentAccepted: 'پرداخت آنلاین (درگاه بانکی در peyvandamn.ir)، کارت به کارت (شتاب)',
     founder: { '@id': THERAPIST_ID },
     employee: [{ '@id': THERAPIST_ID }],
     hasCredential: [
@@ -994,7 +993,7 @@ export function seoForRoute(route: RouteState): SeoPage {
       return {
         title: 'راهنمای آموزشی تعرفه زوج‌درمانی و بیمه تکمیلی | مهناز خوینی',
         description:
-          'تعرفه مصوب زوج درمانی، مشاوره خیانت و پیش از ازدواج، شرایط فاکتور بیمه تکمیلی، پرداخت ارزی و راهنمای برنامه‌ریزی جلسات.',
+          'تعرفه مصوب زوج درمانی، مشاوره خیانت و پیش از ازدواج، شرایط فاکتور بیمه تکمیلی، روش پرداخت و راهنمای برنامه‌ریزی جلسات.',
         path: '/fees',
         breadcrumb: [{ name: 'صفحه اصلی', path: '/' }, { name: 'تعرفه و هزینه جلسات' }],
       };

@@ -31,6 +31,8 @@ export interface SeoKeywordTopic {
   answerSummary: string;
   keyPoints: string[];
   articleSlug?: string;
+  /** Full path for topics whose guide is a standalone page, not an article. */
+  pageHref?: string;
   serviceSlug?: string;
   isExactGoogleSuggestion?: boolean;
 }
@@ -142,7 +144,7 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
       keyPoints: [
         'رویکرد علمی زوج‌درمانی شناختی-رفتاری (CBCT) از معتبرترین پروتکل‌های پژوهشی برای اصلاح الگوهای ارتباطی و حل مسئله است.',
         'تفاوت با پادرمیانی فامیلی: بی‌طرفی بالینی، محرمانگی حرفه‌ای و نبود جانب‌داری جنسیتی.',
-        'طول دوره استاندارد معمولاً بین ۸ تا ۱۶ جلسه ۶۰ تا ۹۰ دقیقه‌ای است.'
+        'طول دوره استاندارد معمولاً بین ۸ تا ۱۶ جلسه است (جلسه مشترک ۹۰ دقیقه، جلسه فردی ۴۵ دقیقه).'
       ],
       articleSlug: 'what-is-couples-therapy',
       serviceSlug: 'couples-therapy'
@@ -162,7 +164,7 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
         'دسترسی مناسب از غرب، شمال و مرکز تهران و نزدیکی به مترو و بزرگراه‌های اصلی.',
         'امکان برگزاری جلسات حضوری در تهران یا جلسات آنلاین تصویری با پروتکل یکسان.'
       ],
-      articleSlug: 'good-couples-therapist-in-tehran',
+      pageHref: '/best-couples-therapist-tehran',
       serviceSlug: 'couples-therapy'
     },
     {
@@ -180,7 +182,7 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
         'پرهیز کامل از قضاوت، نصیحت، داوری یا مقصر دانستن زن یا شوهر.',
         'هدایت مکالمات از دفاع و سرزنش به سمت بیان آسیب‌پذیر نیازهای واقعی.'
       ],
-      articleSlug: 'good-couples-therapist-in-tehran',
+      pageHref: '/best-couples-therapist-tehran',
       serviceSlug: 'couples-therapy'
     },
     {
@@ -198,7 +200,7 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
         'درک بالینی ظرافت‌های فرهنگی، تعارض سنت و مدرنیته و مرزبندی با خانواده‌ها.',
         'هماهنگی منظم نوبت جلسات تصویری در روزهای هفته و ساعات عصر.'
       ],
-      articleSlug: 'couples-therapy-esfahan',
+      pageHref: '/cities/couples-therapy-esfahan',
       serviceSlug: 'online-counseling'
     },
     {
@@ -234,7 +236,7 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
         'بررسی دقیق چالش‌های رابطه زناشویی، خیانت و سکس‌تراپی با رعایت اصول حرفه‌ای.',
         'صرفه‌جویی در زمان و هزینه‌های سفر با حفظ کیفیت درمانی.'
       ],
-      articleSlug: 'couples-therapy-kerman',
+      pageHref: '/cities/couples-therapy-kerman',
       serviceSlug: 'online-counseling'
     },
     {
@@ -252,7 +254,7 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
         'اتاق‌های اختصاصی مشاوره زوجین در محیطی آرام و محرمانه.',
         'امکان رزرو نوبت‌های عصر ویژه زوجین شاغل.'
       ],
-      articleSlug: 'good-couples-therapist-in-tehran',
+      pageHref: '/best-couples-therapist-tehran',
       serviceSlug: 'couples-therapy'
     },
     {
@@ -270,7 +272,7 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
         'امکان تلفیق جلسه ارزیابی حضوری با جلسات آنلاین هفتگی در منزل.',
         'حل ریشه‌ای فرسودگی رابطه و چرخه‌های تکرارشونده تعارض.'
       ],
-      articleSlug: 'couples-therapy-karaj',
+      pageHref: '/cities/couples-therapy-karaj',
       serviceSlug: 'couples-therapy'
     },
     {
@@ -288,7 +290,7 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
         'امنیت روانی و محرمانگی حرفه‌ای بدون ثبت پرونده کاغذی محلی.',
         'نوبت‌دهی منظم تصویری برای مشهد و شهرستان‌های استان خراسان.'
       ],
-      articleSlug: 'couples-therapy-mashhad',
+      pageHref: '/cities/couples-therapy-mashhad',
       serviceSlug: 'online-counseling'
     },
     {
@@ -499,16 +501,16 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
     },
     {
       id: 'psy-4',
-      query: 'روانشناس و روانشناسی به انگلیسی؛ واژگان تخصصی و جلسات دوزبانه',
+      query: 'روانشناس و روانشناسی به انگلیسی؛ واژگان تخصصی',
       cluster: 'psychology',
       clusterLabel: 'روانشناس به انگلیسی',
-      badge: 'English Counseling',
-      monthlySearches: 'خدمات دوزبانه',
+      badge: 'واژگان تخصصی',
+      monthlySearches: 'راهنمای آموزشی',
       isExactGoogleSuggestion: true,
       answerSummary:
-        'معادل روان‌شناس به انگلیسی «Psychologist» و روان‌شناسی بالینی «Clinical Psychology» است. مرکز مهناز خوینی خدمات مشاوره را برای زوج‌های دوزبانه و ایرانیان مقیم خارج از کشور نیز ارائه می‌دهد.',
+        'معادل روان‌شناس به انگلیسی «Psychologist» و روان‌شناسی بالینی «Clinical Psychology» است. جلسات زوج‌درمان به زبان فارسی، حضوری در تهران یا آنلاین برای ایرانیان سراسر جهان برگزار می‌شود.',
       keyPoints: [
-        'جلسات مشاوره دوزبانه برای زوج‌های بین‌فرهنگی و مهاجران.',
+        'معادل دقیق اصطلاحاتی مثل Couples Therapy و Attachment Styles.',
         'آشنایی با واژگان استاندارد بین‌المللی حوزه زوج‌درمانی.',
         'هماهنگی وقت متناسب با منطقه زمانی کشورهای مختلف.'
       ],
@@ -557,18 +559,18 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
     },
     {
       id: 'coun-3',
-      query: 'مشاوره به انگلیسی (Psychological Counseling in English) برای ایرانیان خارج از کشور',
+      query: 'مشاوره به انگلیسی (Psychological Counseling in English)؛ واژگان و راهنمای ایرانیان خارج از کشور',
       cluster: 'counseling',
       clusterLabel: 'مشاوره به انگلیسی',
-      badge: 'Bilingual Therapy',
-      monthlySearches: 'مهاجران و دوزبانه‌ها',
+      badge: 'راهنمای آموزشی',
+      monthlySearches: 'ایرانیان خارج از کشور',
       isExactGoogleSuggestion: true,
       answerSummary:
-        'مشاوره به زبان انگلیسی یا دوزبانه برای زوج‌هایی که یکی از طرفین غیرایرانی است یا بیان احساسات به انگلیسی برایشان راحت‌تر است، با توجه به بافت بین‌فرهنگی رابطه ارائه می‌گردد.',
+        'این راهنما واژگان رایج روانشناسی به انگلیسی و چالش‌های زوج‌های بین‌فرهنگی را توضیح می‌دهد. جلسات زوج‌درمان به زبان فارسی برگزار می‌شود و ایرانیان خارج از کشور می‌توانند جلسه آنلاین (تماس تصویری) داشته باشند.',
       keyPoints: [
         'درک تفاوت‌های فرهنگی در زوج‌های بین‌فرهنگی و مهاجر.',
         'هماهنگی ساعت جلسات با مناطق زمانی اروپا، آمریکا و استرالیا.',
-        'امکان هماهنگی روش پرداخت بین‌المللی با بخش پذیرش.'
+        'پرداخت آنلاین در صفحه رزرو پیوند امن یا کارت به کارت (شتاب).'
       ],
       articleSlug: 'psychology-and-counseling-in-english',
       serviceSlug: 'online-counseling'
@@ -807,6 +809,15 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
 
                       <div className="flex flex-wrap items-center justify-between gap-3 pt-2 text-xs">
                         <div className="flex items-center gap-4">
+                          {topic.pageHref && (
+                            <a
+                              href={topic.pageHref}
+                              className="inline-flex items-center gap-1.5 text-forest font-bold hover:underline cursor-pointer"
+                            >
+                              <span>مطالعه راهنمای کامل</span>
+                              <ArrowRight className="w-3.5 h-3.5 rotate-180" />
+                            </a>
+                          )}
                           {topic.articleSlug && (
                             <a
                               href={`/articles/${topic.articleSlug}`}

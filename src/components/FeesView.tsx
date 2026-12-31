@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { CLINIC_PROFILE } from '../data/clinicProfile';
 import {
   ShieldCheck,
   Calculator,
@@ -58,7 +59,7 @@ export const FeesView: React.FC<FeesViewProps> = ({
       title: 'حل دعواهای مکرر، قهر و فاصله عاطفی (CBCT)',
       sessions: '۸ الی ۱۲ جلسه',
       interval: 'هفته‌ای ۱ جلسه (در ادامه هر ۲ هفته)',
-      duration: '۶۰ تا ۹۰ دقیقه زوجی',
+      duration: '۹۰ دقیقه مشترک (جلسه فردی ۴۵ دقیقه)',
       focus: 'اصلاح الگوهای رفتاری و خطاهای شناختی، کاهش تنش و آموزش گفت‌وگو و حل مسئله',
       serviceSlug: 'couples-therapy',
     },
@@ -74,7 +75,7 @@ export const FeesView: React.FC<FeesViewProps> = ({
       title: 'تصمیم‌گیری آگاهانه طلاق و توافق کم‌آسیب',
       sessions: '۶ الی ۱۰ جلسه',
       interval: 'هفته‌ای ۱ جلسه',
-      duration: '۶۰ دقیقه انفرادی و مشترک',
+      duration: '۴۵ دقیقه فردی، ۹۰ دقیقه مشترک',
       focus: 'بررسی عدم قطعیت جدایی، مدیریت هیجان فرزندان، تنظیم توافقات بدون نزاع قضایی',
       serviceSlug: 'divorce-counseling',
     },
@@ -99,11 +100,11 @@ export const FeesView: React.FC<FeesViewProps> = ({
     },
     {
       q: 'نحوه پرداخت برای مراجعان آنلاین خارج از کشور چگونه است؟',
-      a: 'مراجعان مقیم خارج از ایران می‌توانند معادل هزینه جلسات را از طریق روش‌های ارزی بین‌المللی هماهنگ‌شده با بخش پذیرش یا در صورت داشتن حساب شتابی، به‌صورت ریالی پرداخت نمایند.',
+      a: 'رزرو نوبت از سایت پیوند امن (peyvandamn.ir/checkout) انجام می‌شود و پرداخت به‌صورت آنلاین در همان صفحه یا کارت به کارت (شتاب) است. برای راهنمایی درباره پرداخت از خارج از کشور با پذیرش (۰۲۱-۴۴۶۰۰۹۸۰) تماس بگیرید.',
     },
     {
       q: 'چرا مدت زمان جلسات زوج‌درمانی بیشتر از مشاوره فردی است؟',
-      a: 'جلسات زوج‌درمانی به دلیل حضور هم‌زمان دو نفر و نیاز به بررسی دقیق تعاملات دونفره، معمولاً بین ۶۰ تا ۹۰ دقیقه طول می‌کشد تا هر دو طرف فرصت کافی برای بیان احساسات خود داشته باشند.',
+      a: 'جلسات زوج‌درمانی به دلیل حضور هم‌زمان دو نفر و نیاز به بررسی دقیق تعاملات دونفره، ۹۰ دقیقه طول می‌کشد (جلسه فردی ۴۵ دقیقه است) تا هر دو طرف فرصت کافی برای بیان احساسات خود داشته باشند.',
     },
   ];
 
@@ -286,7 +287,7 @@ export const FeesView: React.FC<FeesViewProps> = ({
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-line-sage">
               <p className="text-xs text-ink-soft">
                 {sessionFormat === 'onlineInternational'
-                  ? 'زمان و روش پرداخت ارزی پیش از جلسه با بخش پذیرش هماهنگ می‌شود.'
+                  ? 'پرداخت به‌صورت آنلاین در صفحه رزرو پیوند امن یا کارت به کارت (شتاب) انجام می‌شود.'
                   : 'تعداد نهایی جلسات پس از ارزیابی اولیه و متناسب با وضعیت شما تنظیم می‌گردد.'}
               </p>
               <button
@@ -361,33 +362,30 @@ export const FeesView: React.FC<FeesViewProps> = ({
               </div>
 
               <p className="text-xs sm:text-sm text-on-dark-muted leading-relaxed mb-6">
-                برای هم‌وطنان مقیم اروپا، آمریکای شمالی، استرالیا و کشورهای حاشیه خلیج فارس امکان پرداخت مستقیم با هماهنگی بخش پذیرش فراهم است:
+                جلسات آنلاین (تماس تصویری) برای هم‌وطنان خارج از ایران هم برگزار می‌شود. رزرو و پرداخت در سایت پیوند امن انجام می‌شود:
               </p>
 
               <div className="space-y-3 mb-6">
                 <div className="bg-forest-hover p-3 rounded-xl flex items-center justify-between text-xs">
-                  <span className="font-semibold">پی‌پال (PayPal) و وایز (Wise)</span>
-                  <span className="text-on-dark-muted font-mono text-xs">EUR / USD / CAD</span>
+                  <span className="font-semibold">پرداخت آنلاین در صفحه رزرو پیوند امن</span>
+                  <span className="text-on-dark-muted text-xs">درگاه بانکی</span>
                 </div>
                 <div className="bg-forest-hover p-3 rounded-xl flex items-center justify-between text-xs">
-                  <span className="font-semibold">تتر (USDT)</span>
-                  <span className="text-on-dark-muted font-mono text-xs">TRC20 / BEP20</span>
-                </div>
-                <div className="bg-forest-hover p-3 rounded-xl flex items-center justify-between text-xs">
-                  <span className="font-semibold">کارت به کارت شتابی</span>
-                  <span className="text-on-dark-muted font-mono text-xs">ریالی</span>
+                  <span className="font-semibold">کارت به کارت</span>
+                  <span className="text-on-dark-muted text-xs">شتاب</span>
                 </div>
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={onNavigateContact}
-              className="inline-flex items-center justify-center gap-2 bg-surface hover:bg-canvas text-forest font-semibold text-xs py-3 px-5 rounded-lg transition-colors cursor-pointer"
+            <a
+              href={CLINIC_PROFILE.bookingUrl}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center justify-center gap-2 bg-surface hover:bg-canvas text-forest font-semibold text-sm min-h-11 py-3 px-5 rounded-lg transition-colors"
             >
-              <MessageSquare className="w-4 h-4" />
-              <span>هماهنگی پرداخت و نوبت آنلاین</span>
-            </button>
+              <MessageSquare className="w-4 h-4" aria-hidden="true" />
+              <span>رزرو نوبت در سایت پیوند امن</span>
+            </a>
           </div>
         </div>
 

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ArrowUp, Calendar, Phone } from 'lucide-react';
+import { CLINIC_PROFILE } from '../data/clinicProfile';
 
 interface FloatingActionsProps {
   onNavigateContact?: () => void;
@@ -60,19 +61,21 @@ export const FloatingActions: React.FC<FloatingActionsProps> = ({ onNavigateCont
       {/* Compact Mobile Bottom Action Bar (appears after scrolling past fold, hides when typing) */}
       {showMobileBar && !isInputFocused && (
         <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-surface/95 backdrop-blur-md border-t border-line px-4 py-2 flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={handleBookClick}
-            className="flex-1 h-10 rounded-lg bg-forest text-surface text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer"
-          >
-            <Calendar className="w-3.5 h-3.5" />
-            <span>رزرو جلسه مشاوره</span>
-          </button>
           <a
-            href="tel:09199087264"
-            className="h-10 px-4 rounded-lg border border-line-strong bg-canvas text-forest text-xs font-semibold flex items-center justify-center gap-1.5"
+            href={CLINIC_PROFILE.bookingUrl}
+            target="_blank"
+            rel="noopener"
+            className="flex-1 min-h-11 rounded-lg bg-forest text-surface text-sm font-semibold flex items-center justify-center gap-1.5"
           >
-            <Phone className="w-3.5 h-3.5" />
+            <Calendar className="w-4 h-4" aria-hidden="true" />
+            <span>رزرو نوبت</span>
+          </a>
+          <a
+            href={`tel:${CLINIC_PROFILE.receptionPhoneTel}`}
+            aria-label={`تماس با پذیرش ${CLINIC_PROFILE.receptionPhoneDisplay}`}
+            className="min-h-11 px-4 rounded-lg border border-line-strong bg-canvas text-forest text-sm font-semibold flex items-center justify-center gap-1.5"
+          >
+            <Phone className="w-4 h-4" aria-hidden="true" />
             <span>تماس</span>
           </a>
         </div>

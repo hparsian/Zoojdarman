@@ -163,7 +163,7 @@ export const ProcessView: React.FC<ProcessViewProps> = ({
             </li>
             <li className="flex items-start gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-forest mt-2 shrink-0" />
-              <span><strong>ساختار زمانی مشخص:</strong> جلسات زوجی ۶۰ تا ۹۰ دقیقه و جلسات انفرادی ۴۵ تا ۶۰ دقیقه برگزار می‌شود.</span>
+              <span><strong>ساختار زمانی مشخص:</strong> جلسات مشترک (زوج/خانواده) ۹۰ دقیقه و جلسات فردی ۴۵ دقیقه برگزار می‌شود؛ حضوری، آنلاین و تلفنی یکسان.</span>
             </li>
           </ul>
         </div>

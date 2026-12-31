@@ -135,6 +135,11 @@
       "source": "/articles/silent-divorce-emotional-separation",
       "destination": "/articles/emotional-divorce",
       "permanent": true
+    },
+    {
+      "source": "/articles/good-couples-therapist-in-tehran",
+      "destination": "/best-couples-therapist-tehran",
+      "permanent": true
     }
   ],
   "headers": [
