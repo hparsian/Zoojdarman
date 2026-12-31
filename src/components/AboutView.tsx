@@ -86,7 +86,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
                 مهناز خوینی
               </h1>
               <p className="text-xs sm:text-sm font-semibold text-forest mb-4">
-                کارشناس ارشد روان‌شناسی · زوج‌درمانگر بالینی و مسئول فنی کلینیک تخصصی پیوند امن
+                کارشناس ارشد روان‌شناسی بالینی · زوج‌درمانگر و مسئول فنی کلینیک تخصصی پیوند امن
               </p>
               <p className="text-sm text-ink-soft leading-[1.9] mb-6 text-justify">
                 روان‌شناس بالینی و زوج‌درمانگر متمرکز بر رویکرد شناختی-رفتاری (CBT / CBCT)، مداخله در ترومای خیانت،
@@ -144,7 +144,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
               <li className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-sage-ink mt-0.5 shrink-0" />
                 <span>
-                  کارشناس و کارشناس ارشد روان‌شناسی عمومی (ثبت‌شده در سامانه جامع اعضای نظام روان‌شناسی)
+                  کارشناس ارشد روان‌شناسی بالینی (ثبت‌شده در سامانه جامع اعضای نظام روان‌شناسی)
                 </span>
               </li>
               <li className="flex items-start gap-2.5">

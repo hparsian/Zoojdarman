@@ -1,7 +1,7 @@
 export const CLINIC_PROFILE = {
   therapistName: 'مهناز خوینی',
   therapistNameEn: 'Mahnaz Khoini',
-  academicDegree: 'کارشناس ارشد روان‌شناسی عمومی',
+  academicDegree: 'کارشناس ارشد روان‌شناسی بالینی',
   clinicalRole: 'زوج‌درمانگر بالینی و مسئول فنی کلینیک پیوند امن',
   licenseNumber: '1414083',
   licenseNumberFa: '۱۴۱۴۰۸۳',

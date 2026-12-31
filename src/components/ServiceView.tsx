@@ -358,7 +358,7 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
               <div>
                 <h4 className="text-sm font-bold text-ink mb-1">مهناز خوینی</h4>
                 <p className="text-xs text-ink-soft leading-relaxed tabular-nums">
-                  کارشناس ارشد روان‌شناسی و مسئول فنی کلینیک پیوند امن · پروانه نظام روان‌شناسی: ۱۴۱۴۰۸۳
+                  کارشناس ارشد روان‌شناسی بالینی و مسئول فنی کلینیک پیوند امن · پروانه نظام روان‌شناسی: ۱۴۱۴۰۸۳
                 </p>
               </div>
             </div>

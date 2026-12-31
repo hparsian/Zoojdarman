@@ -188,7 +188,7 @@ export const Hero: React.FC<HeroProps> = ({
                     onError={(e) => {
                       (e.target as HTMLImageElement).src = '/images/mahnaz-khoini.jpg';
                     }}
-                    alt="مهناز خوینی — کارشناس ارشد روان‌شناسی عمومی و زوج‌درمانگر"
+                    alt="مهناز خوینی — کارشناس ارشد روان‌شناسی بالینی و زوج‌درمانگر"
                     width={617}
                     height={775}
                     loading="eager"
@@ -209,7 +209,7 @@ export const Hero: React.FC<HeroProps> = ({
                       مهناز خوینی
                     </p>
                     <p className="text-xs sm:text-sm text-line mt-0.5">
-                      کارشناس ارشد روان‌شناسی عمومی · زوج‌درمانگر شناختی-رفتاری (CBCT)
+                      کارشناس ارشد روان‌شناسی بالینی · زوج‌درمانگر شناختی-رفتاری (CBCT)
                     </p>
                   </div>
                 </div>

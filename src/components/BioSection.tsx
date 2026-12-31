@@ -103,7 +103,7 @@ export const BioSection: React.FC<BioSectionProps> = ({
                 <li className="flex items-start gap-3.5">
                   <BookOpen className="w-5 h-5 text-sage-ink shrink-0 mt-0.5" />
                   <div>
-                    <span className="font-bold text-ink block">کارشناس ارشد روان‌شناسی و زوج‌درمانگر بالینی</span>
+                    <span className="font-bold text-ink block">کارشناس ارشد روان‌شناسی بالینی و زوج‌درمانگر</span>
                     <span className="text-xs text-ink-soft leading-relaxed block mt-1">
                       متمرکز بر زوج‌درمانی شناختی-رفتاری (CBCT)، طرحواره‌درمانی و مهارت‌های ارتباطی گاتمن
                     </span>

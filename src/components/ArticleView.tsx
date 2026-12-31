@@ -308,7 +308,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
               <div>
                 <h4 className="text-sm font-bold text-ink mb-1">مهناز خوینی</h4>
                 <p className="text-xs text-ink-soft leading-relaxed tabular-nums">
-                  کارشناس ارشد روان‌شناسی و زوج‌درمانگر بالینی · پروانه نظام روان‌شناسی: ۱۴۱۴۰۸۳
+                  کارشناس ارشد روان‌شناسی بالینی و زوج‌درمانگر · پروانه نظام روان‌شناسی: ۱۴۱۴۰۸۳
                 </p>
               </div>
             </div>
