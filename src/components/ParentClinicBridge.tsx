@@ -18,12 +18,12 @@ export const ParentClinicBridge: React.FC<ParentClinicBridgeProps> = ({ topic })
   return (
     <section
       aria-label="رزرو و خدمات کلینیک پیوند امن"
-      className="bg-[#EDF2EE] border border-[#D3E0D7] rounded-2xl p-6 sm:p-8 my-10"
+      className="bg-surface-sage border border-line-sage rounded-2xl p-6 sm:p-8 my-10"
     >
-      <h2 className="text-base sm:text-lg font-extrabold text-[#292D2A] mb-2">
+      <h2 className="text-base sm:text-lg font-extrabold text-ink mb-2">
         رزرو و خدمات کلینیک پیوند امن
       </h2>
-      <p className="text-xs sm:text-sm text-[#555650] leading-relaxed mb-5">
+      <p className="text-xs sm:text-sm text-ink-soft leading-relaxed mb-5">
         این صفحه راهنمای آموزشی است؛ برای رزرو جلسه و مشاهده خدمات کلینیک، به وب‌سایت
         کلینیک پیوند امن مراجعه کنید. ساعت کاری کلینیک: شنبه تا چهارشنبه ۱۱ تا ۱۹،
         پنج‌شنبه ۱۱ تا ۱۵، جمعه تعطیل.
@@ -35,7 +35,7 @@ export const ParentClinicBridge: React.FC<ParentClinicBridgeProps> = ({ topic })
               href={link.url}
               target="_blank"
               rel="noopener"
-              className="inline-flex items-center gap-2 bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors"
+              className="inline-flex items-center gap-2 bg-forest hover:bg-forest-hover text-surface text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors"
             >
               <span>{link.label}</span>
               <ArrowLeft className="w-3.5 h-3.5" />

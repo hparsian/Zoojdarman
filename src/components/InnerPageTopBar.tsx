@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, Calendar, Compass } from 'lucide-react';
 import { BrandMark, ZoojdarmanWordmark } from './BrandMark';
+import { CLINIC_PROFILE } from '../data/clinicProfile';
 
 interface InnerPageTopBarProps {
   onBack: () => void;
@@ -19,10 +20,7 @@ export const InnerPageTopBar: React.FC<InnerPageTopBarProps> = ({
 }) => {
   return (
     <>
-      <a href="#main-content" className="skip-link">
-        رفتن به محتوای اصلی
-      </a>
-      <div className="sticky top-0 z-40 bg-[#F4F1EC]/95 backdrop-blur-md border-b border-[#E5E0D8]">
+      <div className="sticky top-0 z-[var(--z-header)] bg-canvas/95 backdrop-blur-md border-b border-line">
         <nav
           aria-label="ناوبری بالای صفحه"
           className={`${maxWidthClass} mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3 sm:gap-4`}
@@ -31,9 +29,9 @@ export const InnerPageTopBar: React.FC<InnerPageTopBarProps> = ({
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-semibold text-[#344A42] hover:text-[#273932] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 sm:gap-2 min-h-11 px-1 text-sm font-semibold text-forest hover:text-forest-hover transition-colors cursor-pointer whitespace-nowrap"
             >
-              <ArrowRight className="w-4 h-4 shrink-0" />
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{backLabel}</span>
             </button>
           </div>
@@ -50,7 +48,7 @@ export const InnerPageTopBar: React.FC<InnerPageTopBarProps> = ({
             <BrandMark className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" />
             <div className="flex flex-col items-start text-right">
               <ZoojdarmanWordmark className="text-xs sm:text-sm" />
-              <span className="hidden md:block text-[10.5px] font-medium text-[#555650] leading-tight mt-0.5 tabular-nums">
+              <span className="hidden md:block text-xs font-medium text-ink-soft leading-tight mt-0.5 tabular-nums">
                 مهناز خوینی · نظام روان‌شناسی ۱۴۱۴۰۸۳
               </span>
             </div>
@@ -61,30 +59,22 @@ export const InnerPageTopBar: React.FC<InnerPageTopBarProps> = ({
               <button
                 type="button"
                 onClick={onNavigateTools}
-                className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-[#344A42] hover:bg-[#ECE7DF] transition-colors cursor-pointer whitespace-nowrap"
+                className="hidden md:inline-flex items-center gap-1.5 min-h-11 px-3.5 rounded-lg text-sm font-semibold text-forest hover:bg-surface-warm transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Compass className="w-3.5 h-3.5" />
                 <span>خودسنجی رابطه</span>
               </button>
             )}
-            {onNavigateContact ? (
-              <button
-                type="button"
-                onClick={onNavigateContact}
-                className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-lg bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
-              >
-                <Calendar className="w-3.5 h-3.5" />
-                <span>رزرو جلسه</span>
-              </button>
-            ) : (
-              <a
-                href="/contact"
-                className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-lg bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] text-xs font-semibold transition-colors whitespace-nowrap"
-              >
-                <Calendar className="w-3.5 h-3.5" />
-                <span>رزرو جلسه</span>
-              </a>
-            )}
+            <a
+              href={CLINIC_PROFILE.bookingUrl}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-1.5 min-h-11 px-4 rounded-lg bg-forest hover:bg-forest-hover text-surface text-sm font-semibold transition-colors whitespace-nowrap"
+            >
+              <Calendar className="w-4 h-4" aria-hidden="true" />
+              <span>رزرو نوبت</span>
+              <span className="sr-only">(در سایت پیوند امن)</span>
+            </a>
           </div>
         </nav>
       </div>

@@ -142,25 +142,25 @@ export const EmotionalRecognitionSection: React.FC<EmotionalRecognitionSectionPr
   return (
     <section
       id="recognition"
-      className="py-16 sm:py-24 bg-[#FCFBF8] border-b border-[#E5E0D8]"
+      className="section-y bg-surface border-b border-line"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <p className="text-xs sm:text-sm font-semibold text-[#3D5E4E] mb-2">
+            <p className="text-xs sm:text-sm font-semibold text-sage-ink mb-2">
               مدیریت تعارض و بازشناسی الگوهای رابطه · رویکرد CBCT
             </p>
-            <h2 className="balance-text text-2xl sm:text-3xl font-extrabold text-[#292D2A] leading-snug mb-3">
+            <h2 className="balance-text text-[length:var(--fs-2xl)] font-extrabold text-ink leading-snug mb-3">
               مدیریت تعارض؛ از خطای شناختی تا گفت‌وگوی سازنده
             </h2>
-            <p className="text-sm sm:text-base text-[#555650] leading-relaxed">
+            <p className="text-sm sm:text-base text-ink-soft leading-relaxed">
               در زوج‌درمانی شناختی-رفتاری (CBCT)، تعارض نشانه بن‌بست نیست؛ بلکه حاصل
               باورهای ناکارآمد، سوءتعبیرهای ذهنی و عادت‌های رفتاری قابل اصلاح در تعامل روزمره است.
             </p>
           </div>
 
-          <p className="text-xs font-medium text-[#3D5E4E] flex items-center gap-2 shrink-0">
+          <p className="text-xs font-medium text-sage-ink flex items-center gap-2 shrink-0">
             <Eye className="w-4 h-4 shrink-0" />
             <span>روی هر کارت مکث (هاور) کنید تا تبیین شناختی-رفتاری (CBCT) نمایش داده شود</span>
           </p>
@@ -181,16 +181,16 @@ export const EmotionalRecognitionSection: React.FC<EmotionalRecognitionSectionPr
                     setActiveTapId((prev) => (prev === item.id ? null : item.id));
                   }
                 }}
-                className={`group relative text-right rounded-2xl p-5 sm:p-6 border flex flex-col justify-between transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#344A42] ${
+                className={`group relative text-right rounded-2xl p-5 sm:p-6 border flex flex-col justify-between transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-forest ${
                   isExpanded
-                    ? 'bg-[#FCFBF8] border-[#344A42]'
-                    : 'bg-[#F4F1EC]/65 hover:bg-[#FCFBF8] border-[#E5E0D8] hover:border-[#344A42]'
+                    ? 'bg-surface border-forest'
+                    : 'bg-canvas/65 hover:bg-surface border-line hover:border-forest'
                 }`}
               >
                 <div>
                   {/* Quiet Unboxed Header Metadata */}
-                  <div className="flex items-center justify-between gap-2 mb-3 text-[11px]">
-                    <span className="font-semibold text-[#3D5E4E] tabular-nums">
+                  <div className="flex items-center justify-between gap-2 mb-3 text-xs">
+                    <span className="font-semibold text-sage-ink tabular-nums">
                       {item.num} · {item.category}
                     </span>
                     <button
@@ -201,8 +201,8 @@ export const EmotionalRecognitionSection: React.FC<EmotionalRecognitionSectionPr
                       aria-pressed={isExpanded}
                       className={`font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                         isExpanded
-                          ? 'text-[#344A42]'
-                          : 'text-[#6E6E68] group-hover:text-[#344A42]'
+                          ? 'text-forest'
+                          : 'text-muted group-hover:text-forest'
                       }`}
                     >
                       {isExpanded ? 'بستن دیدگاه' : 'دیدگاه CBCT'}
@@ -210,7 +210,7 @@ export const EmotionalRecognitionSection: React.FC<EmotionalRecognitionSectionPr
                   </div>
 
                   {/* Always-visible Couple Situation Quote */}
-                  <h3 className="text-sm sm:text-[15px] font-bold text-[#292D2A] leading-relaxed group-hover:text-[#344A42] transition-colors">
+                  <h3 className="text-sm sm:text-[15px] font-bold text-ink leading-relaxed group-hover:text-forest transition-colors">
                     «{item.quote}»
                   </h3>
 
@@ -224,7 +224,7 @@ export const EmotionalRecognitionSection: React.FC<EmotionalRecognitionSectionPr
                           : 'opacity-100 translate-y-0 group-hover:opacity-0 group-hover:-translate-y-1 group-focus-within:opacity-0'
                       }`}
                     >
-                      <p className="text-xs sm:text-sm text-[#555650] leading-relaxed">
+                      <p className="text-xs sm:text-sm text-ink-soft leading-relaxed">
                         {item.surfaceNote}
                       </p>
                     </div>
@@ -237,11 +237,11 @@ export const EmotionalRecognitionSection: React.FC<EmotionalRecognitionSectionPr
                           : 'opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:translate-y-0'
                       }`}
                     >
-                      <div className="bg-[#EDF2EE] border border-[#D3E0D7] rounded-xl p-3.5">
-                        <span className="block text-[11px] font-bold text-[#344A42] mb-1">
+                      <div className="bg-surface-sage border border-line-sage rounded-xl p-3.5">
+                        <span className="block text-xs font-bold text-forest mb-1">
                           تبیین شناختی-رفتاری (CBCT):
                         </span>
-                        <p className="text-xs text-[#292D2A] leading-relaxed">
+                        <p className="text-xs text-ink leading-relaxed">
                           {item.eftExplanation}
                         </p>
                       </div>
@@ -253,7 +253,7 @@ export const EmotionalRecognitionSection: React.FC<EmotionalRecognitionSectionPr
                 <button
                   type="button"
                   onClick={() => navigateToItem(item)}
-                  className="pt-3 border-t border-[#E5E0D8] flex items-center justify-between gap-2 text-xs font-semibold text-[#344A42] hover:text-[#273932] transition-colors cursor-pointer w-full"
+                  className="pt-3 border-t border-line flex items-center justify-between gap-2 text-xs font-semibold text-forest hover:text-forest-hover transition-colors cursor-pointer w-full"
                 >
                   <span className="truncate">{item.actionLabel}</span>
                   <ArrowLeft className="w-3.5 h-3.5 shrink-0 transition-transform group-hover:-translate-x-1" />

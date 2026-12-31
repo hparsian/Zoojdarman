@@ -23,7 +23,7 @@ export const TopicsView: React.FC<TopicsViewProps> = ({
   }, []);
 
   return (
-    <div className="bg-[#F4F1EC] pb-12 sm:pb-16 text-[#292D2A]">
+    <div className="bg-canvas pb-12 sm:pb-16 text-ink">
       <InnerPageTopBar
         onBack={onBack}
         backLabel="صفحه اصلی"
@@ -33,19 +33,19 @@ export const TopicsView: React.FC<TopicsViewProps> = ({
       />
 
       <div className="container-custom max-w-4xl pt-8 sm:pt-12">
-        <nav aria-label="مسیر صفحه" className="flex items-center gap-2 text-xs text-[#6B6D67] mb-6">
+        <nav aria-label="مسیر صفحه" className="breadcrumb mb-6">
           <a
             href="/"
             onClick={(e) => {
               e.preventDefault();
               onBack();
             }}
-            className="hover:text-[#344A42] cursor-pointer"
+            className="hover:text-forest cursor-pointer"
           >
             صفحه اصلی
           </a>
-          <span>/</span>
-          <span className="text-[#344A42] font-semibold">موضوعات پرجستجو</span>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" className="text-forest font-semibold">موضوعات پرجستجو</span>
         </nav>
 
         <KeywordsHubSection

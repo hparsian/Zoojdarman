@@ -438,7 +438,7 @@ export const App: React.FC = () => {
 
   if (route.type !== 'home') {
     return (
-      <div className="min-h-screen bg-[#F4F1EC] text-[#292D2A] flex flex-col">
+      <div className="min-h-screen bg-canvas text-ink flex flex-col">
         <Suspense fallback={<PageLoader delayMs={120} />}>
           <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
             {renderLazyRoute()}
@@ -451,7 +451,7 @@ export const App: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F4F1EC] text-[#292D2A] flex flex-col">
+    <div className="min-h-screen bg-canvas text-ink flex flex-col">
       <Header
         activeRoute={route.type}
         onNavigateHome={navigateToHome}

@@ -206,62 +206,62 @@ export const RelationshipGalaxySection: React.FC<RelationshipGalaxySectionProps>
     accent: 'forest' | 'terracotta'
   ) => {
     const borderClass =
-      accent === 'forest' ? 'border-[#D3E0D7]' : 'border-[#E6D6CE]';
+      accent === 'forest' ? 'border-line-sage' : 'border-[#E6D6CE]';
     const roleColor =
-      accent === 'forest' ? 'text-[#344A42]' : 'text-[#9E563E]';
+      accent === 'forest' ? 'text-forest' : 'text-terracotta';
     const revealBg =
       lensMode === 'underneath'
         ? accent === 'forest'
-          ? 'bg-[#EDF2EE]'
+          ? 'bg-surface-sage'
           : 'bg-[#F8EFEA]'
-        : 'bg-[#FCFBF8]';
+        : 'bg-surface';
 
     return (
       <div
-        className={`bg-[#F4F1EC] border ${borderClass} rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5`}
+        className={`bg-canvas border ${borderClass} rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5`}
       >
         {/* Top Layer: Surface Words Heard at Home */}
         <div className="space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className={`font-extrabold ${roleColor}`}>{partner.roleLabel}</span>
-            <span className="text-[#6E6E68]">{partner.reactionTag}</span>
+            <span className="text-muted">{partner.reactionTag}</span>
           </div>
 
-          <blockquote className="bg-[#FCFBF8] border border-[#E5E0D8] rounded-xl p-4 text-sm sm:text-[15px] font-semibold text-[#292D2A] leading-relaxed">
+          <blockquote className="bg-surface border border-line rounded-xl p-4 text-sm sm:text-[15px] font-semibold text-ink leading-relaxed">
             {partner.surfaceQuote}
           </blockquote>
         </div>
 
         {/* Visual Transition Divider: Surface -> Clinical Depth */}
-        <div className="flex items-center gap-3 text-[11px] font-semibold text-[#555650]">
-          <span className="h-px flex-1 bg-[#E5E0D8]" />
-          <span className="inline-flex items-center gap-1.5 text-[#3D5E4E] whitespace-nowrap">
+        <div className="flex items-center gap-3 text-xs font-semibold text-ink-soft">
+          <span className="h-px flex-1 bg-line" />
+          <span className="inline-flex items-center gap-1.5 text-sage-ink whitespace-nowrap">
             <ArrowDown className="w-3.5 h-3.5" />
             {lensMode === 'underneath'
               ? 'آن‌چه زیرِ سطح حس می‌شود'
               : 'بیانِ امن و ترمیم‌کننده در جلسه'}
           </span>
-          <span className="h-px flex-1 bg-[#E5E0D8]" />
+          <span className="h-px flex-1 bg-line" />
         </div>
 
         {/* Bottom Layer: Clinical Decoder Output */}
-        <div className={`${revealBg} border border-[#E5E0D8] rounded-xl p-4 sm:p-5 space-y-3`}>
+        <div className={`${revealBg} border border-line rounded-xl p-4 sm:p-5 space-y-3`}>
           {lensMode === 'underneath' ? (
             <>
-              <p className="text-sm text-[#292D2A] leading-relaxed font-medium">
+              <p className="text-sm text-ink leading-relaxed font-medium">
                 {partner.underneathFear}
               </p>
-              <p className="text-xs text-[#555650] pt-2 border-t border-[#E5E0D8]">
-                <span className="font-bold text-[#344A42]">نیاز دلبستگی پنهان: </span>
+              <p className="text-xs text-ink-soft pt-2 border-t border-line">
+                <span className="font-bold text-forest">نیاز دلبستگی پنهان: </span>
                 {partner.attachmentNeed}
               </p>
             </>
           ) : (
             <>
-              <p className="text-sm text-[#344A42] leading-relaxed font-semibold">
+              <p className="text-sm text-forest leading-relaxed font-semibold">
                 {partner.safeReframe}
               </p>
-              <p className="text-xs text-[#555650] pt-2 border-t border-[#E5E0D8]">
+              <p className="text-xs text-ink-soft pt-2 border-t border-line">
                 جمله‌ای بدون سرزنش یا دفاع که امکان شنیده‌شدن توسط شریک زندگی را فراهم می‌کند.
               </p>
             </>
@@ -272,19 +272,19 @@ export const RelationshipGalaxySection: React.FC<RelationshipGalaxySectionProps>
   };
 
   return (
-    <section id="galaxy" className="py-16 sm:py-24 bg-[#FCFBF8] border-b border-[#E5E0D8]">
+    <section id="galaxy" className="section-y bg-surface border-b border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Part 1: Interactive Clinical Subtext Decoder ("What is Said vs. What is Felt") */}
         <div className="space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <p className="text-xs sm:text-sm font-semibold text-[#3D5E4E] mb-2">
+              <p className="text-xs sm:text-sm font-semibold text-sage-ink mb-2">
                 مترجم بالینی گفت‌وگو · برگرفته از رویکرد شناختی-رفتاری (CBCT)
               </p>
-              <h2 className="balance-text text-2xl sm:text-3xl font-extrabold text-[#292D2A] leading-snug mb-3">
+              <h2 className="balance-text text-[length:var(--fs-2xl)] font-extrabold text-ink leading-snug mb-3">
                 پشتِ جمله‌های تند یا سکوت‌های طولانی، چه باورها و افکاری فعال است؟
               </h2>
-              <p className="text-sm sm:text-base text-[#555650] leading-relaxed">
+              <p className="text-sm sm:text-base text-ink-soft leading-relaxed">
                 بسیاری از بحث‌های فرسایشی نه به خاطر نبودن علاقه، بلکه به این دلیل است که افکار خودکار،
                 اسنادهای منفی و واکنش‌های دفاعی مسیر گفت‌وگو را می‌بندند. یک موقعیت را انتخاب کنید و لایه زیرین
                 و بازسازی شناختی آن را ببینید.
@@ -293,17 +293,18 @@ export const RelationshipGalaxySection: React.FC<RelationshipGalaxySectionProps>
 
             {/* Interactive Lens Switcher */}
             <div
-              className="inline-flex items-center p-1 bg-[#F4F1EC] border border-[#E5E0D8] rounded-xl self-start lg:self-end shrink-0"
+              className="grid grid-cols-2 w-full sm:inline-flex sm:w-auto items-stretch gap-1 p-1 bg-canvas border border-line rounded-xl self-start lg:self-end shrink-0 max-w-full"
               role="group"
               aria-label="تغییر عمق نگاه بالینی"
             >
               <button
                 type="button"
                 onClick={() => setLensMode('underneath')}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                aria-pressed={lensMode === 'underneath'}
+                className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-11 min-w-0 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-semibold leading-snug text-center transition-colors cursor-pointer sm:whitespace-nowrap ${
                   lensMode === 'underneath'
-                    ? 'bg-[#344A42] text-[#FCFBF8]'
-                    : 'text-[#555650] hover:text-[#292D2A]'
+                    ? 'bg-forest text-surface'
+                    : 'text-ink-soft hover:text-ink'
                 }`}
               >
                 <Eye className="w-4 h-4 shrink-0" />
@@ -312,10 +313,11 @@ export const RelationshipGalaxySection: React.FC<RelationshipGalaxySectionProps>
               <button
                 type="button"
                 onClick={() => setLensMode('repair')}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                aria-pressed={lensMode === 'repair'}
+                className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-11 min-w-0 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-semibold leading-snug text-center transition-colors cursor-pointer sm:whitespace-nowrap ${
                   lensMode === 'repair'
-                    ? 'bg-[#344A42] text-[#FCFBF8]'
-                    : 'text-[#555650] hover:text-[#292D2A]'
+                    ? 'bg-forest text-surface'
+                    : 'text-ink-soft hover:text-ink'
                 }`}
               >
                 <HeartHandshake className="w-4 h-4 shrink-0" />
@@ -341,14 +343,14 @@ export const RelationshipGalaxySection: React.FC<RelationshipGalaxySectionProps>
                   onClick={() => setActiveScenarioId(item.id)}
                   className={`text-right px-5 py-4 rounded-xl border transition-colors cursor-pointer ${
                     selected
-                      ? 'bg-[#344A42] text-[#FCFBF8] border-[#344A42]'
-                      : 'bg-[#F4F1EC] text-[#292D2A] border-[#E5E0D8] hover:border-[#8FAE9B]'
+                      ? 'bg-forest text-surface border-forest'
+                      : 'bg-canvas text-ink border-line hover:border-sage'
                   }`}
                 >
                   <span className="block text-sm font-bold">{item.tabLabel}</span>
                   <span
                     className={`block text-xs mt-1 leading-relaxed ${
-                      selected ? 'text-[#E5E0D8]' : 'text-[#555650]'
+                      selected ? 'text-line' : 'text-ink-soft'
                     }`}
                   >
                     {item.sceneTitle}
@@ -366,10 +368,10 @@ export const RelationshipGalaxySection: React.FC<RelationshipGalaxySectionProps>
             </div>
 
             {/* Clinical Synthesis Bar */}
-            <div className="bg-[#F4F1EC] border border-[#E5E0D8] rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="bg-canvas border border-line rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
               <div className="space-y-1 max-w-3xl">
-                <p className="text-xs font-bold text-[#3D5E4E]">{scenario.sceneContext}</p>
-                <p className="text-xs sm:text-sm text-[#292D2A] leading-relaxed">
+                <p className="text-xs font-bold text-sage-ink">{scenario.sceneContext}</p>
+                <p className="text-xs sm:text-sm text-ink leading-relaxed">
                   {scenario.cycleSummary}
                 </p>
               </div>
@@ -379,7 +381,7 @@ export const RelationshipGalaxySection: React.FC<RelationshipGalaxySectionProps>
                   <button
                     type="button"
                     onClick={() => onSelectArticle(scenario.articleSlug)}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#CFC7BA] bg-[#FCFBF8] hover:bg-[#ECE7DF] text-xs font-semibold text-[#344A42] transition-colors cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-line-strong bg-surface hover:bg-surface-warm text-xs font-semibold text-forest transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <span>مطالعه راهنمای علمی مرتبط</span>
                     <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
@@ -389,7 +391,7 @@ export const RelationshipGalaxySection: React.FC<RelationshipGalaxySectionProps>
                   <button
                     type="button"
                     onClick={onNavigateContact}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-forest hover:bg-forest-hover text-surface text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <span>رزرو جلسه بررسی این الگو</span>
                   </button>
@@ -400,17 +402,17 @@ export const RelationshipGalaxySection: React.FC<RelationshipGalaxySectionProps>
         </div>
 
         {/* Part 2: Non-Diagnostic Gentle Care Finder («مسیریاب آرام خدمات») */}
-        <div className="bg-[#EDF2EE] border border-[#D3E0D7] rounded-2xl p-6 sm:p-10">
+        <div className="bg-surface-sage border border-line-sage rounded-2xl p-6 sm:p-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5 space-y-3">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#3D5E4E]">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-sage-ink">
                 <Compass className="w-4 h-4" />
                 <span>مسیریاب آرام خدمات</span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-extrabold text-[#292D2A] leading-snug">
+              <h3 className="text-xl sm:text-2xl font-extrabold text-ink leading-snug">
                 موضوع اصلی شما در حال حاضر چیست؟
               </h3>
-              <p className="text-xs sm:text-sm text-[#555650] leading-relaxed">
+              <p className="text-xs sm:text-sm text-ink-soft leading-relaxed">
                 این راهنما صرفاً برای آشنایی اولیه با خدمات مناسب و مقالات مرتبط است و جایگزین
                 ارزیابی بالینی درمانگر نیست.
               </p>
@@ -425,8 +427,8 @@ export const RelationshipGalaxySection: React.FC<RelationshipGalaxySectionProps>
                       onClick={() => setSelectedTopicId(topic.id)}
                       className={`w-full text-right px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
                         active
-                          ? 'bg-[#344A42] text-[#FCFBF8] border-[#344A42]'
-                          : 'bg-[#FCFBF8] text-[#292D2A] border-[#E5E0D8] hover:border-[#8FAE9B]'
+                          ? 'bg-forest text-surface border-forest'
+                          : 'bg-surface text-ink border-line hover:border-sage'
                       }`}
                     >
                       {topic.label}
@@ -436,25 +438,25 @@ export const RelationshipGalaxySection: React.FC<RelationshipGalaxySectionProps>
               </div>
             </div>
 
-            <div className="lg:col-span-7 bg-[#FCFBF8] border border-[#E5E0D8] rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <div className="lg:col-span-7 bg-surface border border-line rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
               <div>
-                <span className="text-xs font-semibold text-[#3D5E4E] block mb-1.5">
+                <span className="text-xs font-semibold text-sage-ink block mb-1.5">
                   پیشنهاد شروع متناسب با انتخاب شما
                 </span>
-                <h4 className="text-lg sm:text-xl font-bold text-[#292D2A] mb-3">
+                <h4 className="text-lg sm:text-xl font-bold text-ink mb-3">
                   {currentTopic.serviceName}
                 </h4>
-                <p className="text-sm text-[#555650] leading-relaxed">
+                <p className="text-sm text-ink-soft leading-relaxed">
                   {currentTopic.note}
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-[#E5E0D8]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-line">
                 {onSelectService && (
                   <button
                     type="button"
                     onClick={() => onSelectService(currentTopic.serviceSlug)}
-                    className="px-4 py-3 rounded-lg bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] text-xs sm:text-sm font-semibold flex items-center justify-between transition-colors cursor-pointer"
+                    className="px-4 py-3 rounded-lg bg-forest hover:bg-forest-hover text-surface text-xs sm:text-sm font-semibold flex items-center justify-between transition-colors cursor-pointer"
                   >
                     <span>مشاهده صفحه این خدمت</span>
                     <ArrowLeft className="w-4 h-4 shrink-0" />
@@ -465,7 +467,7 @@ export const RelationshipGalaxySection: React.FC<RelationshipGalaxySectionProps>
                   <button
                     type="button"
                     onClick={() => onSelectTest(currentTopic.testSlug)}
-                    className="px-4 py-3 rounded-lg border border-[#CFC7BA] bg-[#F4F1EC] hover:bg-[#ECE7DF] text-[#292D2A] text-xs sm:text-sm font-semibold flex items-center justify-between transition-colors cursor-pointer"
+                    className="px-4 py-3 rounded-lg border border-line-strong bg-canvas hover:bg-surface-warm text-ink text-xs sm:text-sm font-semibold flex items-center justify-between transition-colors cursor-pointer"
                   >
                     <span>{currentTopic.testTitle}</span>
                     <ArrowLeft className="w-4 h-4 shrink-0" />
@@ -473,12 +475,12 @@ export const RelationshipGalaxySection: React.FC<RelationshipGalaxySectionProps>
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#555650]">
+              <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-ink-soft">
                 {onSelectArticle && (
                   <button
                     type="button"
                     onClick={() => onSelectArticle(currentTopic.articleSlug)}
-                    className="font-semibold text-[#344A42] hover:underline cursor-pointer"
+                    className="font-semibold text-forest hover:underline cursor-pointer"
                   >
                     مطالعه مقاله مرتبط: {currentTopic.articleTitle}
                   </button>
@@ -488,7 +490,7 @@ export const RelationshipGalaxySection: React.FC<RelationshipGalaxySectionProps>
                   <button
                     type="button"
                     onClick={onNavigateContact}
-                    className="font-semibold text-[#3D5E4E] hover:underline cursor-pointer"
+                    className="font-semibold text-sage-ink hover:underline cursor-pointer"
                   >
                     یا رزرو مستقیم وقت مشاوره
                   </button>

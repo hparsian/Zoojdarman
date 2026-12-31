@@ -18,6 +18,7 @@ import {
   Brain,
   Layers
 } from 'lucide-react';
+import { CLINIC_PROFILE } from '../data/clinicProfile';
 
 type LoveTrait = 'words' | 'quality_time' | 'gifts' | 'acts' | 'touch';
 
@@ -541,7 +542,7 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
     if (scorePct >= 80) {
       return {
         level: 'سلامت عالی و پیوند عاطفی مستحکم',
-        color: 'text-[#344A42] bg-[#EDF2EE] border-[#D3E0D7]',
+        color: 'text-forest bg-surface-sage border-line-sage',
         badge: 'رابطه پایدار و شکوفا',
         summary:
           'پیوند شما دارای ذخیره امنیت عاطفی بالایی است. شما مهارت‌های گفتگو، ترمیم تعارض و احترام متقابل را به خوبی به کار می‌گیرید. جهت ارتقای صمیمیت، جلسات غنی‌سازی سالانه پیشنهاد می‌شود.',
@@ -554,7 +555,7 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
     } else if (scorePct >= 60) {
       return {
         level: 'پایدار اما نیازمند مراقبت و ترمیم مهارت‌ها',
-        color: 'text-[#7C4330] bg-[#FAF1ED] border-[#E8CEC4]',
+        color: 'text-terracotta-ink bg-surface-rose border-line-rose',
         badge: 'زنگ هشدار فاصله عاطفی',
         summary:
           'پایه عاطفی رابطه هنوز زنده است، اما در بخش‌هایی مانند نحوه حل تعارض، دخالت اطرافیان یا صمیمیت جنسی دلخوری‌های پنهان وجود دارد. اگر این گره‌ها با زوج‌درمانی باز نشوند، احتمال ورود به طلاق عاطفی در ۲ سال آینده بالاست.',
@@ -567,7 +568,7 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
     } else if (scorePct >= 40) {
       return {
         level: 'وضعیت پرخطر: چرخه فرسایشی تعارض یا سردی مزمن',
-        color: 'text-[#7C4330] bg-[#FAF1ED] border-[#E8CEC4]',
+        color: 'text-terracotta-ink bg-surface-rose border-line-rose',
         badge: 'نیازمند مداخله تخصصی فوری',
         summary:
           'رابطه شما در چرخه منفی «انتقاد - دفاع - کناره‌گیری» به دام افتاده است. امنیت رابطه به شدت آسیب دیده و مکالمات روزمره به سرعت به میدان جنگ یا سکوت سنگین تبدیل می‌شود.',
@@ -580,7 +581,7 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
     } else {
       return {
         level: 'بحران حاد رابطه و طلاق عاطفی پیشرفته',
-        color: 'text-[#8C3F30] bg-[#F7ECE9] border-[#E0C2BA]',
+        color: 'text-danger bg-danger-bg border-[#E0C2BA]',
         badge: 'وضعیت اضطراری پیوند زناشویی',
         summary:
           'میزان ناامیدی، انباشت کینه و دیوارکشی سکوت در رابطه به حد نهایی رسیده است. این وضعیت بدون حضور متخصص بی‌طرف و مسلط بر ترومای رابطه و طرحواره‌درمانی، خودبه‌خود بهبود نخواهد یافت.',
@@ -597,7 +598,7 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
     if (scorePct >= 75) {
       return {
         level: 'ایمن: مکالمات سازنده بدون ۴ ویرانگر گاتمن',
-        color: 'text-[#344A42] bg-[#EDF2EE] border-[#D3E0D7]',
+        color: 'text-forest bg-surface-sage border-line-sage',
         badge: 'احترام متقابل فعال',
         summary:
           'خوشبختانه الگوهای تخریبی چهارگانه رابطه (تحقیر، سرزنش، جبهه‌گیری و دیوارکشی) در تعامل شما اندک است و تلاش‌های ترمیم به ثمر می‌نشیند.',
@@ -609,7 +610,7 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
     } else if (scorePct >= 50) {
       return {
         level: 'الگوهای نیازمند توجه: نفوذ تحقیر و حالت تدافعی در مشاجرات',
-        color: 'text-[#7C4330] bg-[#FAF1ED] border-[#E8CEC4]',
+        color: 'text-terracotta-ink bg-surface-rose border-line-rose',
         badge: 'الگوهای نیازمند توجه جدی',
         summary:
           'یافته‌های پژوهشی نشان می‌دهد حضور تحقیر و دفاعی‌پذیری پیوسته در گفت‌وگو، احساس امنیت عاطفی را تضعیف می‌کند و نیازمند اصلاح سبک گفت‌وگو است.',
@@ -621,7 +622,7 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
     } else {
       return {
         level: 'ضرورت گفت‌وگوی تخصصی: فرسایش احترام و دیوارکشی سکوت',
-        color: 'text-[#8C3F30] bg-[#F7ECE9] border-[#E0C2BA]',
+        color: 'text-danger bg-danger-bg border-[#E0C2BA]',
         badge: 'نیازمند حمایت تخصصی',
         summary:
           'وجود دیوارکشی سکوت یا واکنش‌های تدافعی شدید نشان می‌دهد مکالمات دونفره به‌تنهایی به تنش یا فاصله عمیق ختم می‌شوند و کمک تخصصی بی‌طرف بسیار راهگشاست.',
@@ -637,7 +638,7 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
     if (scorePct >= 70) {
       return {
         level: 'سبک دلبستگی غالب: ایمن و تاب‌آور (Secure)',
-        color: 'text-[#344A42] bg-[#EDF2EE] border-[#D3E0D7]',
+        color: 'text-forest bg-surface-sage border-line-sage',
         badge: 'دلبستگی ایمن',
         summary:
           'شما توانایی بالایی در ایجاد صمیمیت بدون ترس از دست دادن هویت شخصی دارید. در برابر قهر یا فاصله عاطفی، واکنش آرام و سازنده‌ای نشان می‌دهید.',
@@ -649,7 +650,7 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
     } else if (scorePct >= 45) {
       return {
         level: 'سبک دلبستگی غالب: اضطرابی - نگران (Anxious/Preoccupied)',
-        color: 'text-[#7C4330] bg-[#FAF1ED] border-[#E8CEC4]',
+        color: 'text-terracotta-ink bg-surface-rose border-line-rose',
         badge: 'ترس از رهاشدگی و تله تعقیب',
         summary:
           'شما شدیداً نگران میزان علاقه و وفاداری همسر هستید و در غیاب توجه مداوم، احساس طردشدگی و وحشت می‌کنید. این رفتار باعث می‌شود ناخودآگاه با پیام‌های رگباری یا شکایت، همسر را بیشتر به سمت فرار و اجتناب سوق دهید.',
@@ -661,7 +662,7 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
     } else {
       return {
         level: 'سبک دلبستگی غالب: اجتنابی - دوری‌گزین (Avoidant/Dismissive)',
-        color: 'text-[#344A42] bg-[#F4F1EC] border-[#CFC7BA]',
+        color: 'text-forest bg-canvas border-line-strong',
         badge: 'ترس از خفگی و استقلال افراطی',
         summary:
           'شما صمیمیت زیاد را تهدیدی برای استقلال خود حس می‌کنید و هنگام بروز تعارض یا گریه همسر، سریعاً خاموش شده و دیوار می‌کشید. این رفتار از زخم‌های گذشته برای محافظت از خود نشأت می‌گیرد.',
@@ -707,7 +708,7 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
     return {
       isProfile: true as const,
       level: `زبان عشق اول: ${primary.label}${secondary.pct > 0 ? ` · زبان دوم: ${secondary.label}` : ''}`,
-      color: 'text-[#344A42] bg-[#EDF2EE] border-[#D3E0D7]',
+      color: 'text-forest bg-surface-sage border-line-sage',
       badge: `اولین زبان عشق: ${primary.label}`,
       summary: `بر اساس انتخاب‌های شما، زبان عشق اصلی شما «${primary.label}»${
         secondary.pct > 0 ? ` و زبان مکمل شما «${secondary.label}»` : ''
@@ -753,19 +754,19 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
   };
 
   return (
-    <section className="py-10 sm:py-14 bg-[#F4F1EC]" id="tools-suite">
+    <section className="py-10 sm:py-14 bg-canvas" id="tools-suite">
       <div className="container-custom">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <p className="text-xs font-semibold text-[#3D5E4E] mb-2">
+          <p className="eyebrow mb-2">
             خودسنجی محرمانه و بدون ذخیره در سرور
           </p>
 
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#292D2A] mb-3 leading-snug">
+          <h2 className="text-[length:var(--fs-2xl)] font-extrabold text-ink mb-3 leading-snug">
             پرسشنامه‌های خودآگاهی رابطه
           </h2>
 
-          <p className="text-sm text-[#555650] leading-relaxed">
+          <p className="text-sm text-ink-soft leading-relaxed">
             با پاسخ به پرسش‌های کوتاه زیر، تصویر اولیه‌ای از نقاط قوت و الگوهای نیازمند توجه رابطه‌تان در مرورگر خود مشاهده کنید.
           </p>
         </div>
@@ -781,33 +782,33 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
                 onClick={() => handleResetTest(test.id)}
                 className={`p-5 rounded-xl text-right transition-colors border flex flex-col justify-between cursor-pointer ${
                   isSelected
-                    ? 'bg-[#344A42] text-[#FCFBF8] border-[#344A42]'
-                    : 'bg-[#FCFBF8] border-[#E5E0D8] hover:border-[#8FAE9B] text-[#292D2A]'
+                    ? 'bg-forest text-surface border-forest'
+                    : 'bg-surface border-line hover:border-sage text-ink'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
                   <span
-                    className={`text-[11px] font-semibold ${
-                      isSelected ? 'text-[#DCE4DE]' : 'text-[#3D5E4E]'
+                    className={`text-xs font-semibold ${
+                      isSelected ? 'text-on-dark-muted' : 'text-sage-ink'
                     }`}
                   >
                     {test.badge}
                   </span>
-                  <span className={`text-[11px] ${isSelected ? 'text-[#DCE4DE]' : 'text-[#6B6D67]'}`}>
+                  <span className={`text-xs ${isSelected ? 'text-on-dark-muted' : 'text-muted'}`}>
                     {test.timeEstimate}
                   </span>
                 </div>
 
-                <h3 className={`text-sm font-bold mb-2 leading-snug ${isSelected ? 'text-[#FCFBF8]' : 'text-[#292D2A]'}`}>
+                <h3 className={`text-sm font-bold mb-2 leading-snug ${isSelected ? 'text-surface' : 'text-ink'}`}>
                   {test.title}
                 </h3>
 
-                <p className={`text-xs leading-relaxed line-clamp-2 mb-4 ${isSelected ? 'text-[#DCE4DE]' : 'text-[#555650]'}`}>
+                <p className={`text-xs leading-relaxed line-clamp-2 mb-4 ${isSelected ? 'text-on-dark-muted' : 'text-ink-soft'}`}>
                   {test.shortDesc}
                 </p>
 
                 <div className={`flex items-center justify-between pt-3 border-t text-xs font-semibold ${
-                  isSelected ? 'border-[#8FAE9B]/25 text-[#FCFBF8]' : 'border-[#E5E0D8] text-[#344A42]'
+                  isSelected ? 'border-sage/25 text-surface' : 'border-line text-forest'
                 }`}>
                   <span>{isSelected ? 'پرسشنامه فعال' : 'شروع خودسنجی'}</span>
                   <ChevronRight className={`w-4 h-4 transition-transform ${isSelected ? 'rotate-90' : ''}`} />
@@ -818,30 +819,30 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
         </div>
 
         {/* Test Execution or Result Card */}
-        <div className="bg-[#FCFBF8] rounded-2xl p-6 sm:p-10 border border-[#E5E0D8] max-w-4xl mx-auto">
+        <div className="bg-surface rounded-2xl p-6 sm:p-10 border border-line max-w-4xl mx-auto">
           {!testCompleted ? (
             <div>
-              <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#E5E0D8]">
+              <div className="flex items-center justify-between mb-6 pb-4 border-b border-line">
                 <div>
-                  <span className="text-xs font-semibold text-[#3D5E4E] block mb-1 tabular-nums">
+                  <span className="text-xs font-semibold text-sage-ink block mb-1 tabular-nums">
                     سوال {currentQuestionIndex + 1} از {currentQuestions.length}
                   </span>
-                  <h3 className="text-base sm:text-lg font-extrabold text-[#292D2A]">
+                  <h3 className="text-base sm:text-lg font-extrabold text-ink">
                     {tests.find((t) => t.id === activeTestId)?.title}
                   </h3>
                 </div>
 
                 <div className="text-left">
-                  <span className="text-xs font-medium text-[#6B6D67] block">پیشرفت</span>
-                  <span className="text-sm font-bold text-[#344A42] tabular-nums" dir="ltr">
+                  <span className="text-xs font-medium text-muted block">پیشرفت</span>
+                  <span className="text-sm font-bold text-forest tabular-nums" dir="ltr">
                     {Math.round(((currentQuestionIndex + 1) / currentQuestions.length) * 100)}%
                   </span>
                 </div>
               </div>
 
-              <div className="w-full bg-[#ECE7DF] h-2 rounded-full mb-8 overflow-hidden">
+              <div className="w-full bg-surface-warm h-2 rounded-full mb-8 overflow-hidden">
                 <div
-                  className="bg-[#344A42] h-full rounded-full transition-all duration-300"
+                  className="bg-forest h-full rounded-full transition-all duration-300"
                   style={{
                     width: `${((currentQuestionIndex + 1) / currentQuestions.length) * 100}%`,
                   }}
@@ -849,10 +850,10 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
               </div>
 
               <div className="mb-8">
-                <span className="inline-block text-xs font-semibold text-[#3D5E4E] mb-2">
+                <span className="inline-block text-xs font-semibold text-sage-ink mb-2">
                   محور: {currentQuestion.category}
                 </span>
-                <p className="text-base sm:text-xl font-extrabold text-[#292D2A] leading-relaxed">
+                <p className="text-base sm:text-xl font-extrabold text-ink leading-relaxed">
                   {currentQuestion.text}
                 </p>
               </div>
@@ -866,25 +867,25 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
                       type="button"
                       aria-pressed={isOptionSelected}
                       onClick={() => handleSelectOption(opt.score, idx)}
-                      className={`w-full p-4 sm:p-5 rounded-xl text-right text-xs sm:text-sm font-bold text-[#292D2A] border transition-colors flex items-center justify-between group cursor-pointer ${
+                      className={`w-full p-4 sm:p-5 rounded-xl text-right text-xs sm:text-sm font-bold text-ink border transition-colors flex items-center justify-between group cursor-pointer ${
                         isOptionSelected
-                          ? 'bg-[#EDF2EE] border-[#344A42] ring-1 ring-[#344A42]'
-                          : 'bg-[#F4F1EC] hover:bg-[#EDF2EE] border-[#E5E0D8] hover:border-[#344A42]'
+                          ? 'bg-surface-sage border-forest ring-1 ring-forest'
+                          : 'bg-canvas hover:bg-surface-sage border-line hover:border-forest'
                       }`}
                     >
                       <span className="flex-1">{opt.label}</span>
                       <span
                         className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mr-3 transition-colors ${
                           isOptionSelected
-                            ? 'border-[#344A42]'
-                            : 'border-[#C7C2B8] group-hover:border-[#344A42]'
+                            ? 'border-forest'
+                            : 'border-[#C7C2B8] group-hover:border-forest'
                         }`}
                       >
                         <span
                           className={`w-2 h-2 rounded-full transition-colors ${
                             isOptionSelected
-                              ? 'bg-[#344A42]'
-                              : 'bg-transparent group-hover:bg-[#344A42]'
+                              ? 'bg-forest'
+                              : 'bg-transparent group-hover:bg-forest'
                           }`}
                         />
                       </span>
@@ -893,13 +894,13 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
                 })}
               </div>
 
-              <div className="flex items-center justify-between text-xs text-[#6B6D67] pt-4 border-t border-[#E5E0D8]">
+              <div className="flex items-center justify-between text-xs text-muted pt-4 border-t border-line">
                 <span>پاسخ‌های شما به هیچ سروری ارسال نمی‌شوند.</span>
                 {currentQuestionIndex > 0 && (
                   <button
                     type="button"
                     onClick={() => setCurrentQuestionIndex(currentQuestionIndex - 1)}
-                    className="font-semibold text-[#344A42] hover:underline cursor-pointer"
+                    className="font-semibold text-forest hover:underline cursor-pointer"
                   >
                     بازگشت به سوال قبل
                   </button>
@@ -909,23 +910,23 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
           ) : (
             <div>
               {/* Top Result Banner */}
-              <div className="text-center mb-8 pb-8 border-b border-[#E5E0D8]">
-                <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#EDF2EE] text-[#344A42] mb-4">
+              <div className="text-center mb-8 pb-8 border-b border-line">
+                <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-surface-sage text-forest mb-4">
                   <Award className="w-7 h-7" />
                 </div>
 
-                <span className="block text-xs font-semibold text-[#3D5E4E] mb-1">
+                <span className="block text-xs font-semibold text-sage-ink mb-1">
                   نتیجه خودسنجی آموزشی (محلی در مرورگر)
                 </span>
 
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[#292D2A] mb-4">
+                <h3 className="text-xl sm:text-2xl font-extrabold text-ink mb-4">
                   {activeTestTitle}
                 </h3>
 
                 {diagnosis.breakdown ? (
-                  <div className="max-w-lg mx-auto bg-[#F4F1EC] border border-[#E5E0D8] rounded-2xl p-5 sm:p-6 mb-5 text-right space-y-3">
+                  <div className="max-w-lg mx-auto bg-canvas border border-line rounded-2xl p-5 sm:p-6 mb-5 text-right space-y-3">
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="text-xs font-semibold text-[#555650]">توزیع زبان‌های عشق شما</span>
+                      <span className="text-xs font-semibold text-ink-soft">توزیع زبان‌های عشق شما</span>
                       <span className={`inline-block px-3 py-1 rounded-lg text-xs font-bold border ${diagnosis.color}`}>
                         {diagnosis.badge}
                       </span>
@@ -933,16 +934,16 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
                     {diagnosis.breakdown.map((item, idx) => (
                       <div key={item.key} className="space-y-1">
                         <div className="flex items-center justify-between text-xs">
-                          <span className={idx === 0 ? 'font-bold text-[#344A42]' : 'font-medium text-[#292D2A]'}>
+                          <span className={idx === 0 ? 'font-bold text-forest' : 'font-medium text-ink'}>
                             {item.label}
                           </span>
-                          <span className="font-bold text-[#344A42] tabular-nums" dir="ltr">
+                          <span className="font-bold text-forest tabular-nums" dir="ltr">
                             {item.pct}%
                           </span>
                         </div>
-                        <div className="w-full h-2 rounded-full bg-[#E5E0D8] overflow-hidden">
+                        <div className="w-full h-2 rounded-full bg-line overflow-hidden">
                           <div
-                            className={`h-full rounded-full ${idx === 0 ? 'bg-[#344A42]' : 'bg-[#8FAE9B]'}`}
+                            className={`h-full rounded-full ${idx === 0 ? 'bg-forest' : 'bg-sage'}`}
                             style={{ width: `${Math.max(item.pct, 4)}%` }}
                           />
                         </div>
@@ -950,10 +951,10 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
                     ))}
                   </div>
                 ) : (
-                  <div className="inline-flex flex-col items-center justify-center p-6 rounded-2xl bg-[#F4F1EC] border border-[#E5E0D8] mb-4">
-                    <span className="text-xs text-[#555650] font-semibold mb-1">شاخص کلی خودسنجی</span>
-                    <div className="text-4xl font-extrabold text-[#344A42] tabular-nums" dir="ltr">
-                      {scorePercentage} <span className="text-xl font-bold text-[#6B6D67]">/ ۱۰۰</span>
+                  <div className="inline-flex flex-col items-center justify-center p-6 rounded-2xl bg-canvas border border-line mb-4">
+                    <span className="text-xs text-ink-soft font-semibold mb-1">شاخص کلی خودسنجی</span>
+                    <div className="text-4xl font-extrabold text-forest tabular-nums" dir="ltr">
+                      {scorePercentage} <span className="text-xl font-bold text-muted">/ ۱۰۰</span>
                     </div>
                     <span className={`inline-block px-3.5 py-1 rounded-lg text-xs font-bold mt-3 border ${diagnosis.color}`}>
                       {diagnosis.badge}
@@ -961,13 +962,13 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
                   </div>
                 )}
 
-                <h4 className="text-base sm:text-lg font-extrabold text-[#292D2A] max-w-xl mx-auto">
+                <h4 className="text-base sm:text-lg font-extrabold text-ink max-w-xl mx-auto">
                   {diagnosis.level}
                 </h4>
               </div>
 
               {/* Educational Reflection Note */}
-              <div className="bg-[#F4F1EC] p-6 sm:p-8 rounded-2xl border border-[#E5E0D8] mb-6">
+              <div className="bg-canvas p-6 sm:p-8 rounded-2xl border border-line mb-6">
                 <div className="flex items-center gap-3 mb-4">
                   <img
                     src="/images/mahnaz-khoini-thumb.webp"
@@ -979,24 +980,24 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
                     height={775}
                     loading="lazy"
                     decoding="async"
-                    className="w-11 h-11 rounded-xl object-cover border border-[#E5E0D8]"
+                    className="w-11 h-11 rounded-xl object-cover border border-line"
                   />
                   <div>
-                    <h5 className="text-sm font-extrabold text-[#292D2A]">
+                    <h5 className="text-sm font-extrabold text-ink">
                       جمع‌بندی آموزشی مهناز خوینی
                     </h5>
-                    <span className="text-[11px] text-[#555650]">
+                    <span className="text-xs text-ink-soft">
                       زوج‌درمانگر بالینی · پروانه نظام ۱۴۱۴۰۸۳
                     </span>
                   </div>
                 </div>
 
-                <p className="text-sm text-[#292D2A] leading-[1.9] mb-5 text-justify">
+                <p className="text-sm text-ink leading-[1.9] mb-5 text-justify">
                   {diagnosis.summary}
                 </p>
 
-                <h6 className="text-xs font-bold text-[#344A42] mb-3 flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#3D5E4E]" />
+                <h6 className="text-xs font-bold text-forest mb-3 flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-sage-ink" />
                   <span>گام‌های پیشنهادی برای گفت‌وگو و پیگیری:</span>
                 </h6>
 
@@ -1004,15 +1005,15 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
                   {diagnosis.advice.map((item, aIdx) => (
                     <li
                       key={aIdx}
-                      className="text-xs sm:text-sm text-[#555650] flex items-start gap-2 leading-relaxed"
+                      className="text-xs sm:text-sm text-ink-soft flex items-start gap-2 leading-relaxed"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#344A42] mt-2 shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-forest mt-2 shrink-0" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
 
-                <p className="text-[11px] text-[#6B6D67] pt-3 border-t border-[#E5E0D8]">
+                <p className="text-xs text-muted pt-3 border-t border-line">
                   توضیح حرفه‌ای: این جمع‌بندی صرفاً جنبه خودآگاهی دارد و تشخیص بالینی قطعی محسوب نمی‌شود.
                 </p>
               </div>
@@ -1020,20 +1021,22 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
               {/* Privacy-First Actions */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                 {onNavigateContact ? (
-                  <button
-                    type="button"
-                    onClick={onNavigateContact}
-                    className="py-3.5 px-5 bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] rounded-lg font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
-                  >
+                  <a
+              href={CLINIC_PROFILE.bookingUrl}
+              target="_blank"
+              rel="noopener"
+              className="min-h-11 py-2 px-5 bg-forest hover:bg-forest-hover text-surface rounded-lg font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors"
+            >
                     <MessageSquare className="w-4 h-4" />
-                    <span>هماهنگی جلسه ارزیابی بالینی</span>
-                  </button>
+                    <span>رزرو جلسه ارزیابی</span>
+                  <span className="sr-only">(در سایت پیوند امن)</span>
+            </a>
                 ) : (
                   <a
                     href="https://wa.me/989199087264?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%87%D9%85%D8%A7%D9%87%D9%86%DA%AF%DB%8C%20%D9%86%D9%88%D8%A8%D8%AA%20%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87%20%D8%B2%D9%88%D8%AC%E2%80%8C%D8%AF%D8%B1%D9%85%D8%A7%D9%86%DB%8C%20%D9%BE%DB%8C%D8%A7%D9%85%20%D9%85%DB%8C%E2%80%8C%D8%AF%D9%87%D9%85."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="py-3.5 px-5 bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] rounded-lg font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors"
+                    className="py-3.5 px-5 bg-forest hover:bg-forest-hover text-surface rounded-lg font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors"
                   >
                     <MessageSquare className="w-4 h-4" />
                     <span>هماهنگی نوبت جلسه در واتساپ</span>
@@ -1043,22 +1046,22 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
                 <button
                   type="button"
                   onClick={copyToClipboard}
-                  className="py-3.5 px-5 bg-[#EDF2EE] hover:bg-[#DDE7DF] text-[#344A42] rounded-lg font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 border border-[#D3E0D7] transition-colors cursor-pointer"
+                  className="py-3.5 px-5 bg-surface-sage hover:bg-[#DDE7DF] text-forest rounded-lg font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 border border-line-sage transition-colors cursor-pointer"
                 >
                   <Share2 className="w-4 h-4" />
                   <span>{copiedResult ? 'خلاصه نتیجه کپی شد' : 'کپی خلاصه در مرورگر (خصوصی)'}</span>
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#E5E0D8] text-xs">
-                <span className="text-[#6B6D67]">
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-line text-xs">
+                <span className="text-muted">
                   هیچ نمره یا پاسخی از طریق لینک یا سرور ذخیره و ارسال نمی‌شود.
                 </span>
 
                 <button
                   type="button"
                   onClick={() => handleResetTest()}
-                  className="font-semibold text-[#344A42] hover:underline flex items-center gap-1.5 cursor-pointer"
+                  className="font-semibold text-forest hover:underline flex items-center gap-1.5 cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>تکرار مجدد خودسنجی</span>
@@ -1070,37 +1073,37 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
 
         {/* Highlights */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-10 max-w-4xl mx-auto">
-          <div className="bg-[#FCFBF8] p-5 rounded-xl border border-[#E5E0D8] flex items-start gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#EDF2EE] text-[#344A42] flex items-center justify-center shrink-0">
+          <div className="bg-surface p-5 rounded-xl border border-line flex items-start gap-3">
+            <div className="w-9 h-9 rounded-lg bg-surface-sage text-forest flex items-center justify-center shrink-0">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-xs font-bold text-[#292D2A] mb-1">کاملاً محرمانه در مرورگر</h4>
-              <p className="text-[11px] text-[#555650] leading-relaxed">
+              <h4 className="text-xs font-bold text-ink mb-1">کاملاً محرمانه در مرورگر</h4>
+              <p className="text-xs text-ink-soft leading-relaxed">
                 بدون ثبت‌نام یا ارسال داده؛ تمامی پاسخ‌ها فقط در دستگاه شما پردازش می‌شوند.
               </p>
             </div>
           </div>
 
-          <div className="bg-[#FCFBF8] p-5 rounded-xl border border-[#E5E0D8] flex items-start gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#EDF2EE] text-[#3D5E4E] flex items-center justify-center shrink-0">
+          <div className="bg-surface p-5 rounded-xl border border-line flex items-start gap-3">
+            <div className="w-9 h-9 rounded-lg bg-surface-sage text-sage-ink flex items-center justify-center shrink-0">
               <Brain className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-xs font-bold text-[#292D2A] mb-1">مبتنی بر مفاهیم CBCT، دلبستگی و گاتمن</h4>
-              <p className="text-[11px] text-[#555650] leading-relaxed">
+              <h4 className="text-xs font-bold text-ink mb-1">مبتنی بر مفاهیم CBCT، دلبستگی و گاتمن</h4>
+              <p className="text-xs text-ink-soft leading-relaxed">
                 طراحی‌شده بر پایه مقیاس‌های پژوهشی انریچ، دلبستگی و الگوهای گفت‌وگوی زوجین.
               </p>
             </div>
           </div>
 
-          <div className="bg-[#FCFBF8] p-5 rounded-xl border border-[#E5E0D8] flex items-start gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[#F4F1EC] text-[#344A42] flex items-center justify-center shrink-0">
+          <div className="bg-surface p-5 rounded-xl border border-line flex items-start gap-3">
+            <div className="w-9 h-9 rounded-lg bg-canvas text-forest flex items-center justify-center shrink-0">
               <Share2 className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-xs font-bold text-[#292D2A] mb-1">آماده‌سازی برای جلسه اول</h4>
-              <p className="text-[11px] text-[#555650] leading-relaxed">
+              <h4 className="text-xs font-bold text-ink mb-1">آماده‌سازی برای جلسه اول</h4>
+              <p className="text-xs text-ink-soft leading-relaxed">
                 می‌توانید خلاصه خودسنجی را به‌صورت خصوصی نگه دارید و در جلسه مطرح کنید.
               </p>
             </div>

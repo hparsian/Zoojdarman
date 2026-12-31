@@ -1,4 +1,5 @@
 import React from 'react';
+import { CLINIC_PROFILE } from '../data/clinicProfile';
 import { Phone, MapPin } from 'lucide-react';
 import { BrandMark, ZoojdarmanWordmark } from './BrandMark';
 import { FooterCredentials } from './FooterCredentials';
@@ -59,64 +60,76 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer className="bg-[#344A42] text-[#F4F1EC] border-t border-[#273932]">
+    <footer className="bg-forest text-canvas border-t border-forest-hover pb-[env(safe-area-inset-bottom)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-[#FCFBF8]/15">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-surface/15">
           {/* Col 1: Brand Identity */}
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">
-              <BrandMark className="w-10 h-10 shrink-0 rounded-xl ring-1 ring-[#FCFBF8]/20 shadow-xs" />
+              <BrandMark className="w-10 h-10 shrink-0 rounded-xl ring-1 ring-surface/20 shadow-xs" />
               <div className="flex flex-col items-start text-right">
                 <ZoojdarmanWordmark variant="dark" className="text-lg" />
-                <p className="text-xs text-[#D8CBB9] mt-1">مرکز تخصصی زوج‌درمان · مهناز خوینی (نظام ۱۴۱۴۰۸۳)</p>
+                <p className="text-xs text-sand mt-1">مرکز تخصصی زوج‌درمان · مهناز خوینی (نظام ۱۴۱۴۰۸۳)</p>
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#E5E0D8]/90 leading-relaxed">
+            <p className="text-sm text-line/90 leading-relaxed max-w-[38ch]">
               فضایی امن، علمی و بی‌طرف برای بازسازی پیوند عاطفی و تصمیم‌گیری آگاهانه در روابط؛
               حضوری در تهران و آنلاین در سراسر جهان.
             </p>
 
-            <div className="space-y-2 text-xs text-[#E5E0D8]/90 pt-2">
+            <div className="space-y-2 text-xs text-line/90 pt-2">
               <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-[#8FAE9B] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-sage shrink-0 mt-0.5" />
                 <a
                   href="https://maps.app.goo.gl/b9dx9xeA69wJJPzd6"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#FCFBF8] underline underline-offset-4 decoration-[#8FAE9B]/50 transition-colors"
+                  className="hover:text-surface underline underline-offset-4 decoration-sage/50 transition-colors"
                 >
                   تهران، پونک، بلوار عدل شمالی، کوچه کربلایی
                 </a>
               </div>
               <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#8FAE9B] shrink-0" />
-                <span dir="ltr">021-44600980 · 0919-908-7264</span>
+                <Phone className="w-4 h-4 text-sage shrink-0" />
+                <span dir="ltr" className="tabular-nums">{CLINIC_PROFILE.receptionPhoneDisplay} · {CLINIC_PROFILE.phoneMobileDisplay}</span>
               </div>
-              <p className="text-[11px] text-[#D8CBB9] pt-1 leading-relaxed">
-                بخش تخصصی زوج‌درمانی و زیرمجموعه رسمی{' '}
+              <p className="text-xs text-sand pt-1 leading-relaxed">
+                زوج‌درمان، زیرمجموعه آموزشی{' '}
                 <a
                   href={PARENT_CLINIC_LINKS.home}
                   target="_blank"
                   rel="noopener"
-                  className="text-[#8FAE9B] hover:text-[#FCFBF8] underline underline-offset-4 transition-colors"
+                  className="text-on-dark-muted hover:text-surface underline underline-offset-4 transition-colors"
                 >
                   کلینیک پیوند امن (peyvandamn.ir)
                 </a>{' '}
                 · پروانه نظام روان‌شناسی: ۱۴۱۴۰۸۳
+              </p>
+              <p className="text-xs text-on-dark-muted leading-relaxed">
+                رزرو نوبت و پرداخت در{' '}
+                <a
+                  href={CLINIC_PROFILE.bookingUrl}
+                  target="_blank"
+                  rel="noopener"
+                  className="text-on-dark underline underline-offset-4 hover:text-surface transition-colors"
+                >
+                  صفحه رزرو پیوند امن
+                </a>
+                {' '}· پذیرش: <a href={`tel:${CLINIC_PROFILE.receptionPhoneTel}`} className="underline underline-offset-4 text-on-dark" dir="ltr">{CLINIC_PROFILE.receptionPhoneDisplay}</a>
               </p>
             </div>
           </div>
 
           {/* Col 2: Services & Clinical Pages */}
           <div>
-            <h3 className="text-sm font-bold text-[#FCFBF8] mb-4">خدمات تخصصی</h3>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-[#E5E0D8]/90">
+            <h3 className="text-sm font-bold text-surface mb-4">خدمات تخصصی</h3>
+            <ul className="space-y-0.5 text-sm text-line/90">
               <li>
                 <a
                   href="/services/couples-therapy"
                   onClick={(e) => handleLink(e, () => onNavigateService?.('couples-therapy'), 'services')}
-                  className="hover:text-[#FCFBF8] transition-colors"
+                  className="inline-flex items-center min-h-9 hover:text-surface hover:underline underline-offset-4 transition-colors"
                 >
                   زوج‌درمانی شناختی-رفتاری (CBCT)
                 </a>
@@ -125,7 +138,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/services/infidelity-counseling"
                   onClick={(e) => handleLink(e, () => onNavigateService?.('infidelity-counseling'), 'services')}
-                  className="hover:text-[#FCFBF8] transition-colors"
+                  className="inline-flex items-center min-h-9 hover:text-surface hover:underline underline-offset-4 transition-colors"
                 >
                   مشاوره بحران و ترمیم خیانت
                 </a>
@@ -134,7 +147,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/services/divorce-counseling"
                   onClick={(e) => handleLink(e, () => onNavigateService?.('divorce-counseling'), 'services')}
-                  className="hover:text-[#FCFBF8] transition-colors"
+                  className="inline-flex items-center min-h-9 hover:text-surface hover:underline underline-offset-4 transition-colors"
                 >
                   مشاوره طلاق آگاهانه
                 </a>
@@ -143,7 +156,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/services/premarital-counseling"
                   onClick={(e) => handleLink(e, () => onNavigateService?.('premarital-counseling'), 'services')}
-                  className="hover:text-[#FCFBF8] transition-colors"
+                  className="inline-flex items-center min-h-9 hover:text-surface hover:underline underline-offset-4 transition-colors"
                 >
                   مشاوره پیش از ازدواج
                 </a>
@@ -152,7 +165,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/services/online-counseling"
                   onClick={(e) => handleLink(e, () => onNavigateService?.('online-counseling'), 'services')}
-                  className="hover:text-[#FCFBF8] transition-colors"
+                  className="inline-flex items-center min-h-9 hover:text-surface hover:underline underline-offset-4 transition-colors"
                 >
                   مشاوره آنلاین بین‌المللی
                 </a>
@@ -162,7 +175,7 @@ export const Footer: React.FC<FooterProps> = ({
                   href={PARENT_CLINIC_LINKS.familyCounseling}
                   target="_blank"
                   rel="noopener"
-                  className="hover:text-[#FCFBF8] transition-colors"
+                  className="inline-flex items-center min-h-9 hover:text-surface hover:underline underline-offset-4 transition-colors"
                 >
                   مشاوره فردی و خانواده (پیوند امن)
                 </a>
@@ -171,7 +184,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/services"
                   onClick={(e) => handleLink(e, onNavigateServices, 'services')}
-                  className="text-[#8FAE9B] hover:text-[#FCFBF8] font-semibold transition-colors"
+                  className="text-on-dark-muted hover:text-surface font-semibold transition-colors"
                 >
                   مشاهده همه خدمات
                 </a>
@@ -181,13 +194,13 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Col 3: Knowledge, Tests & Clinic Info */}
           <div>
-            <h3 className="text-sm font-bold text-[#FCFBF8] mb-4">دانشنامه و آشنایی</h3>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-[#E5E0D8]/90">
+            <h3 className="text-sm font-bold text-surface mb-4">دانشنامه و آشنایی</h3>
+            <ul className="space-y-0.5 text-sm text-line/90">
               <li>
                 <a
                   href="/articles"
                   onClick={(e) => handleLink(e, onNavigateArticles, 'articles')}
-                  className="hover:text-[#FCFBF8] transition-colors"
+                  className="inline-flex items-center min-h-9 hover:text-surface hover:underline underline-offset-4 transition-colors"
                 >
                   بانک مقالات علمی رابطه
                 </a>
@@ -196,7 +209,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/tools"
                   onClick={(e) => handleLink(e, onNavigateTools, 'tools')}
-                  className="hover:text-[#FCFBF8] transition-colors"
+                  className="inline-flex items-center min-h-9 hover:text-surface hover:underline underline-offset-4 transition-colors"
                 >
                   ابزارهای خودسنجی رایگان
                 </a>
@@ -205,7 +218,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/tests/enrich-marital-satisfaction"
                   onClick={(e) => handleLink(e, () => onSelectTest?.('enrich-marital-satisfaction'), 'tools')}
-                  className="hover:text-[#FCFBF8] transition-colors"
+                  className="inline-flex items-center min-h-9 hover:text-surface hover:underline underline-offset-4 transition-colors"
                 >
                   پرسشنامه رضایت زناشویی انریچ
                 </a>
@@ -214,7 +227,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/about"
                   onClick={(e) => handleLink(e, onNavigateAbout, 'bio')}
-                  className="hover:text-[#FCFBF8] transition-colors"
+                  className="inline-flex items-center min-h-9 hover:text-surface hover:underline underline-offset-4 transition-colors"
                 >
                   درباره مهناز خوینی
                 </a>
@@ -223,7 +236,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/process"
                   onClick={(e) => handleLink(e, onNavigateProcess, 'process')}
-                  className="hover:text-[#FCFBF8] transition-colors"
+                  className="inline-flex items-center min-h-9 hover:text-surface hover:underline underline-offset-4 transition-colors"
                 >
                   مراحل ۴گانه درمان CBCT
                 </a>
@@ -232,7 +245,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/fees"
                   onClick={(e) => handleLink(e, onNavigateFees, 'faq')}
-                  className="hover:text-[#FCFBF8] transition-colors"
+                  className="inline-flex items-center min-h-9 hover:text-surface hover:underline underline-offset-4 transition-colors"
                 >
                   تعرفه و بیمه تکمیلی
                 </a>
@@ -241,7 +254,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/best-couples-therapist-tehran"
                   onClick={(e) => handleLink(e, onNavigateBestTherapist, 'bio')}
-                  className="hover:text-[#FCFBF8] transition-colors"
+                  className="inline-flex items-center min-h-9 hover:text-surface hover:underline underline-offset-4 transition-colors"
                 >
                   معیارهای انتخاب زوج‌درمانگر خوب
                 </a>
@@ -251,13 +264,13 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Col 4: Regional Coverage & Support */}
           <div>
-            <h3 className="text-sm font-bold text-[#FCFBF8] mb-4">دسترسی منطقه‌ای و پشتیبانی</h3>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-[#E5E0D8]/90">
+            <h3 className="text-sm font-bold text-surface mb-4">دسترسی منطقه‌ای و پشتیبانی</h3>
+            <ul className="space-y-0.5 text-sm text-line/90">
               <li>
                 <a
                   href="/cities/couples-therapist-tehran"
                   onClick={(e) => handleLink(e, () => onNavigateCity?.('couples-therapist-tehran'), 'regions')}
-                  className="hover:text-[#FCFBF8] transition-colors"
+                  className="inline-flex items-center min-h-9 hover:text-surface hover:underline underline-offset-4 transition-colors"
                 >
                   زوج‌درمانی در تهران و کرج
                 </a>
@@ -266,7 +279,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/cities"
                   onClick={(e) => handleLink(e, onNavigateCities, 'regions')}
-                  className="hover:text-[#FCFBF8] transition-colors"
+                  className="inline-flex items-center min-h-9 hover:text-surface hover:underline underline-offset-4 transition-colors"
                 >
                   مشاوره آنلاین شهرهای ایران
                 </a>
@@ -275,7 +288,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/countries"
                   onClick={(e) => handleLink(e, onNavigateCountries, 'regions')}
-                  className="hover:text-[#FCFBF8] transition-colors"
+                  className="inline-flex items-center min-h-9 hover:text-surface hover:underline underline-offset-4 transition-colors"
                 >
                   ایرانیان خارج از کشور
                 </a>
@@ -284,7 +297,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/countries/couples-therapy-canada"
                   onClick={(e) => handleLink(e, () => onNavigateCountry?.('couples-therapy-canada'), 'regions')}
-                  className="hover:text-[#FCFBF8] transition-colors"
+                  className="inline-flex items-center min-h-9 hover:text-surface hover:underline underline-offset-4 transition-colors"
                 >
                   مقیمان کانادا، آمریکا و اروپا
                 </a>
@@ -293,7 +306,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/topics"
                   onClick={(e) => handleLink(e, onNavigateTopics)}
-                  className="hover:text-[#FCFBF8] transition-colors"
+                  className="inline-flex items-center min-h-9 hover:text-surface hover:underline underline-offset-4 transition-colors"
                 >
                   موضوعات پرجستجو
                 </a>
@@ -302,7 +315,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/videos"
                   onClick={(e) => handleLink(e, onNavigateVideos, 'videos')}
-                  className="hover:text-[#FCFBF8] transition-colors"
+                  className="inline-flex items-center min-h-9 hover:text-surface hover:underline underline-offset-4 transition-colors"
                 >
                   ویدیوهای آموزشی
                 </a>
@@ -311,7 +324,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/faq"
                   onClick={(e) => handleLink(e, onNavigateFaq, 'faq')}
-                  className="hover:text-[#FCFBF8] transition-colors"
+                  className="inline-flex items-center min-h-9 hover:text-surface hover:underline underline-offset-4 transition-colors"
                 >
                   پرسش‌های متداول
                 </a>
@@ -320,7 +333,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <a
                   href="/contact"
                   onClick={(e) => handleLink(e, onNavigateContact, 'contact')}
-                  className="hover:text-[#FCFBF8] transition-colors"
+                  className="inline-flex items-center min-h-9 hover:text-surface hover:underline underline-offset-4 transition-colors"
                 >
                   تماس و رزرو وقت
                 </a>
@@ -333,7 +346,7 @@ export const Footer: React.FC<FooterProps> = ({
         <FooterCredentials />
 
         {/* Bottom Copyright & Privacy */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#E5E0D8]/80">
+        <div className="pt-8 pb-16 sm:pb-0 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-line/80">
           <p>
             © ۱۴۰۴–۱۴۰۵ مرکز تخصصی زوج درمان مهناز خوینی (پروانه نظام روان‌شناسی ۱۴۱۴۰۸۳). تمامی حقوق محفوظ است.
           </p>
@@ -341,7 +354,7 @@ export const Footer: React.FC<FooterProps> = ({
             <a
               href="/privacy-policy"
               onClick={(e) => handleLink(e, onNavigatePrivacy)}
-              className="hover:text-[#FCFBF8] transition-colors"
+              className="hover:text-surface transition-colors"
             >
               حریم خصوصی و محرمانگی
             </a>
@@ -349,7 +362,7 @@ export const Footer: React.FC<FooterProps> = ({
               href={PARENT_CLINIC_LINKS.home}
               target="_blank"
               rel="noopener"
-              className="hover:text-[#FCFBF8] transition-colors"
+              className="hover:text-surface transition-colors"
             >
               کلینیک پیوند امن
             </a>

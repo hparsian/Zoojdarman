@@ -29,6 +29,7 @@ import { ClinicSpaceFigure, ClinicSpaceKey } from './ClinicSpaceFigure';
 import { ClinicalTrustFooter } from './ClinicalTrustFooter';
 import { sanitizeHtml } from '../utils/sanitizeHtml';
 import { CLINIC_PROFILE } from '../data/clinicProfile';
+import { BookingActions } from './BookingActions';
 
 const SERVICE_SPACE_MAP: Record<string, ClinicSpaceKey> = {
   'couples-therapy': 'tehran-sunlit-mustard-room',
@@ -81,7 +82,7 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
 
   if (!service) {
     return (
-      <div className="bg-[#F4F1EC] min-h-[60vh] flex flex-col">
+      <div className="bg-canvas min-h-[60vh] flex flex-col">
         <InnerPageTopBar
           onBack={onBack}
           backLabel="بازگشت به خدمات"
@@ -89,13 +90,13 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
           maxWidthClass="max-w-6xl"
         />
         <div className="flex-1 flex flex-col items-center justify-center p-6 text-center">
-          <AlertCircle className="w-14 h-14 text-[#344A42] mb-4" />
-          <h1 className="text-2xl font-extrabold text-[#292D2A] mb-2">خدمت مورد نظر یافت نشد</h1>
-          <p className="text-sm text-[#555650] mb-6">صفحه مورد نظر در حال حاضر در دسترس نیست.</p>
+          <AlertCircle className="w-14 h-14 text-forest mb-4" />
+          <h1 className="text-2xl font-extrabold text-ink mb-2">خدمت مورد نظر یافت نشد</h1>
+          <p className="text-sm text-ink-soft mb-6">صفحه مورد نظر در حال حاضر در دسترس نیست.</p>
           <button
             type="button"
             onClick={onBack}
-            className="px-6 py-3 bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] rounded-lg font-semibold text-xs cursor-pointer"
+            className="px-6 py-3 bg-forest hover:bg-forest-hover text-surface rounded-lg font-semibold text-xs cursor-pointer"
           >
             مشاهده خدمات تخصصی
           </button>
@@ -140,11 +141,12 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
   const parentService = getParentServiceLink(service.slug);
 
   return (
-    <div className="bg-[#F4F1EC] pb-12 sm:pb-16">
+    <div className="bg-canvas pb-12 sm:pb-16">
       <div className="sticky top-0 z-40">
         <div
-          className="h-1 bg-[#344A42] transition-all duration-150"
-          style={{ width: `${readingProgress}%` }}
+          aria-hidden="true"
+          className="h-1 bg-forest origin-right will-change-transform"
+          style={{ transform: `scaleX(${readingProgress / 100})` }}
         />
         <InnerPageTopBar
           onBack={onBack}
@@ -155,7 +157,7 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
       </div>
 
       <div className="container-custom max-w-6xl pt-8 sm:pt-12">
-        <nav className="flex items-center gap-2 text-xs text-[#6E6E68] mb-5 flex-wrap">
+        <nav aria-label="مسیر صفحه" className="breadcrumb mb-5">
           <a
             href="/"
             onClick={(e) => {
@@ -163,99 +165,73 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
               if (onNavigateHome) onNavigateHome();
               else onBack();
             }}
-            className="hover:text-[#344A42]"
+            className="hover:text-forest"
           >
             صفحه اصلی
           </a>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <a
             href="/services"
             onClick={(e) => {
               e.preventDefault();
               navigateInternal('/services');
             }}
-            className="hover:text-[#344A42]"
+            className="hover:text-forest"
           >
             خدمات تخصصی
           </a>
-          <span>/</span>
-          <span className="text-[#344A42] font-semibold">{service.title}</span>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" className="text-forest font-semibold">{(service.h1?.split('؛')[0] || service.title.split('|')[0]).trim()}</span>
         </nav>
 
-        <p className="text-xs font-semibold text-[#3D5E4E] mb-3">
+        <p className="eyebrow mb-3">
           {service.category || 'پروتکل تخصصی بالینی'}
         </p>
 
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#292D2A] leading-[1.35] mb-4 max-w-4xl">
+        <h1 className="text-[length:var(--fs-3xl)] font-extrabold text-ink leading-[1.35] mb-4 max-w-4xl">
           {service.h1 || service.title}
         </h1>
 
-        <p className="text-sm sm:text-base text-[#555650] leading-relaxed mb-6 max-w-3xl">
+        <p className="text-[length:var(--fs-md)] text-ink-soft leading-relaxed mb-6 max-w-[var(--measure)]">
           {service.description}
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6 tabular-nums">
-          <div className="bg-[#FCFBF8] p-4 rounded-xl border border-[#E5E0D8] flex items-center gap-3">
-            <ShieldCheck className="w-5 h-5 text-[#3D5E4E] shrink-0" />
-            <span className="text-xs font-semibold text-[#292D2A]">پروانه نظام روان‌شناسی ۱۴۱۴۰۸۳</span>
+          <div className="bg-surface p-4 rounded-xl border border-line flex items-center gap-3">
+            <ShieldCheck className="w-5 h-5 text-sage-ink shrink-0" />
+            <span className="text-xs font-semibold text-ink">پروانه نظام روان‌شناسی ۱۴۱۴۰۸۳</span>
           </div>
-          <div className="bg-[#FCFBF8] p-4 rounded-xl border border-[#E5E0D8] flex items-center gap-3">
-            <Clock className="w-5 h-5 text-[#344A42] shrink-0" />
-            <span className="text-xs font-semibold text-[#292D2A]">
-              مدت جلسه: {service.sessionDuration || '۶۰ دقیقه استاندارد'}
+          <div className="bg-surface p-4 rounded-xl border border-line flex items-center gap-3">
+            <Clock className="w-5 h-5 text-forest shrink-0" />
+            <span className="text-xs font-semibold text-ink">
+              مدت جلسه: {service.sessionDuration || '۴۵ دقیقه فردی · ۹۰ دقیقه مشترک'}
             </span>
           </div>
-          <div className="bg-[#FCFBF8] p-4 rounded-xl border border-[#E5E0D8] flex items-center gap-3">
-            <Globe2 className="w-5 h-5 text-[#3D5E4E] shrink-0" />
-            <span className="text-xs font-semibold text-[#292D2A]">
+          <div className="bg-surface p-4 rounded-xl border border-line flex items-center gap-3">
+            <Globe2 className="w-5 h-5 text-sage-ink shrink-0" />
+            <span className="text-xs font-semibold text-ink">
               حضوری تهران (منطقه ۲) و آنلاین
             </span>
           </div>
-          <div className="bg-[#FCFBF8] p-4 rounded-xl border border-[#E5E0D8] flex items-center gap-3">
-            <CheckCircle2 className="w-5 h-5 text-[#344A42] shrink-0" />
-            <span className="text-xs font-semibold text-[#292D2A]">پروتکل علمی CBCT و گاتمن</span>
+          <div className="bg-surface p-4 rounded-xl border border-line flex items-center gap-3">
+            <CheckCircle2 className="w-5 h-5 text-forest shrink-0" />
+            <span className="text-xs font-semibold text-ink">پروتکل علمی CBCT و گاتمن</span>
           </div>
         </div>
 
         <section
           aria-label="رزرو نوبت"
-          className="bg-[#EDF2EE] border border-[#D3E0D7] rounded-2xl p-5 sm:p-6 mb-6 flex flex-col lg:flex-row lg:items-center gap-4 justify-between"
+          className="bg-surface-sage border border-line-sage rounded-2xl p-5 sm:p-6 mb-6 flex flex-col lg:flex-row lg:items-center gap-4 justify-between"
         >
           <div>
-            <h2 className="text-base sm:text-lg font-extrabold text-[#292D2A] mb-1">
+            <h2 className="text-base sm:text-lg font-extrabold text-ink mb-1">
               رزرو نوبت {service.h1?.split('؛')[0] || 'مشاوره'}
             </h2>
-            <p className="text-xs sm:text-sm text-[#555650] leading-relaxed">
+            <p className="text-xs sm:text-sm text-ink-soft leading-relaxed">
               حضوری در {CLINIC_PROFILE.addressShort} یا آنلاین · پاسخ‌گویی پذیرش: {CLINIC_PROFILE.hoursSummary}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2 tabular-nums">
-            <a
-              href={`tel:${CLINIC_PROFILE.phoneLandlineTel}`}
-              className="inline-flex items-center gap-2 bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] text-xs sm:text-sm font-semibold px-5 py-3 rounded-lg transition-colors"
-            >
-              <Phone className="w-4 h-4" />
-              <span>تماس: {CLINIC_PROFILE.phoneLandlineDisplay}</span>
-            </a>
-            <a
-              href={CLINIC_PROFILE.whatsappBase}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-[#344A42] bg-[#FCFBF8] hover:bg-[#F4F1EC] text-[#344A42] text-xs sm:text-sm font-semibold px-5 py-3 rounded-lg transition-colors"
-            >
-              <MessageSquare className="w-4 h-4" />
-              <span>واتساپ پذیرش: {CLINIC_PROFILE.phoneMobileDisplay}</span>
-            </a>
-            {onNavigateContact && (
-              <button
-                type="button"
-                onClick={onNavigateContact}
-                className="inline-flex items-center gap-2 text-[#344A42] underline underline-offset-4 text-xs sm:text-sm font-semibold px-3 py-3 cursor-pointer"
-              >
-                فرم درخواست نوبت
-              </button>
-            )}
-          </div>
+          <BookingActions onNavigateContact={onNavigateContact} className="lg:max-w-xl" />
         </section>
 
         <div className="mb-8">
@@ -288,7 +264,7 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
               />
             </div>
 
-            <article className="bg-[#FCFBF8] rounded-2xl p-6 sm:p-11 border border-[#E5E0D8] mb-10">
+            <article className="bg-surface rounded-2xl p-6 sm:p-11 border border-line mb-10">
               <div
                 ref={contentRef}
                 onClick={handleContentClick}
@@ -312,40 +288,23 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
               />
             </div>
 
-            <div className="bg-[#EDF2EE] border border-[#D3E0D7] rounded-2xl p-7 sm:p-9 mb-10 text-center">
-              <h3 className="text-lg sm:text-xl font-extrabold text-[#292D2A] mb-3">
+            <div className="bg-surface-sage border border-line-sage rounded-2xl p-7 sm:p-9 mb-10 text-center">
+              <h3 className="text-lg sm:text-xl font-extrabold text-ink mb-3">
                 هماهنگی اولین جلسه {service.title}
               </h3>
-              <p className="text-xs sm:text-sm text-[#555650] max-w-xl mx-auto mb-6 leading-relaxed">
+              <p className="text-xs sm:text-sm text-ink-soft max-w-xl mx-auto mb-6 leading-relaxed">
                 جلسات حضوری در تهران، پونک (منطقه ۲)، کلینیک پیوند امن و به‌صورت
                 آنلاین در سراسر ایران و جهان برگزار می‌شوند.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3">
-                {onNavigateContact && (
-                  <button
-                    type="button"
-                    onClick={onNavigateContact}
-                    className="inline-flex items-center gap-2 bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] text-xs sm:text-sm font-semibold px-7 py-3 rounded-lg transition-colors cursor-pointer"
-                  >
-                    <span>درخواست رزرو نوبت</span>
-                  </button>
-                )}
-                <a
-                  href="https://wa.me/989199087264"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-[#344A42] bg-[#FCFBF8] hover:bg-[#F4F1EC] text-[#344A42] text-xs sm:text-sm font-semibold px-6 py-3 rounded-lg transition-colors"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                  <span>واتساپ پذیرش (۰۹۱۹۹۰۸۷۲۶۴)</span>
-                </a>
+                <BookingActions onNavigateContact={onNavigateContact} />
               </div>
-              <div className="mt-5 pt-4 border-t border-[#D3E0D7] flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#344A42]">
+              <div className="mt-5 pt-4 border-t border-line-sage flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-forest">
                 <a
                   href={parentService.url}
                   target="_blank"
                   rel="noopener"
-                  className="inline-flex items-center gap-1.5 font-semibold hover:text-[#273932] underline underline-offset-4 transition-colors"
+                  className="inline-flex items-center gap-1.5 font-semibold hover:text-forest-hover underline underline-offset-4 transition-colors"
                 >
                   <span>{parentService.label}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -354,7 +313,7 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
                   href={PARENT_CLINIC_LINKS.portal}
                   target="_blank"
                   rel="noopener"
-                  className="inline-flex items-center gap-1.5 font-semibold hover:text-[#273932] underline underline-offset-4 transition-colors"
+                  className="inline-flex items-center gap-1.5 font-semibold hover:text-forest-hover underline underline-offset-4 transition-colors"
                 >
                   <span>پورتال مراجعان کلینیک پیوند امن</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -383,7 +342,7 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
               onNavigateAbout={() => navigateInternal('/about')}
             />
 
-            <div className="bg-[#FCFBF8] rounded-2xl p-6 border border-[#E5E0D8] flex items-center gap-4 mb-10">
+            <div className="bg-surface rounded-2xl p-6 border border-line flex items-center gap-4 mb-10">
               <img
                 src="/images/mahnaz-khoini-thumb.webp"
                 onError={(e) => {
@@ -394,12 +353,12 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
                 height={775}
                 loading="lazy"
                 decoding="async"
-                className="w-16 h-16 rounded-full object-cover object-top shrink-0 border border-[#CFC7BA]"
+                className="w-16 h-16 rounded-full object-cover object-top shrink-0 border border-line-strong"
               />
               <div>
-                <h4 className="text-sm font-bold text-[#292D2A] mb-1">مهناز خوینی</h4>
-                <p className="text-xs text-[#555650] leading-relaxed tabular-nums">
-                  کارشناس ارشد روان‌شناسی و مسئول فنی کلینیک پیوند امن · پروانه نظام روان‌شناسی: ۱۴۱۴۰۸۳
+                <h4 className="text-sm font-bold text-ink mb-1">مهناز خوینی</h4>
+                <p className="text-xs text-ink-soft leading-relaxed tabular-nums">
+                  کارشناس ارشد روان‌شناسی بالینی و مسئول فنی کلینیک پیوند امن · پروانه نظام روان‌شناسی: ۱۴۱۴۰۸۳
                 </p>
               </div>
             </div>
@@ -407,9 +366,9 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
         </div>
 
         {relatedArticles.length > 0 && (
-          <div className="mt-8 pt-8 border-t border-[#E5E0D8]">
-            <h3 className="text-lg font-extrabold text-[#292D2A] mb-6 flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-[#344A42]" />
+          <div className="mt-8 pt-8 border-t border-line">
+            <h3 className="text-lg font-extrabold text-ink mb-6 flex items-center gap-2">
+              <BookOpen className="w-5 h-5 text-forest" />
               <span>مقالات علمی و راهنماهای مرتبط</span>
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -421,17 +380,17 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
                     e.preventDefault();
                     navigateInternal(`/articles/${rel.slug}`);
                   }}
-                  className="bg-[#FCFBF8] p-5 rounded-xl border border-[#E5E0D8] hover:border-[#8FAE9B] transition-colors flex flex-col justify-between group"
+                  className="bg-surface p-5 rounded-xl border border-line hover:border-sage transition-colors flex flex-col justify-between group"
                 >
                   <div>
-                    <span className="text-xs font-medium text-[#6E6E68] mb-2 block">
+                    <span className="text-xs font-medium text-muted mb-2 block">
                       {rel.category} · {rel.readTime}
                     </span>
-                    <h4 className="text-sm font-bold text-[#292D2A] group-hover:text-[#344A42] line-clamp-2 mb-2">
+                    <h4 className="text-sm font-bold text-ink group-hover:text-forest line-clamp-2 mb-2">
                       {rel.h1 || rel.title}
                     </h4>
                   </div>
-                  <span className="text-xs text-[#344A42] font-semibold mt-3 flex items-center gap-1">
+                  <span className="text-xs text-forest font-semibold mt-3 flex items-center gap-1">
                     مطالعه راهنمای کامل
                     <ArrowRight className="w-3.5 h-3.5 rotate-180" />
                   </span>

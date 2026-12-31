@@ -378,7 +378,7 @@ function articleSchema(slug: string, url: string): Record<string, unknown>[] {
         '@type': 'Person',
         '@id': THERAPIST_ID,
         name: 'مهناز خوینی',
-        jobTitle: 'کارشناس ارشد روان‌شناسی عمومی و زوج‌درمانگر بالینی',
+        jobTitle: 'کارشناس ارشد روان‌شناسی بالینی و زوج‌درمانگر',
         url: `${SITE_URL}/about`,
         sameAs: ['https://my.pcoiran.ir/member/34627/681f39aa-c089-4d04-8ac8-9f06fb220300/', PARENT_THERAPIST_URL],
       },
@@ -563,9 +563,9 @@ function therapistEntityNode(): Record<string, unknown> {
     '@id': THERAPIST_ID,
     name: 'مهناز خوینی',
     alternateName: ['Mahnaz Khoini'],
-    jobTitle: 'زوج‌درمانگر بالینی و مشاور خانواده (کارشناس ارشد روان‌شناسی عمومی)',
+    jobTitle: 'زوج‌درمانگر بالینی و مشاور خانواده (کارشناس ارشد روان‌شناسی بالینی)',
     description:
-      'کارشناس ارشد روان‌شناسی عمومی، زوج‌درمانگر متمرکز بر رویکرد شناختی-رفتاری (CBT / CBCT) و طرحواره‌درمانی، مسئول فنی کلینیک پیوند امن با پروانه اشتغال ۱۴۱۴۰۸۳ سازمان نظام روان‌شناسی',
+      'کارشناس ارشد روان‌شناسی بالینی، زوج‌درمانگر متمرکز بر رویکرد شناختی-رفتاری (CBT / CBCT) و طرحواره‌درمانی، مسئول فنی کلینیک پیوند امن با پروانه اشتغال ۱۴۱۴۰۸۳ سازمان نظام روان‌شناسی',
     identifier: '1414083',
     url: `${SITE_URL}/about`,
     mainEntityOfPage: `${SITE_URL}/about`,
@@ -619,7 +619,7 @@ function therapistEntityNode(): Record<string, unknown> {
       {
         '@type': 'EducationalOccupationalCredential',
         credentialCategory: 'degree',
-        educationalLevel: 'کارشناسی ارشد روان‌شناسی عمومی',
+        educationalLevel: 'کارشناسی ارشد روان‌شناسی بالینی',
         url: PCOIRAN_MEMBER_URL,
         recognizedBy: {
           '@type': 'Organization',
@@ -693,9 +693,8 @@ function clinicEntityNode(): Record<string, unknown> {
     telephone: '+989199087264',
     email: 'Khoini.1988@gmail.com',
     priceRange: '$$',
-    currenciesAccepted: 'IRR, USD, EUR, CAD, GBP, AED',
-    paymentAccepted:
-      'کارت‌خوان (POS)، واریز بانکی، پی‌پال (PayPal)، وایز (Wise)، کردیت‌کارت بین‌المللی، پذیرش فاکتور بیمه تکمیلی',
+    currenciesAccepted: 'IRR',
+    paymentAccepted: 'پرداخت آنلاین (درگاه بانکی در peyvandamn.ir)، کارت به کارت (شتاب)',
     founder: { '@id': THERAPIST_ID },
     employee: [{ '@id': THERAPIST_ID }],
     hasCredential: [
@@ -994,7 +993,7 @@ export function seoForRoute(route: RouteState): SeoPage {
       return {
         title: 'راهنمای آموزشی تعرفه زوج‌درمانی و بیمه تکمیلی | مهناز خوینی',
         description:
-          'تعرفه مصوب زوج درمانی، مشاوره خیانت و پیش از ازدواج، شرایط فاکتور بیمه تکمیلی، پرداخت ارزی و راهنمای برنامه‌ریزی جلسات.',
+          'تعرفه مصوب زوج درمانی، مشاوره خیانت و پیش از ازدواج، شرایط فاکتور بیمه تکمیلی، روش پرداخت و راهنمای برنامه‌ریزی جلسات.',
         path: '/fees',
         breadcrumb: [{ name: 'صفحه اصلی', path: '/' }, { name: 'تعرفه و هزینه جلسات' }],
       };
@@ -1012,7 +1011,7 @@ export function seoForRoute(route: RouteState): SeoPage {
       return {
         title: 'درباره مهناز خوینی | زوج درمانگر بالینی (نظام ۱۴۱۴۰۸۳)',
         description:
-          'مهناز خوینی، کارشناس ارشد روان‌شناسی عمومی (پروانه ۱۴۱۴۰۸۳)، مسئول فنی کلینیک پیوند امن و زوج‌درمانگر رویکرد شناختی-رفتاری (CBCT)؛ رزرو مشاوره حضوری تهران و آنلاین.',
+          'مهناز خوینی، کارشناس ارشد روان‌شناسی بالینی (پروانه ۱۴۱۴۰۸۳)، مسئول فنی کلینیک پیوند امن و زوج‌درمانگر رویکرد شناختی-رفتاری (CBCT)؛ رزرو مشاوره حضوری تهران و آنلاین.',
         path: '/about',
         webPageType: 'ProfilePage',
         mainEntity: therapistEntityNode(),
