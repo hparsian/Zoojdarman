@@ -20,6 +20,8 @@ interface BookingActionsProps {
   /** Stretch buttons full-width on mobile. */
   stackOnMobile?: boolean;
   primaryLabel?: string;
+  /** lg = hero / booking band scale */
+  size?: 'md' | 'lg';
   className?: string;
 }
 
@@ -30,24 +32,27 @@ export const BookingActions: React.FC<BookingActionsProps> = ({
   showNote = true,
   stackOnMobile = true,
   primaryLabel = 'رزرو نوبت',
+  size = 'md',
   className = '',
 }) => {
   const dark = tone === 'dark';
-  const base =
-    'inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-[var(--radius-sm)] text-sm font-semibold transition-[background-color,border-color,color,transform] duration-[var(--dur-fast)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2';
+  const lg = size === 'lg';
+  const base = `inline-flex items-center justify-center gap-2 rounded-full transition-[background-color,border-color,color,transform,box-shadow] duration-[var(--dur-fast)] active:scale-[0.98] motion-reduce:transform-none focus-visible:outline-2 focus-visible:outline-offset-2 ${
+    lg ? 'min-h-14 px-7 text-base' : 'min-h-11 px-5 text-sm'
+  }`;
   const primary = dark
-    ? `${base} bg-surface text-forest hover:bg-canvas focus-visible:outline-on-dark`
-    : `${base} bg-forest text-on-dark hover:bg-forest-hover focus-visible:outline-forest`;
+    ? `${base} bg-clay text-forest-deep font-extrabold hover:bg-clay-hover shadow-[0_14px_34px_-14px_rgba(223,146,112,0.75)] focus-visible:outline-on-dark`
+    : `${base} bg-terracotta text-on-dark font-bold hover:bg-terracotta-ink shadow-[0_12px_28px_-14px_rgba(142,76,54,0.7)] focus-visible:outline-forest`;
   const secondary = dark
-    ? `${base} border border-on-dark-muted/50 text-on-dark hover:bg-forest-hover focus-visible:outline-on-dark`
-    : `${base} border border-line-strong bg-surface text-forest hover:border-forest hover:bg-canvas focus-visible:outline-forest`;
+    ? `${base} font-semibold border border-on-dark-muted/50 text-on-dark hover:bg-forest hover:border-on-dark focus-visible:outline-on-dark`
+    : `${base} font-semibold border border-line-strong bg-surface text-forest hover:border-forest hover:bg-canvas focus-visible:outline-forest`;
   const width = stackOnMobile ? 'w-full sm:w-auto' : '';
 
   return (
     <div className={className}>
-      <div className={`flex ${stackOnMobile ? 'flex-col sm:flex-row' : 'flex-row'} flex-wrap items-stretch sm:items-center gap-2.5`}>
+      <div className={`flex ${stackOnMobile ? 'flex-col sm:flex-row' : 'flex-row'} flex-wrap items-stretch sm:items-center ${lg ? 'gap-3' : 'gap-2.5'}`}>
         <a href={CLINIC_PROFILE.bookingUrl} target="_blank" rel="noopener" className={`${primary} ${width}`}>
-          <Calendar className="w-4 h-4 shrink-0" aria-hidden="true" />
+          <Calendar className={`${lg ? 'w-5 h-5' : 'w-4 h-4'} shrink-0`} aria-hidden="true" />
           <span>{primaryLabel}</span>
           <span className="sr-only">(در سایت پیوند امن، در پنجره جدید)</span>
         </a>

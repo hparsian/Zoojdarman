@@ -22,3 +22,11 @@ Defined once in `src/index.css`:
 - `sage` is decorative / on-dark only; on light surfaces use `sage-ink`.
 - Minimum UI text 12px (`text-xs`).
 - Fonts unchanged: Estedad (display) + Vazirmatn (body), both OFL.
+
+## Bold home 2027 (branch design/bold-home-2027)
+- New tokens: `clay` `#DF9270` (the logo's warm heart) + `clay-hover` + `clay-soft`; `--fs-display` for the home hero; `--fs-2xl/3xl` enlarged.
+- `clay` is the CTA colour **on dark only** (forest-deep text on clay = 5.95:1). On light surfaces the primary CTA is `terracotta` with on-dark text (6.27:1). Never put clay text on light surfaces (2.9:1).
+- Header / inner top bar / footer are `forest-deep`; one clay pill "رزرو نوبت" per view.
+- `.eyebrow` is terracotta with a leading rule; use `.eyebrow-on-dark` (clay) on forest-deep / forest-hover only (not on `forest`, 3.84:1).
+- `.section-title`, `.btn-cta` primitives added.
+- Home order (money path first): Hero → Services → Bio (why) → Process (approach) → Booking band → explore (recognition, tools, galaxy, articles, videos, regions) → trust → FAQ → contact form.

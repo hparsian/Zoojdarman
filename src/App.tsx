@@ -13,6 +13,7 @@ import { ArticlesSection } from './components/ArticlesSection';
 import { HomeRegionalGateway } from './components/HomeRegionalGateway';
 import { VideosSection } from './components/VideosSection';
 import { FaqSection } from './components/FaqSection';
+import { HomeBookingBand } from './components/HomeBookingBand';
 import { ConsultationForm } from './components/ConsultationForm';
 import { Footer } from './components/Footer';
 import { FloatingActions } from './components/FloatingActions';
@@ -478,21 +479,10 @@ export const App: React.FC = () => {
           onNavigateBestTherapist={navigateToBestTherapist}
         />
 
-        <EmotionalRecognitionSection
-          onSelectService={navigateToService}
-          onSelectArticle={navigateToArticle}
-        />
-
+        {/* Money path: services → why (therapist) → approach (process) → booking */}
         <ServicesSection
           onSelectService={navigateToService}
           onNavigateServices={navigateToServices}
-        />
-
-        <RelationshipGalaxySection
-          onSelectService={navigateToService}
-          onSelectArticle={navigateToArticle}
-          onSelectTest={navigateToSingleTest}
-          onNavigateContact={navigateToContact}
         />
 
         <BioSection
@@ -502,17 +492,39 @@ export const App: React.FC = () => {
 
         <ProcessSection onNavigateProcess={navigateToProcess} />
 
-        <TrustSafetySection onNavigatePrivacy={navigateToPrivacy} />
+        <HomeBookingBand
+          onNavigateContact={navigateToContact}
+          onNavigateFees={navigateToFees}
+        />
+
+        {/* Explore further: self-recognition, tools, knowledge base, regions */}
+        <EmotionalRecognitionSection
+          onSelectService={navigateToService}
+          onSelectArticle={navigateToArticle}
+        />
 
         <HomeToolsTeaser
           onNavigateTools={navigateToTools}
           onSelectTest={navigateToSingleTest}
         />
 
+        <RelationshipGalaxySection
+          onSelectService={navigateToService}
+          onSelectArticle={navigateToArticle}
+          onSelectTest={navigateToSingleTest}
+          onNavigateContact={navigateToContact}
+        />
+
         <ArticlesSection
           onSelectArticle={navigateToArticle}
           onNavigateArticles={navigateToArticles}
           limit={6}
+        />
+
+        <VideosSection
+          onNavigateContact={navigateToContact}
+          onNavigateVideos={navigateToVideos}
+          limit={3}
         />
 
         <HomeRegionalGateway
@@ -524,11 +536,7 @@ export const App: React.FC = () => {
           onSelectService={navigateToService}
         />
 
-        <VideosSection
-          onNavigateContact={navigateToContact}
-          onNavigateVideos={navigateToVideos}
-          limit={3}
-        />
+        <TrustSafetySection onNavigatePrivacy={navigateToPrivacy} />
 
         <FaqSection onNavigateFaq={navigateToFaq} limit={5} />
 
