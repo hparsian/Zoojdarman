@@ -40,7 +40,7 @@ export const TrustSafetySection: React.FC<TrustSafetySectionProps> = ({
             <p className="text-xs font-semibold text-sage-ink">
               امنیت روانی و اخلاق حرفه‌ای
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-ink leading-snug">
+            <h2 className="text-[length:var(--fs-2xl)] font-extrabold text-ink leading-snug">
               چرا می‌توانید با آرامش خاطر گفت‌وگو را آغاز کنید؟
             </h2>
             <p className="text-sm sm:text-base text-ink-soft leading-relaxed max-w-2xl">

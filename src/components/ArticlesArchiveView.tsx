@@ -69,7 +69,7 @@ export const ArticlesArchiveView: React.FC<ArticlesArchiveViewProps> = ({
           <p className="text-xs font-semibold text-sage-ink mb-2 tabular-nums">
             {articlesMeta.length} مقاله پژوهشی و راهنمای بالینی
           </p>
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-ink mb-3 leading-snug">
+          <h1 className="text-[length:var(--fs-3xl)] font-extrabold text-ink mb-3 leading-snug">
             دانشنامه تخصصی روابط عاطفی و ازدواج
           </h1>
           <p className="text-sm sm:text-base text-ink-soft leading-relaxed">

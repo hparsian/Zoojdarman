@@ -21,14 +21,14 @@ export const HomeRegionalGateway: React.FC<HomeRegionalGatewayProps> = ({
   onSelectService,
 }) => {
   return (
-    <section id="regions" className="py-16 sm:py-24 bg-canvas border-b border-line">
+    <section id="regions" className="section-y bg-canvas border-b border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-sage-ink mb-2">
+            <p className="eyebrow mb-2">
               دسترسی حضوری و بین‌المللی
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-ink leading-snug mb-3">
+            <h2 className="text-[length:var(--fs-2xl)] font-extrabold text-ink leading-snug mb-3">
               جلسات حضوری در تهران و مشاوره آنلاین برای سراسر ایران و جهان
             </h2>
             <p className="text-sm sm:text-base text-ink-soft leading-relaxed">
@@ -40,7 +40,7 @@ export const HomeRegionalGateway: React.FC<HomeRegionalGatewayProps> = ({
           <button
             type="button"
             onClick={onNavigateBestTherapist}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-forest hover:text-forest-hover border-b border-forest/30 pb-1 self-start md:self-auto cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-2 min-h-11 text-sm font-semibold text-forest hover:text-forest-hover underline decoration-forest/30 underline-offset-8 hover:decoration-forest self-start md:self-auto cursor-pointer whitespace-nowrap"
           >
             <span>معیارهای انتخاب زوج‌درمانگر خوب</span>
             <ArrowLeft className="w-4 h-4" />

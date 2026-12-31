@@ -54,10 +54,10 @@ export const CountriesHubView: React.FC<CountriesHubViewProps> = ({
             <span aria-current="page" className="text-forest font-semibold">کشورها و ایرانیان خارج از کشور</span>
           </nav>
 
-          <p className="text-xs font-semibold text-sage-ink mb-2">
+          <p className="eyebrow mb-2">
             مشاوره آنلاین زوج‌درمانی به زبان فارسی
           </p>
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight">
+          <h1 className="text-[length:var(--fs-3xl)] font-extrabold text-ink tracking-tight">
             مشاوره آنلاین زوج‌درمانی برای ایرانیان مقیم خارج از کشور
           </h1>
           <p className="text-xs sm:text-sm text-ink-soft mt-3 max-w-2xl leading-relaxed">

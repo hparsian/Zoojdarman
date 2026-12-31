@@ -144,8 +144,9 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
     <div className="bg-canvas pb-12 sm:pb-16">
       <div className="sticky top-0 z-40">
         <div
-          className="h-1 bg-forest transition-all duration-150"
-          style={{ width: `${readingProgress}%` }}
+          aria-hidden="true"
+          className="h-1 bg-forest origin-right will-change-transform"
+          style={{ transform: `scaleX(${readingProgress / 100})` }}
         />
         <InnerPageTopBar
           onBack={onBack}
@@ -183,15 +184,15 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
           <span aria-current="page" className="text-forest font-semibold">{service.title}</span>
         </nav>
 
-        <p className="text-xs font-semibold text-sage-ink mb-3">
+        <p className="eyebrow mb-3">
           {service.category || 'پروتکل تخصصی بالینی'}
         </p>
 
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink leading-[1.35] mb-4 max-w-4xl">
+        <h1 className="text-[length:var(--fs-3xl)] font-extrabold text-ink leading-[1.35] mb-4 max-w-4xl">
           {service.h1 || service.title}
         </h1>
 
-        <p className="text-sm sm:text-base text-ink-soft leading-relaxed mb-6 max-w-3xl">
+        <p className="text-[length:var(--fs-md)] text-ink-soft leading-relaxed mb-6 max-w-[var(--measure)]">
           {service.description}
         </p>
 

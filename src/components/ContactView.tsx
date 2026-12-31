@@ -45,10 +45,10 @@ export const ContactView: React.FC<ContactViewProps> = ({ onBack, onNavigateTool
 
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <p className="text-xs font-semibold text-sage-ink mb-2">
+          <p className="eyebrow mb-2">
             پذیرش مراجعان جدید · حضوری تهران و آنلاین
           </p>
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-ink mb-3">
+          <h1 className="text-[length:var(--fs-3xl)] font-extrabold text-ink mb-3">
             هماهنگی جلسه مشاوره با مهناز خوینی
           </h1>
           <p className="text-xs sm:text-base text-ink-soft leading-relaxed">

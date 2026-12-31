@@ -16,14 +16,14 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
   const baseId = useId();
 
   return (
-    <section id="faq" className="py-16 sm:py-24 bg-canvas border-b border-line">
+    <section id="faq" className="section-y bg-canvas border-b border-line">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
-            <p className="text-xs font-semibold text-sage-ink mb-2">
+            <p className="eyebrow mb-2">
               پاسخ شفاف به دغدغه‌های متداول
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-ink leading-snug">
+            <h2 className="text-[length:var(--fs-2xl)] font-extrabold text-ink leading-snug">
               پرسش‌های متداول پیش از شروع جلسات
             </h2>
           </div>

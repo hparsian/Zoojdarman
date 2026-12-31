@@ -13,16 +13,16 @@ export const BioSection: React.FC<BioSectionProps> = ({
   onNavigateProcess,
 }) => {
   return (
-    <section id="bio" className="py-16 sm:py-24 bg-canvas border-b border-line">
+    <section id="bio" className="section-y bg-canvas border-b border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Editorial Biography & Ethos (7 cols - no duplicate photo) */}
           <div className="lg:col-span-7 space-y-6">
             <div>
-              <p className="text-xs font-semibold text-sage-ink mb-2">
+              <p className="eyebrow mb-2">
                 آشنایی با رویکرد و سوابق درمانگر
               </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-ink leading-snug mb-4">
+              <h2 className="text-[length:var(--fs-2xl)] font-extrabold text-ink leading-snug mb-4">
                 مهناز خوینی؛ زوج‌درمانگر بالینی و مسئول فنی کلینیک پیوند امن
               </h2>
             </div>

@@ -217,6 +217,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+@layer base {
 h1, h2, h3, h4, h5, h6, .font-display {
   font-family: var(--font-display);
   line-height: var(--lh-tight);
@@ -233,6 +234,7 @@ img, svg, video {
 
 img {
   height: auto;
+}
 }
 
 /* Latin fragments (emails, URLs, phone numbers) stay LTR inside RTL text */
@@ -305,9 +307,11 @@ footer a:focus-visible, footer button:focus-visible {
 }
 
 /* Touch devices: comfortable hit area for small inline controls */
-@media (pointer: coarse) {
-  button, [role="button"], summary {
-    min-height: 2.75rem;
+@layer base {
+  @media (pointer: coarse) {
+    button, [role="button"], summary {
+      min-height: 2.75rem;
+    }
   }
 }
 

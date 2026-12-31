@@ -131,7 +131,7 @@ export const BestTherapistView: React.FC<BestTherapistViewProps> = ({
             راهنمای مرجع انتخاب زوج‌درمانگر بالینی
           </p>
 
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-ink leading-tight mb-5">
+          <h1 className="text-[length:var(--fs-3xl)] font-extrabold text-ink leading-tight mb-5">
             انتخاب زوج‌درمانگر خوب در تهران و آنلاین؛ معیارهای علمی و حرفه‌ای
           </h1>
 

@@ -99,7 +99,7 @@ export const CityLandingView: React.FC<CityLandingViewProps> = ({
                 <span>پوشش تخصصی زوج‌درمانی در {cityData.cityName} و استان {cityData.province}</span>
               </p>
 
-              <h1 className="text-2xl sm:text-4xl font-extrabold text-ink leading-tight mb-4">
+              <h1 className="text-[length:var(--fs-3xl)] font-extrabold text-ink leading-tight mb-4">
                 {cityData.h1}
               </h1>
 

@@ -78,10 +78,10 @@ export const AboutView: React.FC<AboutViewProps> = ({
             </div>
 
             <div className="md:col-span-8">
-              <p className="text-xs font-semibold text-sage-ink mb-2">
+              <p className="eyebrow mb-2">
                 زوج‌درمانگر بالینی و مشاور خانواده
               </p>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-ink mb-2">
+              <h1 className="text-[length:var(--fs-2xl)] font-extrabold text-ink mb-2">
                 مهناز خوینی
               </h1>
               <p className="text-xs sm:text-sm font-semibold text-forest mb-4">

@@ -174,8 +174,9 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
     <div className="bg-canvas pb-12 sm:pb-16">
       <div className="sticky top-0 z-40">
         <div
-          className="h-1 bg-forest transition-all duration-150"
-          style={{ width: `${readingProgress}%` }}
+          aria-hidden="true"
+          className="h-1 bg-forest origin-right will-change-transform"
+          style={{ transform: `scaleX(${readingProgress / 100})` }}
         />
         <InnerPageTopBar
           onBack={onBack}

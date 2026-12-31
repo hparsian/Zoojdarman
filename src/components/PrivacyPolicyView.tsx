@@ -26,11 +26,11 @@ export const PrivacyPolicyView: React.FC<PrivacyPolicyViewProps> = ({
       />
 
       <div className="container-custom max-w-3xl pt-8 sm:pt-12">
-        <p className="text-xs font-semibold text-sage-ink mb-2">
+        <p className="eyebrow mb-2">
           خط‌مشی اخلاقی و حفاظت از داده‌ها
         </p>
 
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-ink mb-2">
+        <h1 className="text-[length:var(--fs-2xl)] font-extrabold text-ink mb-2">
           حریم خصوصی و محرمانگی بالینی
         </h1>
         <p className="text-xs text-muted mb-8 pb-4 border-b border-line">

@@ -757,11 +757,11 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
       <div className="container-custom">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <p className="text-xs font-semibold text-sage-ink mb-2">
+          <p className="eyebrow mb-2">
             خودسنجی محرمانه و بدون ذخیره در سرور
           </p>
 
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-ink mb-3 leading-snug">
+          <h2 className="text-[length:var(--fs-2xl)] font-extrabold text-ink mb-3 leading-snug">
             پرسشنامه‌های خودآگاهی رابطه
           </h2>
 

@@ -47,10 +47,10 @@ export const ToolsView: React.FC<ToolsViewProps> = ({
 
         {/* Page Header */}
         <div className="text-center mb-10 max-w-2xl mx-auto">
-          <p className="text-xs font-semibold text-sage-ink mb-2">
+          <p className="eyebrow mb-2">
             سامانه خودآگاهی و شناخت الگوهای رابطه
           </p>
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-ink mb-3 leading-tight">
+          <h1 className="text-[length:var(--fs-3xl)] font-extrabold text-ink mb-3 leading-tight">
             ابزارهای خودسنجی رابطه؛ ارزیابی رضایت زناشویی، دلبستگی و پیوند
           </h1>
           <p className="text-sm text-ink-soft leading-relaxed">

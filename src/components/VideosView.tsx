@@ -47,10 +47,10 @@ export const VideosView: React.FC<VideosViewProps> = ({
 
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
-              <p className="text-xs font-semibold text-sage-ink mb-2">
+              <p className="eyebrow mb-2">
                 رسانه آموزشی زوج‌درمانی
               </p>
-              <h1 className="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight">
+              <h1 className="text-[length:var(--fs-3xl)] font-extrabold text-ink tracking-tight">
                 ویدیوهای آموزشی و کارگاه‌های تصویری مهناز خوینی
               </h1>
               <p className="text-xs sm:text-sm text-ink-soft mt-2 max-w-2xl leading-relaxed">

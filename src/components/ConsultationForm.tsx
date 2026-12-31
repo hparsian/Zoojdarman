@@ -65,16 +65,16 @@ export const ConsultationForm: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-24 bg-surface">
+    <section id="contact" className="section-y bg-surface">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Contact & Location Info (5 cols) */}
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <p className="text-xs font-semibold text-sage-ink mb-2">
+              <p className="eyebrow mb-2">
                 هماهنگی امن و محترمانه
               </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-ink leading-snug mb-3">
+              <h2 className="text-[length:var(--fs-2xl)] font-extrabold text-ink leading-snug mb-3">
                 درخواست نوبت یا گفت‌وگوی کوتاه پذیرش
               </h2>
               <p className="text-sm sm:text-base text-ink-soft leading-relaxed">

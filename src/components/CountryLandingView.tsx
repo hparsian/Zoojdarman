@@ -99,7 +99,7 @@ export const CountryLandingView: React.FC<CountryLandingViewProps> = ({
                 <span>مشاوره آنلاین زوج‌درمانی برای ایرانیان مقیم {countryData.countryNameFa}</span>
               </p>
 
-              <h1 className="text-2xl sm:text-4xl font-extrabold text-ink leading-tight mb-4">
+              <h1 className="text-[length:var(--fs-3xl)] font-extrabold text-ink leading-tight mb-4">
                 {countryData.h1}
               </h1>
 

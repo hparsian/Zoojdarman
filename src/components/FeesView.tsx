@@ -130,7 +130,7 @@ export const FeesView: React.FC<FeesViewProps> = ({
             شفافیت مالی · مطابق تعرفه مصوب سازمان نظام روان‌شناسی (پروانه ۱۴۱۴۰۸۳)
           </p>
 
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-ink mb-4 leading-tight">
+          <h1 className="text-[length:var(--fs-3xl)] font-extrabold text-ink mb-4 leading-tight">
             تعرفه و هزینه جلسات زوج‌درمانی و مشاوره خانواده
           </h1>
 

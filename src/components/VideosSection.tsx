@@ -94,15 +94,15 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
   }, [activeVideo]);
 
   return (
-    <section id="videos" className="py-16 sm:py-24 bg-surface border-b border-line">
+    <section id="videos" className="section-y bg-surface border-b border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Title Row */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-sage-ink mb-2">
+            <p className="eyebrow mb-2">
               آرشیو رسانه‌ای و آموزش تصویری
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-ink leading-snug mb-3">
+            <h2 className="text-[length:var(--fs-2xl)] font-extrabold text-ink leading-snug mb-3">
               ویدیوهای آموزشی مهناز خوینی در یوتیوب
             </h2>
             <p className="text-sm sm:text-base text-ink-soft leading-relaxed">
@@ -114,7 +114,7 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
             <button
               type="button"
               onClick={onNavigateVideos}
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-forest hover:text-forest-hover border-b border-forest/30 pb-1 self-start md:self-auto cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 min-h-11 text-sm font-semibold text-forest hover:text-forest-hover underline decoration-forest/30 underline-offset-8 hover:decoration-forest self-start md:self-auto cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>مشاهده همه ویدیوها ({VIDEOS_DATA.length})</span>
               <ArrowLeft className="w-4 h-4" />

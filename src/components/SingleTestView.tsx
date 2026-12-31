@@ -229,7 +229,7 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-ink leading-snug mb-3">
+          <h1 className="text-[length:var(--fs-2xl)] font-extrabold text-ink leading-snug mb-3">
             {test.h1}
           </h1>
 

@@ -50,10 +50,10 @@ export const ServicesArchiveView: React.FC<ServicesArchiveViewProps> = ({
         </nav>
 
         <div className="max-w-2xl mb-8">
-          <p className="text-xs font-semibold text-sage-ink mb-2">
+          <p className="eyebrow mb-2">
             پروتکل‌های بالینی مبتنی بر شواهد
           </p>
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-ink mb-3 leading-snug">
+          <h1 className="text-[length:var(--fs-3xl)] font-extrabold text-ink mb-3 leading-snug">
             خدمات تخصصی زوج‌درمانی و مشاوره روابط
           </h1>
           <p className="text-sm sm:text-base text-ink-soft leading-relaxed">

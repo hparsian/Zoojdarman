@@ -606,11 +606,11 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
       <div className="container-custom">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <p className="text-xs font-semibold text-sage-ink mb-2">
+          <p className="eyebrow mb-2">
             دانشنامه موضوعی و راهنمای بالینی مراجعان
           </p>
 
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-ink mb-4 leading-tight">
+          <h1 className="text-[length:var(--fs-3xl)] font-extrabold text-ink mb-4 leading-tight">
             پاسخ بالینی به پرتکرارترین پرسش‌ها و موضوعات{' '}
             <span className="text-forest">زوج‌درمانی و روان‌شناسی رابطه</span>
           </h1>

@@ -55,10 +55,10 @@ export const CitiesHubView: React.FC<CitiesHubViewProps> = ({
             <span aria-current="page" className="text-forest font-semibold">مراکز و شهرهای ایران</span>
           </nav>
 
-          <p className="text-xs font-semibold text-sage-ink mb-2">
+          <p className="eyebrow mb-2">
             پوشش سراسری خدمات زوج‌درمانی در ایران
           </p>
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight">
+          <h1 className="text-[length:var(--fs-3xl)] font-extrabold text-ink tracking-tight">
             مرکز زوج‌درمانی حضوری تهران و آنلاین در شهرهای ایران
           </h1>
           <p className="text-xs sm:text-sm text-ink-soft mt-3 max-w-2xl leading-relaxed">

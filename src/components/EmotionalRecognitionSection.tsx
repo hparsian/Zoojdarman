@@ -142,7 +142,7 @@ export const EmotionalRecognitionSection: React.FC<EmotionalRecognitionSectionPr
   return (
     <section
       id="recognition"
-      className="py-16 sm:py-24 bg-surface border-b border-line"
+      className="section-y bg-surface border-b border-line"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Section Header */}
@@ -151,7 +151,7 @@ export const EmotionalRecognitionSection: React.FC<EmotionalRecognitionSectionPr
             <p className="text-xs sm:text-sm font-semibold text-sage-ink mb-2">
               مدیریت تعارض و بازشناسی الگوهای رابطه · رویکرد CBCT
             </p>
-            <h2 className="balance-text text-2xl sm:text-3xl font-extrabold text-ink leading-snug mb-3">
+            <h2 className="balance-text text-[length:var(--fs-2xl)] font-extrabold text-ink leading-snug mb-3">
               مدیریت تعارض؛ از خطای شناختی تا گفت‌وگوی سازنده
             </h2>
             <p className="text-sm sm:text-base text-ink-soft leading-relaxed">

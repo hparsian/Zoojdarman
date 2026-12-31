@@ -272,7 +272,7 @@ export const RelationshipGalaxySection: React.FC<RelationshipGalaxySectionProps>
   };
 
   return (
-    <section id="galaxy" className="py-16 sm:py-24 bg-surface border-b border-line">
+    <section id="galaxy" className="section-y bg-surface border-b border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Part 1: Interactive Clinical Subtext Decoder ("What is Said vs. What is Felt") */}
         <div className="space-y-8">
@@ -281,7 +281,7 @@ export const RelationshipGalaxySection: React.FC<RelationshipGalaxySectionProps>
               <p className="text-xs sm:text-sm font-semibold text-sage-ink mb-2">
                 مترجم بالینی گفت‌وگو · برگرفته از رویکرد شناختی-رفتاری (CBCT)
               </p>
-              <h2 className="balance-text text-2xl sm:text-3xl font-extrabold text-ink leading-snug mb-3">
+              <h2 className="balance-text text-[length:var(--fs-2xl)] font-extrabold text-ink leading-snug mb-3">
                 پشتِ جمله‌های تند یا سکوت‌های طولانی، چه باورها و افکاری فعال است؟
               </h2>
               <p className="text-sm sm:text-base text-ink-soft leading-relaxed">

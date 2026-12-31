@@ -69,18 +69,18 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Right Column (7 cols): Empathetic Copy, Primary Action & Direct Pathways */}
           <div className="lg:col-span-7 text-right flex flex-col justify-center">
-            <p className="text-xs sm:text-sm font-semibold text-sage-ink mb-4">
-              کلینیک تخصصی زوج‌درمانی و روان‌شناسی روابط · حضوری تهران و آنلاین
+            <p className="eyebrow sm:text-sm mb-4">
+              {CLINIC_PROFILE.educationalRoleFa} · جلسات حضوری در تهران و آنلاین
             </p>
 
-            <h1 className="balance-text text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-ink leading-[1.3] mb-6 max-w-2xl">
+            <h1 className="balance-text text-[length:var(--fs-3xl)] font-extrabold text-ink leading-[1.3] mb-6 max-w-2xl">
               گاهی مشکل، نبودنِ عشق نیست؛
               <span className="block text-forest mt-2">
                 ناتوانی در شنیدنِ یکدیگر است.
               </span>
             </h1>
 
-            <p className="text-base sm:text-[17px] text-ink-soft leading-[1.9] max-w-xl mb-8">
+            <p className="text-[length:var(--fs-md)] text-ink-soft leading-[1.9] max-w-xl mb-8">
               اگر میان بحث‌های تکراری، سکوت طولانی یا تردید پس از آسیب اعتماد مانده‌اید،
               اینجا فضایی امن، بی‌طرف و بدون قضاوت برای شنیده‌شدن هر دو نفر است — با هدایت{' '}
               <strong className="font-semibold text-ink">مهناز خوینی</strong>،
@@ -88,7 +88,7 @@ export const Hero: React.FC<HeroProps> = ({
             </p>
 
             {/* Primary & Secondary Action Row */}
-            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 mb-9">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 mb-4">
               <a
                 href={CLINIC_PROFILE.bookingUrl}
                 target="_blank"
@@ -110,10 +110,10 @@ export const Hero: React.FC<HeroProps> = ({
               <button
                 type="button"
                 onClick={() => scrollTo('services')}
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg border border-line-strong bg-surface hover:bg-surface-warm text-forest text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                className="btn btn-ghost min-h-12 whitespace-nowrap group"
               >
-                <span>آشنایی با خدمات تخصصی</span>
-                <ArrowLeft className="w-4 h-4 shrink-0" />
+                <span>آشنایی با خدمات</span>
+                <ArrowLeft className="w-4 h-4 shrink-0 transition-transform duration-[var(--dur-fast)] group-hover:-translate-x-0.5" aria-hidden="true" />
               </button>
 
               <button
@@ -132,6 +132,11 @@ export const Hero: React.FC<HeroProps> = ({
               </button>
             </div>
 
+            {/* Plain facts next to the CTA: what a session looks like */}
+            <p className="text-xs sm:text-sm text-muted leading-relaxed mb-9 tabular-nums">
+              جلسه فردی {CLINIC_PROFILE.sessionLengthIndividualFa} · جلسه مشترک {CLINIC_PROFILE.sessionLengthJointFa} · رزرو و پرداخت در سایت پیوند امن
+            </p>
+
             {/* Interactive Concern Pathways (Functional entry points, zero static pills) */}
             <div className="pt-6 border-t border-line">
               <p className="text-xs font-semibold text-ink-soft mb-3">
@@ -139,17 +144,18 @@ export const Hero: React.FC<HeroProps> = ({
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {CONCERN_PATHS.map((item) => (
-                  <button
+                  <a
                     key={item.slug}
-                    type="button"
-                    onClick={() => {
+                    href={`/services/${item.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
                       if (onSelectService) {
                         onSelectService(item.slug);
                       } else {
                         scrollTo('services');
                       }
                     }}
-                    className="group flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-surface border border-line hover:border-forest text-right transition-colors cursor-pointer"
+                    className="group flex items-center justify-between gap-3 min-h-14 px-4 py-3 rounded-lg bg-surface border border-line hover:border-forest hover:shadow-[var(--shadow-calm-sm)] text-right transition-[border-color,box-shadow] duration-[var(--dur-fast)] cursor-pointer"
                   >
                     <div className="min-w-0">
                       <span className="block text-xs sm:text-sm font-bold text-ink group-hover:text-forest transition-colors">
@@ -159,8 +165,8 @@ export const Hero: React.FC<HeroProps> = ({
                         {item.hint}
                       </span>
                     </div>
-                    <ArrowLeft className="w-4 h-4 text-sage-ink group-hover:text-forest group-hover:-translate-x-0.5 transition-all shrink-0" />
-                  </button>
+                    <ArrowLeft className="w-4 h-4 text-sage-ink group-hover:text-forest group-hover:-translate-x-0.5 transition-transform duration-[var(--dur-fast)] shrink-0" aria-hidden="true" />
+                  </a>
                 ))}
               </div>
             </div>
