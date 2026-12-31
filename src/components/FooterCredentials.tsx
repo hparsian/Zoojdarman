@@ -36,36 +36,36 @@ export const FooterCredentials: React.FC = () => {
   return (
     <section
       aria-labelledby="footer-credentials-heading"
-      className="py-8 border-b border-[#FCFBF8]/15"
+      className="py-8 border-b border-surface/15"
     >
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
         <div>
           <h3
             id="footer-credentials-heading"
-            className="text-sm font-bold text-[#FCFBF8] tracking-normal"
+            className="text-sm font-bold text-surface tracking-normal"
           >
             اعتبار و مجوزهای رسمی
           </h3>
-          <p className="text-xs text-[#D8CBB9] mt-1 leading-relaxed">
+          <p className="text-xs text-sand mt-1 leading-relaxed">
             فعالیت تحت نظارت سازمان نظام روان‌شناسی و زیرمجموعه رسمی کلینیک پیوند امن
           </p>
         </div>
-        <span className="text-xs text-[#D8CBB9] tabular-nums shrink-0">
+        <span className="text-xs text-sand tabular-nums shrink-0">
           شماره پروانه اشتغال: {CLINIC_PROFILE.licenseNumberFa}
         </span>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {/* 1. PCOIran Official License Badge (No external my.pcoiran.ir link in visible UI) */}
-        <div className="flex items-center gap-3.5 rounded-xl bg-[#273932]/75 border border-[#FCFBF8]/15 p-3.5">
-          <div className="w-14 h-14 rounded-lg bg-[#FCFBF8] flex items-center justify-center shrink-0 shadow-xs">
+        <div className="flex items-center gap-3.5 rounded-xl bg-forest-hover/75 border border-surface/15 p-3.5">
+          <div className="w-14 h-14 rounded-lg bg-surface flex items-center justify-center shrink-0 shadow-xs">
             <PcoiranOfficialEmblem />
           </div>
           <div className="min-w-0 text-right">
-            <p className="text-xs sm:text-sm font-bold text-[#FCFBF8] leading-snug">
+            <p className="text-xs sm:text-sm font-bold text-surface leading-snug">
               سازمان نظام روان‌شناسی
             </p>
-            <p className="text-[11px] sm:text-xs text-[#D8CBB9] mt-1 leading-relaxed tabular-nums">
+            <p className="text-xs sm:text-xs text-sand mt-1 leading-relaxed tabular-nums">
               پروانه اشتغال تخصصی {CLINIC_PROFILE.licenseNumberFa}
             </p>
           </div>
@@ -76,9 +76,9 @@ export const FooterCredentials: React.FC = () => {
           href={ENAMAD_VERIFY_URL}
           target="_blank"
           rel="nofollow noopener noreferrer"
-          className="group flex items-center gap-3.5 rounded-xl bg-[#273932]/75 hover:bg-[#273932] border border-[#FCFBF8]/15 hover:border-[#8FAE9B]/50 p-3.5 transition-colors"
+          className="group flex items-center gap-3.5 rounded-xl bg-forest-hover/75 hover:bg-forest-hover border border-surface/15 hover:border-sage/50 p-3.5 transition-colors"
         >
-          <div className="w-14 h-14 rounded-lg bg-[#FCFBF8] p-1.5 flex items-center justify-center shrink-0 shadow-xs">
+          <div className="w-14 h-14 rounded-lg bg-surface p-1.5 flex items-center justify-center shrink-0 shadow-xs">
             {!enamadError ? (
               <img
                 src="/images/trust/enamad-seal.png"
@@ -91,17 +91,17 @@ export const FooterCredentials: React.FC = () => {
                 className="w-full h-full object-contain"
               />
             ) : (
-              <ShieldCheck className="w-8 h-8 text-[#344A42]" aria-hidden="true" />
+              <ShieldCheck className="w-8 h-8 text-forest" aria-hidden="true" />
             )}
           </div>
           <div className="min-w-0 flex-1 text-right">
             <div className="flex items-center gap-1.5">
-              <p className="text-xs sm:text-sm font-bold text-[#FCFBF8] group-hover:text-white leading-snug">
+              <p className="text-xs sm:text-sm font-bold text-surface group-hover:text-white leading-snug">
                 نماد اعتماد الکترونیکی
               </p>
-              <ExternalLink className="w-3 h-3 text-[#8FAE9B] shrink-0" aria-hidden="true" />
+              <ExternalLink className="w-3 h-3 text-sage shrink-0" aria-hidden="true" />
             </div>
-            <p className="text-[11px] sm:text-xs text-[#D8CBB9] mt-1 leading-relaxed">
+            <p className="text-xs sm:text-xs text-sand mt-1 leading-relaxed">
               تاییدیه رسمی اینماد کلینیک پیوند امن
             </p>
           </div>
@@ -112,9 +112,9 @@ export const FooterCredentials: React.FC = () => {
           href={PARENT_CLINIC_LINKS.home}
           target="_blank"
           rel="noopener"
-          className="group flex items-center gap-3.5 rounded-xl bg-[#273932]/75 hover:bg-[#273932] border border-[#FCFBF8]/15 hover:border-[#8FAE9B]/50 p-3.5 transition-colors"
+          className="group flex items-center gap-3.5 rounded-xl bg-forest-hover/75 hover:bg-forest-hover border border-surface/15 hover:border-sage/50 p-3.5 transition-colors"
         >
-          <div className="w-14 h-14 rounded-lg bg-[#FCFBF8] p-1.5 flex items-center justify-center shrink-0 shadow-xs">
+          <div className="w-14 h-14 rounded-lg bg-surface p-1.5 flex items-center justify-center shrink-0 shadow-xs">
             {!clinicLogoError ? (
               <img
                 src="/images/trust/peyvandamn-logo.webp"
@@ -127,17 +127,17 @@ export const FooterCredentials: React.FC = () => {
                 className="w-full h-full object-contain"
               />
             ) : (
-              <ShieldCheck className="w-8 h-8 text-[#344A42]" aria-hidden="true" />
+              <ShieldCheck className="w-8 h-8 text-forest" aria-hidden="true" />
             )}
           </div>
           <div className="min-w-0 flex-1 text-right">
             <div className="flex items-center gap-1.5">
-              <p className="text-xs sm:text-sm font-bold text-[#FCFBF8] group-hover:text-white leading-snug">
+              <p className="text-xs sm:text-sm font-bold text-surface group-hover:text-white leading-snug">
                 کلینیک روان‌شناسی پیوند امن
               </p>
-              <ExternalLink className="w-3 h-3 text-[#8FAE9B] shrink-0" aria-hidden="true" />
+              <ExternalLink className="w-3 h-3 text-sage shrink-0" aria-hidden="true" />
             </div>
-            <p className="text-[11px] sm:text-xs text-[#D8CBB9] mt-1 leading-relaxed" dir="ltr">
+            <p className="text-xs sm:text-xs text-sand mt-1 leading-relaxed" dir="ltr">
               peyvandamn.ir
             </p>
           </div>

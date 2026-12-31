@@ -21,17 +21,17 @@ export const HomeRegionalGateway: React.FC<HomeRegionalGatewayProps> = ({
   onSelectService,
 }) => {
   return (
-    <section id="regions" className="py-16 sm:py-24 bg-[#F4F1EC] border-b border-[#E5E0D8]">
+    <section id="regions" className="py-16 sm:py-24 bg-canvas border-b border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-[#3D5E4E] mb-2">
+            <p className="text-xs font-semibold text-sage-ink mb-2">
               دسترسی حضوری و بین‌المللی
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#292D2A] leading-snug mb-3">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-ink leading-snug mb-3">
               جلسات حضوری در تهران و مشاوره آنلاین برای سراسر ایران و جهان
             </h2>
-            <p className="text-sm sm:text-base text-[#555650] leading-relaxed">
+            <p className="text-sm sm:text-base text-ink-soft leading-relaxed">
               علاوه بر کلینیک حضوری پیوند امن در منطقه ۲ تهران، امکان برگزاری جلسات آنلاین فارسی
               متناسب با افق زمانی شهرهای ایران و کشورهای مختلف فراهم است.
             </p>
@@ -40,7 +40,7 @@ export const HomeRegionalGateway: React.FC<HomeRegionalGatewayProps> = ({
           <button
             type="button"
             onClick={onNavigateBestTherapist}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#344A42] hover:text-[#273932] border-b border-[#344A42]/30 pb-1 self-start md:self-auto cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-forest hover:text-forest-hover border-b border-forest/30 pb-1 self-start md:self-auto cursor-pointer whitespace-nowrap"
           >
             <span>معیارهای انتخاب زوج‌درمانگر خوب</span>
             <ArrowLeft className="w-4 h-4" />
@@ -49,19 +49,19 @@ export const HomeRegionalGateway: React.FC<HomeRegionalGatewayProps> = ({
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Iran Cities */}
-          <div className="bg-[#FCFBF8] border border-[#E5E0D8] rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+          <div className="bg-surface border border-line rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-[#E5E0D8]">
+              <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-line">
                 <div className="flex items-center gap-2.5">
-                  <MapPin className="w-5 h-5 text-[#344A42]" />
-                  <h3 className="text-base sm:text-lg font-bold text-[#292D2A]">
+                  <MapPin className="w-5 h-5 text-forest" />
+                  <h3 className="text-base sm:text-lg font-bold text-ink">
                     مراکز حضوری تهران و کلان‌شهرهای ایران
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={onNavigateCities}
-                  className="text-xs font-semibold text-[#344A42] hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-forest hover:underline cursor-pointer"
                 >
                   فهرست شهرها
                 </button>
@@ -76,7 +76,7 @@ export const HomeRegionalGateway: React.FC<HomeRegionalGatewayProps> = ({
                       e.preventDefault();
                       onSelectCity(city.slug);
                     }}
-                    className="px-3.5 py-2.5 rounded-lg bg-[#F4F1EC] hover:bg-[#EDF2EE] border border-[#E5E0D8] hover:border-[#8FAE9B] text-xs sm:text-sm font-semibold text-[#292D2A] transition-colors text-right"
+                    className="px-3.5 py-2.5 rounded-lg bg-canvas hover:bg-surface-sage border border-line hover:border-sage text-xs sm:text-sm font-semibold text-ink transition-colors text-right"
                   >
                     {city.cityName}
                   </a>
@@ -86,19 +86,19 @@ export const HomeRegionalGateway: React.FC<HomeRegionalGatewayProps> = ({
           </div>
 
           {/* International Diaspora */}
-          <div className="bg-[#FCFBF8] border border-[#E5E0D8] rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+          <div className="bg-surface border border-line rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-[#E5E0D8]">
+              <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-line">
                 <div className="flex items-center gap-2.5">
-                  <Globe className="w-5 h-5 text-[#3D5E4E]" />
-                  <h3 className="text-base sm:text-lg font-bold text-[#292D2A]">
+                  <Globe className="w-5 h-5 text-sage-ink" />
+                  <h3 className="text-base sm:text-lg font-bold text-ink">
                     ایرانیان مقیم خارج از کشور
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={onNavigateCountries}
-                  className="text-xs font-semibold text-[#344A42] hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-forest hover:underline cursor-pointer"
                 >
                   همه کشورها
                 </button>
@@ -113,7 +113,7 @@ export const HomeRegionalGateway: React.FC<HomeRegionalGatewayProps> = ({
                       e.preventDefault();
                       onSelectCountry(country.slug);
                     }}
-                    className="px-3 py-2.5 rounded-lg bg-[#F4F1EC] hover:bg-[#EDF2EE] border border-[#E5E0D8] hover:border-[#8FAE9B] text-xs sm:text-sm font-semibold text-[#292D2A] transition-colors text-right"
+                    className="px-3 py-2.5 rounded-lg bg-canvas hover:bg-surface-sage border border-line hover:border-sage text-xs sm:text-sm font-semibold text-ink transition-colors text-right"
                   >
                     {country.countryNameFa}
                   </a>
@@ -121,8 +121,8 @@ export const HomeRegionalGateway: React.FC<HomeRegionalGatewayProps> = ({
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#E5E0D8] flex flex-wrap items-center justify-between gap-3">
-              <span className="text-xs text-[#555650]">
+            <div className="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs text-ink-soft">
                 تطبیق کامل با مناطق زمانی آمریکا، اروپا، کانادا و استرالیا
               </span>
               <a
@@ -135,7 +135,7 @@ export const HomeRegionalGateway: React.FC<HomeRegionalGatewayProps> = ({
                     onNavigateCountries();
                   }
                 }}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#344A42] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest hover:underline"
               >
                 <span>شرایط جلسات بین‌المللی</span>
                 <ArrowLeft className="w-3.5 h-3.5" />

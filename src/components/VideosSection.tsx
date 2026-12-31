@@ -41,9 +41,9 @@ const ThumbnailWithFallback: React.FC<{
 
   if (hasError) {
     return (
-      <div className="w-full h-full bg-[#ECE7DF] flex flex-col items-center justify-center p-4 text-center">
-        <Play className="w-7 h-7 text-[#344A42] mb-2" />
-        <span className="text-xs font-semibold text-[#292D2A] leading-relaxed">
+      <div className="w-full h-full bg-surface-warm flex flex-col items-center justify-center p-4 text-center">
+        <Play className="w-7 h-7 text-forest mb-2" />
+        <span className="text-xs font-semibold text-ink leading-relaxed">
           {fallbackTitle}
         </span>
       </div>
@@ -94,18 +94,18 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
   }, [activeVideo]);
 
   return (
-    <section id="videos" className="py-16 sm:py-24 bg-[#FCFBF8] border-b border-[#E5E0D8]">
+    <section id="videos" className="py-16 sm:py-24 bg-surface border-b border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Title Row */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-[#3D5E4E] mb-2">
+            <p className="text-xs font-semibold text-sage-ink mb-2">
               آرشیو رسانه‌ای و آموزش تصویری
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#292D2A] leading-snug mb-3">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-ink leading-snug mb-3">
               ویدیوهای آموزشی مهناز خوینی در یوتیوب
             </h2>
-            <p className="text-sm sm:text-base text-[#555650] leading-relaxed">
+            <p className="text-sm sm:text-base text-ink-soft leading-relaxed">
               منتخب ویدیوها و تحلیل‌های کوتاه از کانال رسمی یوتیوب درباره ریشه‌های تعارض تکراری، نشانه‌های گاتمن و مدیریت بحران اعتماد.
             </p>
           </div>
@@ -114,7 +114,7 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
             <button
               type="button"
               onClick={onNavigateVideos}
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#344A42] hover:text-[#273932] border-b border-[#344A42]/30 pb-1 self-start md:self-auto cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-forest hover:text-forest-hover border-b border-forest/30 pb-1 self-start md:self-auto cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>مشاهده همه ویدیوها ({VIDEOS_DATA.length})</span>
               <ArrowLeft className="w-4 h-4" />
@@ -123,11 +123,11 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
         </div>
 
         {/* Real Channel Profile Strip */}
-        <div className="bg-[#F4F1EC] border border-[#E5E0D8] rounded-xl p-5 sm:p-6 mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="bg-canvas border border-line rounded-xl p-5 sm:p-6 mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="flex items-start sm:items-center gap-4">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border border-[#E5E0D8] bg-[#ECE7DF] shrink-0">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border border-line bg-surface-warm shrink-0">
               {avatarError ? (
-                <div className="w-full h-full flex items-center justify-center text-sm font-bold text-[#344A42]">
+                <div className="w-full h-full flex items-center justify-center text-sm font-bold text-forest">
                   م خ
                 </div>
               ) : (
@@ -145,14 +145,14 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
 
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-1">
-                <h3 className="text-base sm:text-lg font-bold text-[#292D2A]">
+                <h3 className="text-base sm:text-lg font-bold text-ink">
                   {YOUTUBE_CHANNEL_META.name}
                 </h3>
-                <span className="text-xs text-[#6E6E68] font-medium" dir="ltr">
+                <span className="text-xs text-muted font-medium" dir="ltr">
                   {YOUTUBE_CHANNEL_META.handle}
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-[#555650] leading-relaxed max-w-2xl">
+              <p className="text-xs sm:text-sm text-ink-soft leading-relaxed max-w-2xl">
                 {YOUTUBE_CHANNEL_META.description}
               </p>
             </div>
@@ -163,7 +163,7 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
               href={YOUTUBE_CHANNEL_META.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2.5 bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+              className="px-4 py-2.5 bg-forest hover:bg-forest-hover text-surface text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
             >
               <Play className="w-3.5 h-3.5 fill-current" />
               <span>مشاهده کانال یوتیوب</span>
@@ -173,10 +173,10 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
               href={YOUTUBE_CHANNEL_META.aparatUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2.5 bg-[#FCFBF8] hover:bg-[#ECE7DF] text-[#292D2A] border border-[#E5E0D8] text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+              className="px-4 py-2.5 bg-surface hover:bg-surface-warm text-ink border border-line text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
             >
               <span>کانال آپارات</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#555650]" />
+              <ExternalLink className="w-3.5 h-3.5 text-ink-soft" />
             </a>
           </div>
         </div>
@@ -193,8 +193,8 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
                   onClick={() => setActiveFilter(tab.key)}
                   className={`px-4 py-2 text-xs font-semibold rounded-lg border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-[#344A42] text-[#FCFBF8] border-[#344A42]'
-                      : 'bg-[#F4F1EC] text-[#555650] border-[#E5E0D8] hover:text-[#292D2A]'
+                      ? 'bg-forest text-surface border-forest'
+                      : 'bg-canvas text-ink-soft border-line hover:text-ink'
                   }`}
                 >
                   {tab.label}
@@ -206,8 +206,8 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
 
         {/* Featured 16:9 YouTube Video */}
         {showFeatured && (
-          <article className="bg-[#F4F1EC] border border-[#E5E0D8] rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch mb-8">
-            <div className="lg:col-span-7 relative aspect-video lg:aspect-auto lg:min-h-[340px] bg-[#ECE7DF] overflow-hidden group">
+          <article className="bg-canvas border border-line rounded-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch mb-8">
+            <div className="lg:col-span-7 relative aspect-video lg:aspect-auto lg:min-h-[340px] bg-surface-warm overflow-hidden group">
               <ThumbnailWithFallback
                 src={featuredVideo.thumbnail}
                 alt={featuredVideo.title}
@@ -218,9 +218,9 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
                 type="button"
                 onClick={() => setActiveVideo(featuredVideo)}
                 aria-label={`پخش ویدیو ${featuredVideo.title}`}
-                className="absolute inset-0 bg-[#292D2A]/15 group-hover:bg-[#292D2A]/30 transition-colors flex items-center justify-center cursor-pointer"
+                className="absolute inset-0 bg-ink/15 group-hover:bg-ink/30 transition-colors flex items-center justify-center cursor-pointer"
               >
-                <span className="w-14 h-14 rounded-full bg-[#FCFBF8]/95 text-[#344A42] flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105">
+                <span className="w-14 h-14 rounded-full bg-surface/95 text-forest flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105">
                   <Play className="w-6 h-6 fill-current mr-0.5" />
                 </span>
               </button>
@@ -228,17 +228,17 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
 
             <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
               <div>
-                <p className="text-xs font-medium text-[#6E6E68] mb-2">
+                <p className="text-xs font-medium text-muted mb-2">
                   {featuredVideo.format} · {featuredVideo.category}
                 </p>
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[#292D2A] leading-snug mb-3">
+                <h3 className="text-xl sm:text-2xl font-extrabold text-ink leading-snug mb-3">
                   {featuredVideo.title}
                 </h3>
-                <p className="text-sm text-[#555650] leading-relaxed mb-5">
+                <p className="text-sm text-ink-soft leading-relaxed mb-5">
                   {featuredVideo.description}
                 </p>
 
-                <ul className="space-y-2 border-t border-[#E5E0D8] pt-4 text-xs sm:text-sm text-[#3E413D]">
+                <ul className="space-y-2 border-t border-line pt-4 text-xs sm:text-sm text-[#3E413D]">
                   {featuredVideo.keyTakeaways.map((point) => (
                     <li key={point} className="leading-relaxed">
                       — {point}
@@ -252,7 +252,7 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
                   href={featuredVideo.youtubeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2.5 bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+                  className="px-4 py-2.5 bg-forest hover:bg-forest-hover text-surface text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
                 >
                   <span>تماشا در یوتیوب</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -260,9 +260,9 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveVideo(featuredVideo)}
-                  className="px-4 py-2.5 bg-[#FCFBF8] hover:bg-[#ECE7DF] text-[#292D2A] border border-[#E5E0D8] text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+                  className="px-4 py-2.5 bg-surface hover:bg-surface-warm text-ink border border-line text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  <Play className="w-3.5 h-3.5 text-[#344A42]" />
+                  <Play className="w-3.5 h-3.5 text-forest" />
                   <span>پخش در صفحه</span>
                 </button>
               </div>
@@ -274,10 +274,10 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
         {visibleShorts.length > 0 && (
           <div>
             <div className="flex items-center justify-between gap-4 mb-4">
-              <p className="text-xs sm:text-sm font-semibold text-[#555650]">
+              <p className="text-xs sm:text-sm font-semibold text-ink-soft">
                 ویدیوهای کوتاه آموزشی (YouTube Shorts)
               </p>
-              <span className="text-xs text-[#6E6E68] tabular-nums">
+              <span className="text-xs text-muted tabular-nums">
                 {visibleShorts.length} ویدیو
               </span>
             </div>
@@ -286,10 +286,10 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
               {visibleShorts.map((video) => (
                 <article
                   key={video.id}
-                  className="bg-[#F4F1EC] border border-[#E5E0D8] rounded-xl overflow-hidden flex flex-col justify-between group"
+                  className="bg-canvas border border-line rounded-xl overflow-hidden flex flex-col justify-between group"
                 >
                   <div>
-                    <div className="relative aspect-[9/16] bg-[#292D2A] overflow-hidden">
+                    <div className="relative aspect-[9/16] bg-ink overflow-hidden">
                       <ThumbnailWithFallback
                         src={video.thumbnail}
                         alt={video.title}
@@ -300,33 +300,33 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
                         type="button"
                         onClick={() => setActiveVideo(video)}
                         aria-label={`پخش ویدیو ${video.title}`}
-                        className="absolute inset-0 bg-[#292D2A]/10 group-hover:bg-[#292D2A]/25 transition-colors flex items-end justify-end p-3 cursor-pointer"
+                        className="absolute inset-0 bg-ink/10 group-hover:bg-ink/25 transition-colors flex items-end justify-end p-3 cursor-pointer"
                       >
-                        <span className="w-10 h-10 rounded-full bg-[#FCFBF8]/95 text-[#344A42] flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105">
+                        <span className="w-10 h-10 rounded-full bg-surface/95 text-forest flex items-center justify-center shadow-sm transition-transform duration-200 group-hover:scale-105">
                           <Play className="w-4 h-4 fill-current mr-0.5" />
                         </span>
                       </button>
                     </div>
 
                     <div className="p-4">
-                      <p className="text-[11px] font-medium text-[#6E6E68] mb-1.5">
+                      <p className="text-xs font-medium text-muted mb-1.5">
                         {video.category} · {video.duration}
                       </p>
-                      <h3 className="text-sm font-bold text-[#292D2A] leading-snug mb-2">
+                      <h3 className="text-sm font-bold text-ink leading-snug mb-2">
                         {video.title}
                       </h3>
-                      <p className="text-xs text-[#555650] leading-relaxed line-clamp-2">
+                      <p className="text-xs text-ink-soft leading-relaxed line-clamp-2">
                         {video.description}
                       </p>
                     </div>
                   </div>
 
-                  <div className="px-4 pb-4 pt-2.5 border-t border-[#E5E0D8] flex items-center justify-between text-xs font-semibold">
+                  <div className="px-4 pb-4 pt-2.5 border-t border-line flex items-center justify-between text-xs font-semibold">
                     <a
                       href={video.youtubeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[#344A42] hover:underline whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 text-forest hover:underline whitespace-nowrap"
                     >
                       <span>تماشا در یوتیوب</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -334,7 +334,7 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
                     <button
                       type="button"
                       onClick={() => setActiveVideo(video)}
-                      className="text-[#555650] hover:text-[#292D2A] cursor-pointer whitespace-nowrap"
+                      className="text-ink-soft hover:text-ink cursor-pointer whitespace-nowrap"
                     >
                       پخش
                     </button>
@@ -356,17 +356,17 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
           onClick={() => setActiveVideo(null)}
         >
           <div
-            className={`bg-[#FCFBF8] border border-[#E5E0D8] rounded-xl overflow-hidden w-full shadow-xl ${
+            className={`bg-surface border border-line rounded-xl overflow-hidden w-full shadow-xl ${
               activeVideo.isShort ? 'max-w-md' : 'max-w-3xl'
             }`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-[#E5E0D8]">
+            <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-line">
               <div className="min-w-0">
-                <p className="text-xs text-[#6E6E68] mb-0.5">
+                <p className="text-xs text-muted mb-0.5">
                   {activeVideo.category} · {activeVideo.format}
                 </p>
-                <h3 className="text-sm sm:text-base font-bold text-[#292D2A] truncate">
+                <h3 className="text-sm sm:text-base font-bold text-ink truncate">
                   {activeVideo.title}
                 </h3>
               </div>
@@ -374,7 +374,7 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
                 type="button"
                 onClick={() => setActiveVideo(null)}
                 aria-label="بستن پنجره ویدیو"
-                className="w-9 h-9 rounded-lg border border-[#E5E0D8] text-[#555650] hover:text-[#292D2A] hover:bg-[#F4F1EC] flex items-center justify-center cursor-pointer shrink-0"
+                className="w-9 h-9 rounded-lg border border-line text-ink-soft hover:text-ink hover:bg-canvas flex items-center justify-center cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -394,8 +394,8 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
               />
             </div>
 
-            <div className="px-5 py-4 bg-[#F4F1EC] border-t border-[#E5E0D8] flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs text-[#555650]">
+            <div className="px-5 py-4 bg-canvas border-t border-line flex flex-wrap items-center justify-between gap-3">
+              <p className="text-xs text-ink-soft">
                 اگر پخش‌کننده یوتیوب در مرورگر شما بارگذاری نشد، از لینک مستقیم استفاده کنید:
               </p>
               <div className="flex items-center gap-2.5 shrink-0">
@@ -403,7 +403,7 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
                   href={activeVideo.youtubeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3.5 py-2 bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
+                  className="px-3.5 py-2 bg-forest hover:bg-forest-hover text-surface text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
                 >
                   <span>باز کردن در یوتیوب</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -412,7 +412,7 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
                   href={activeVideo.aparatUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3.5 py-2 bg-[#FCFBF8] hover:bg-[#ECE7DF] text-[#292D2A] border border-[#E5E0D8] text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
+                  className="px-3.5 py-2 bg-surface hover:bg-surface-warm text-ink border border-line text-xs font-semibold rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
                 >
                   <span>آپارات</span>
                   <ExternalLink className="w-3.5 h-3.5" />

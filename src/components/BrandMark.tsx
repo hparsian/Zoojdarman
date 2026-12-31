@@ -56,7 +56,7 @@ export const ZoojdarmanWordmark: React.FC<ZoojdarmanWordmarkProps> = ({
   className = 'text-base sm:text-lg',
   variant = 'light',
 }) => {
-  const textColor = variant === 'dark' ? 'text-[#FCFBF8]' : 'text-[#344A42]';
+  const textColor = variant === 'dark' ? 'text-surface' : 'text-forest';
   const leftHeartColor = variant === 'dark' ? '#8FAE9B' : '#2f5c57';
   const rightHeartColor = variant === 'dark' ? '#DF9270' : '#c77b58';
 

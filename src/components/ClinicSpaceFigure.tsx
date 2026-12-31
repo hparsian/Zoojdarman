@@ -121,14 +121,14 @@ export const ClinicSpaceFigure: React.FC<ClinicSpaceFigureProps> = ({
 
   return (
     <figure
-      className={`flex flex-col overflow-hidden rounded-2xl border border-[#E5E0D8] bg-[#FCFBF8] ${className}`}
+      className={`flex flex-col overflow-hidden rounded-2xl border border-line bg-surface ${className}`}
     >
-      <div className={`relative ${aspectClass} w-full overflow-hidden bg-[#ECE7DF]`}>
+      <div className={`relative ${aspectClass} w-full overflow-hidden bg-surface-warm`}>
         {hasError ? (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#EDF2EE] via-[#F4F1EC] to-[#ECE7DF] p-6 text-center">
-            <ShieldCheck className="h-7 w-7 text-[#3D5E4E]" />
-            <p className="text-xs font-bold text-[#292D2A] max-w-md">{resolvedTitle}</p>
-            <p className="text-xs text-[#555650] max-w-md leading-relaxed">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-surface-sage via-canvas to-surface-warm p-6 text-center">
+            <ShieldCheck className="h-7 w-7 text-sage-ink" />
+            <p className="text-xs font-bold text-ink max-w-md">{resolvedTitle}</p>
+            <p className="text-xs text-ink-soft max-w-md leading-relaxed">
               {resolvedCaption}
             </p>
           </div>
@@ -149,14 +149,14 @@ export const ClinicSpaceFigure: React.FC<ClinicSpaceFigureProps> = ({
       </div>
 
       {(showTitle || showCaption) && (resolvedTitle || resolvedCaption) && (
-        <figcaption className="flex-1 border-t border-[#E5E0D8] bg-[#F4F1EC]/75 px-4 py-3.5 text-right space-y-1">
+        <figcaption className="flex-1 border-t border-line bg-canvas/75 px-4 py-3.5 text-right space-y-1">
           {showTitle && resolvedTitle && (
-            <span className="block text-xs sm:text-sm font-bold text-[#292D2A] leading-snug">
+            <span className="block text-xs sm:text-sm font-bold text-ink leading-snug">
               {resolvedTitle}
             </span>
           )}
           {showCaption && resolvedCaption && (
-            <p className="text-xs text-[#555650] leading-relaxed">
+            <p className="text-xs text-ink-soft leading-relaxed">
               {resolvedCaption}
             </p>
           )}

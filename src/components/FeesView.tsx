@@ -114,7 +114,7 @@ export const FeesView: React.FC<FeesViewProps> = ({
   const currentPlan = issuePlans[selectedIssue];
 
   return (
-    <div className="bg-[#F4F1EC] pb-12 sm:pb-16 text-[#292D2A]">
+    <div className="bg-canvas pb-12 sm:pb-16 text-ink">
       <InnerPageTopBar
         onBack={onBack}
         backLabel="صفحه اصلی"
@@ -123,32 +123,32 @@ export const FeesView: React.FC<FeesViewProps> = ({
       />
 
       {/* Hero Header */}
-      <section className="py-12 sm:py-16 bg-[#FCFBF8] border-b border-[#E5E0D8]">
+      <section className="py-12 sm:py-16 bg-surface border-b border-line">
         <div className="container-custom text-center max-w-3xl mx-auto">
-          <p className="text-xs font-semibold text-[#3D5E4E] mb-3">
+          <p className="text-xs font-semibold text-sage-ink mb-3">
             شفافیت مالی · مطابق تعرفه مصوب سازمان نظام روان‌شناسی (پروانه ۱۴۱۴۰۸۳)
           </p>
 
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-[#292D2A] mb-4 leading-tight">
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-ink mb-4 leading-tight">
             تعرفه و هزینه جلسات زوج‌درمانی و مشاوره خانواده
           </h1>
 
-          <p className="text-sm sm:text-base text-[#555650] leading-relaxed mb-8">
+          <p className="text-sm sm:text-base text-ink-soft leading-relaxed mb-8">
             شفافیت در هزینه‌ها بخشی از تعهد اخلاقی و بالینی کلینیک است. در این بخش برآورد تعداد جلسات،
             شرایط استرداد از طریق بیمه تکمیلی و شیوه پرداخت جلسات حضوری و آنلاین را مشاهده می‌کنید.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-semibold text-[#292D2A]">
-            <div className="inline-flex items-center justify-center gap-2 bg-[#F4F1EC] px-4 py-2.5 rounded-lg border border-[#E5E0D8]">
-              <CheckCircle2 className="w-4 h-4 text-[#3D5E4E] shrink-0" />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-semibold text-ink">
+            <div className="inline-flex items-center justify-center gap-2 bg-canvas px-4 py-2.5 rounded-lg border border-line">
+              <CheckCircle2 className="w-4 h-4 text-sage-ink shrink-0" />
               <span>صدور فاکتور معتبر بیمه تکمیلی</span>
             </div>
-            <div className="inline-flex items-center justify-center gap-2 bg-[#F4F1EC] px-4 py-2.5 rounded-lg border border-[#E5E0D8]">
-              <CheckCircle2 className="w-4 h-4 text-[#3D5E4E] shrink-0" />
+            <div className="inline-flex items-center justify-center gap-2 bg-canvas px-4 py-2.5 rounded-lg border border-line">
+              <CheckCircle2 className="w-4 h-4 text-sage-ink shrink-0" />
               <span>پرداخت جلسه به جلسه (بدون اجبار پکیج)</span>
             </div>
-            <div className="inline-flex items-center justify-center gap-2 bg-[#F4F1EC] px-4 py-2.5 rounded-lg border border-[#E5E0D8]">
-              <CheckCircle2 className="w-4 h-4 text-[#3D5E4E] shrink-0" />
+            <div className="inline-flex items-center justify-center gap-2 bg-canvas px-4 py-2.5 rounded-lg border border-line">
+              <CheckCircle2 className="w-4 h-4 text-sage-ink shrink-0" />
               <span>امکان پرداخت برای ایرانیان خارج کشور</span>
             </div>
           </div>
@@ -157,28 +157,28 @@ export const FeesView: React.FC<FeesViewProps> = ({
 
       <div className="container-custom max-w-5xl py-12">
         {/* Interactive Session Estimator */}
-        <div className="bg-[#FCFBF8] rounded-2xl p-6 sm:p-10 border border-[#E5E0D8] mb-12">
+        <div className="bg-surface rounded-2xl p-6 sm:p-10 border border-line mb-12">
           <div className="flex items-center gap-3 mb-5">
-            <div className="w-11 h-11 rounded-xl bg-[#EDF2EE] text-[#344A42] flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-xl bg-surface-sage text-forest flex items-center justify-center shrink-0">
               <Calculator className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-xs font-semibold text-[#3D5E4E] block">
+              <span className="text-xs font-semibold text-sage-ink block">
                 برآورد حدود مدت درمان
               </span>
-              <h2 className="text-lg sm:text-2xl font-extrabold text-[#292D2A]">
+              <h2 className="text-lg sm:text-2xl font-extrabold text-ink">
                 تخمین تعداد جلسات و برنامه‌ریزی مسیر درمان
               </h2>
             </div>
           </div>
 
-          <p className="text-xs sm:text-sm text-[#555650] mb-8 leading-relaxed">
+          <p className="text-xs sm:text-sm text-ink-soft mb-8 leading-relaxed">
             با انتخاب موضوع نیاز خود و قالب برگزاری جلسات، برآورد معمول مدت زمان درمان را ببینید:
           </p>
 
           {/* Select Step 1: Challenge */}
           <div className="mb-8">
-            <span className="block text-xs font-bold text-[#292D2A] mb-3">
+            <span className="block text-xs font-bold text-ink mb-3">
               ۱. نوع چالش و نیاز ارتباطی را انتخاب کنید:
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -196,14 +196,14 @@ export const FeesView: React.FC<FeesViewProps> = ({
                   onClick={() => setSelectedIssue(item.id)}
                   className={`p-4 rounded-xl text-right transition-colors cursor-pointer border ${
                     selectedIssue === item.id
-                      ? 'bg-[#344A42] text-[#FCFBF8] border-[#344A42]'
-                      : 'bg-[#F4F1EC] text-[#292D2A] border-[#E5E0D8] hover:border-[#8FAE9B]'
+                      ? 'bg-forest text-surface border-forest'
+                      : 'bg-canvas text-ink border-line hover:border-sage'
                   }`}
                 >
                   <span className="block font-bold text-xs sm:text-sm mb-1">{item.title}</span>
                   <span
-                    className={`block text-[11px] ${
-                      selectedIssue === item.id ? 'text-[#DCE4DE]' : 'text-[#555650]'
+                    className={`block text-xs ${
+                      selectedIssue === item.id ? 'text-on-dark-muted' : 'text-ink-soft'
                     }`}
                   >
                     {item.sub}
@@ -215,7 +215,7 @@ export const FeesView: React.FC<FeesViewProps> = ({
 
           {/* Select Step 2: Format */}
           <div className="mb-8">
-            <span className="block text-xs font-bold text-[#292D2A] mb-3">
+            <span className="block text-xs font-bold text-ink mb-3">
               ۲. قالب برگزاری جلسات:
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -232,14 +232,14 @@ export const FeesView: React.FC<FeesViewProps> = ({
                   onClick={() => setSessionFormat(item.id)}
                   className={`p-4 rounded-xl text-right transition-colors cursor-pointer border ${
                     sessionFormat === item.id
-                      ? 'bg-[#344A42] text-[#FCFBF8] border-[#344A42]'
-                      : 'bg-[#F4F1EC] text-[#292D2A] border-[#E5E0D8] hover:border-[#8FAE9B]'
+                      ? 'bg-forest text-surface border-forest'
+                      : 'bg-canvas text-ink border-line hover:border-sage'
                   }`}
                 >
                   <span className="block font-bold text-xs sm:text-sm mb-1">{item.title}</span>
                   <span
-                    className={`block text-[11px] ${
-                      sessionFormat === item.id ? 'text-[#DCE4DE]' : 'text-[#555650]'
+                    className={`block text-xs ${
+                      sessionFormat === item.id ? 'text-on-dark-muted' : 'text-ink-soft'
                     }`}
                   >
                     {item.sub}
@@ -250,41 +250,41 @@ export const FeesView: React.FC<FeesViewProps> = ({
           </div>
 
           {/* Result Card */}
-          <div className="bg-[#EDF2EE] rounded-xl p-6 sm:p-8 border border-[#D3E0D7]">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-6 pb-6 border-b border-[#D3E0D7]">
+          <div className="bg-surface-sage rounded-xl p-6 sm:p-8 border border-line-sage">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-6 pb-6 border-b border-line-sage">
               <div>
-                <span className="text-xs font-semibold text-[#3D5E4E] block mb-1">
+                <span className="text-xs font-semibold text-sage-ink block mb-1">
                   برآورد پروتکل پیشنهادی
                 </span>
-                <h3 className="text-lg sm:text-xl font-extrabold text-[#292D2A]">
+                <h3 className="text-lg sm:text-xl font-extrabold text-ink">
                   {currentPlan.title}
                 </h3>
               </div>
               <div className="flex flex-wrap items-center gap-3 tabular-nums">
-                <div className="bg-[#FCFBF8] px-4 py-2.5 rounded-lg border border-[#E5E0D8] text-center">
-                  <span className="block text-[11px] text-[#555650]">تعداد جلسات معمول</span>
-                  <span className="text-sm font-extrabold text-[#344A42]">{currentPlan.sessions}</span>
+                <div className="bg-surface px-4 py-2.5 rounded-lg border border-line text-center">
+                  <span className="block text-xs text-ink-soft">تعداد جلسات معمول</span>
+                  <span className="text-sm font-extrabold text-forest">{currentPlan.sessions}</span>
                 </div>
-                <div className="bg-[#FCFBF8] px-4 py-2.5 rounded-lg border border-[#E5E0D8] text-center">
-                  <span className="block text-[11px] text-[#555650]">توالی جلسات</span>
-                  <span className="text-sm font-extrabold text-[#3D5E4E]">{currentPlan.interval}</span>
+                <div className="bg-surface px-4 py-2.5 rounded-lg border border-line text-center">
+                  <span className="block text-xs text-ink-soft">توالی جلسات</span>
+                  <span className="text-sm font-extrabold text-sage-ink">{currentPlan.interval}</span>
                 </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#292D2A] mb-6">
-              <div className="bg-[#FCFBF8] p-4 rounded-xl border border-[#E5E0D8]">
-                <span className="font-bold text-[#344A42] block mb-1">مدت زمان هر جلسه:</span>
-                <p className="text-[#555650]">{currentPlan.duration}</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-ink mb-6">
+              <div className="bg-surface p-4 rounded-xl border border-line">
+                <span className="font-bold text-forest block mb-1">مدت زمان هر جلسه:</span>
+                <p className="text-ink-soft">{currentPlan.duration}</p>
               </div>
-              <div className="bg-[#FCFBF8] p-4 rounded-xl border border-[#E5E0D8]">
-                <span className="font-bold text-[#344A42] block mb-1">محور اصلی جلسات:</span>
-                <p className="text-[#555650]">{currentPlan.focus}</p>
+              <div className="bg-surface p-4 rounded-xl border border-line">
+                <span className="font-bold text-forest block mb-1">محور اصلی جلسات:</span>
+                <p className="text-ink-soft">{currentPlan.focus}</p>
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#D3E0D7]">
-              <p className="text-xs text-[#555650]">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-line-sage">
+              <p className="text-xs text-ink-soft">
                 {sessionFormat === 'onlineInternational'
                   ? 'زمان و روش پرداخت ارزی پیش از جلسه با بخش پذیرش هماهنگ می‌شود.'
                   : 'تعداد نهایی جلسات پس از ارزیابی اولیه و متناسب با وضعیت شما تنظیم می‌گردد.'}
@@ -292,7 +292,7 @@ export const FeesView: React.FC<FeesViewProps> = ({
               <button
                 type="button"
                 onClick={onNavigateContact}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] font-semibold text-xs px-6 py-3 rounded-lg transition-colors cursor-pointer shrink-0"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-forest hover:bg-forest-hover text-surface font-semibold text-xs px-6 py-3 rounded-lg transition-colors cursor-pointer shrink-0"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>استعلام تعرفه دقیق و رزرو نوبت</span>
@@ -303,21 +303,21 @@ export const FeesView: React.FC<FeesViewProps> = ({
 
         {/* Section 2: Official Insurance & International Guide */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12 items-stretch">
-          <div className="lg:col-span-7 bg-[#FCFBF8] rounded-2xl p-6 sm:p-8 border border-[#E5E0D8] flex flex-col justify-between">
+          <div className="lg:col-span-7 bg-surface rounded-2xl p-6 sm:p-8 border border-line flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-3 mb-5">
-                <div className="w-10 h-10 rounded-xl bg-[#EDF2EE] text-[#344A42] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-surface-sage text-forest flex items-center justify-center">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-xs font-semibold text-[#3D5E4E] block">پوشش بیمه درمانی</span>
-                  <h2 className="text-lg sm:text-xl font-extrabold text-[#292D2A]">
+                  <span className="text-xs font-semibold text-sage-ink block">پوشش بیمه درمانی</span>
+                  <h2 className="text-lg sm:text-xl font-extrabold text-ink">
                     نحوه دریافت هزینه از بیمه‌های تکمیلی
                   </h2>
                 </div>
               </div>
 
-              <p className="text-xs sm:text-sm text-[#555650] leading-relaxed mb-6 text-justify">
+              <p className="text-xs sm:text-sm text-ink-soft leading-relaxed mb-6 text-justify">
                 خدمات روان‌شناسی بالینی ارائه‌شده توسط درمانگران دارای پروانه معتبر نظام روان‌شناسی، مشمول پوشش اکثر بیمه‌های تکمیلی انفرادی و گروهی است.
               </p>
 
@@ -327,55 +327,55 @@ export const FeesView: React.FC<FeesViewProps> = ({
                   { step: '۲', title: 'صدور گواهی رسمی سربرگ‌دار', desc: 'ارائه گواهی با مهر، امضا و شماره پروانه نظام ۱۴۱۴۰۸۳ بدون هزینه مازاد.' },
                   { step: '۳', title: 'ارائه به شرکت بیمه تکمیلی', desc: 'بارگذاری در سامانه آنلاین بیمه یا تحویل به کارشناس بیمه تکمیلی.' },
                 ].map((s) => (
-                  <div key={s.step} className="flex items-start gap-3 bg-[#F4F1EC] p-3.5 rounded-xl border border-[#E5E0D8]">
-                    <span className="w-6 h-6 rounded-md bg-[#344A42] text-[#FCFBF8] flex items-center justify-center font-bold text-xs shrink-0 tabular-nums">
+                  <div key={s.step} className="flex items-start gap-3 bg-canvas p-3.5 rounded-xl border border-line">
+                    <span className="w-6 h-6 rounded-md bg-forest text-surface flex items-center justify-center font-bold text-xs shrink-0 tabular-nums">
                       {s.step}
                     </span>
                     <div>
-                      <h3 className="font-bold text-xs text-[#292D2A] mb-0.5">{s.title}</h3>
-                      <p className="text-[11px] text-[#555650]">{s.desc}</p>
+                      <h3 className="font-bold text-xs text-ink mb-0.5">{s.title}</h3>
+                      <p className="text-xs text-ink-soft">{s.desc}</p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#E5E0D8] flex items-center justify-between text-xs font-semibold text-[#3D5E4E]">
+            <div className="pt-4 border-t border-line flex items-center justify-between text-xs font-semibold text-sage-ink">
               <span>قابل ارائه به بیمه‌های تکمیلی معتبر</span>
               <FileText className="w-4 h-4" />
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-[#344A42] text-[#FCFBF8] rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+          <div className="lg:col-span-5 bg-forest text-surface rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-3 mb-5">
-                <div className="w-10 h-10 rounded-xl bg-[#273932] text-[#DCE4DE] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-forest-hover text-on-dark-muted flex items-center justify-center">
                   <Globe className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-xs font-semibold text-[#DCE4DE] block">مراجعان بین‌المللی</span>
-                  <h2 className="text-lg sm:text-xl font-extrabold text-[#FCFBF8]">
+                  <span className="text-xs font-semibold text-on-dark-muted block">مراجعان بین‌المللی</span>
+                  <h2 className="text-lg sm:text-xl font-extrabold text-surface">
                     پرداخت برای ایرانیان خارج از کشور
                   </h2>
                 </div>
               </div>
 
-              <p className="text-xs sm:text-sm text-[#DCE4DE] leading-relaxed mb-6">
+              <p className="text-xs sm:text-sm text-on-dark-muted leading-relaxed mb-6">
                 برای هم‌وطنان مقیم اروپا، آمریکای شمالی، استرالیا و کشورهای حاشیه خلیج فارس امکان پرداخت مستقیم با هماهنگی بخش پذیرش فراهم است:
               </p>
 
               <div className="space-y-3 mb-6">
-                <div className="bg-[#273932] p-3 rounded-xl flex items-center justify-between text-xs">
+                <div className="bg-forest-hover p-3 rounded-xl flex items-center justify-between text-xs">
                   <span className="font-semibold">پی‌پال (PayPal) و وایز (Wise)</span>
-                  <span className="text-[#DCE4DE] font-mono text-[11px]">EUR / USD / CAD</span>
+                  <span className="text-on-dark-muted font-mono text-xs">EUR / USD / CAD</span>
                 </div>
-                <div className="bg-[#273932] p-3 rounded-xl flex items-center justify-between text-xs">
+                <div className="bg-forest-hover p-3 rounded-xl flex items-center justify-between text-xs">
                   <span className="font-semibold">تتر (USDT)</span>
-                  <span className="text-[#DCE4DE] font-mono text-[11px]">TRC20 / BEP20</span>
+                  <span className="text-on-dark-muted font-mono text-xs">TRC20 / BEP20</span>
                 </div>
-                <div className="bg-[#273932] p-3 rounded-xl flex items-center justify-between text-xs">
+                <div className="bg-forest-hover p-3 rounded-xl flex items-center justify-between text-xs">
                   <span className="font-semibold">کارت به کارت شتابی</span>
-                  <span className="text-[#DCE4DE] font-mono text-[11px]">ریالی</span>
+                  <span className="text-on-dark-muted font-mono text-xs">ریالی</span>
                 </div>
               </div>
             </div>
@@ -383,7 +383,7 @@ export const FeesView: React.FC<FeesViewProps> = ({
             <button
               type="button"
               onClick={onNavigateContact}
-              className="inline-flex items-center justify-center gap-2 bg-[#FCFBF8] hover:bg-[#F4F1EC] text-[#344A42] font-semibold text-xs py-3 px-5 rounded-lg transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 bg-surface hover:bg-canvas text-forest font-semibold text-xs py-3 px-5 rounded-lg transition-colors cursor-pointer"
             >
               <MessageSquare className="w-4 h-4" />
               <span>هماهنگی پرداخت و نوبت آنلاین</span>
@@ -394,10 +394,10 @@ export const FeesView: React.FC<FeesViewProps> = ({
         {/* Clinic & Online Session Environments */}
         <div className="mb-12">
           <div className="mb-5">
-            <span className="text-xs font-semibold text-[#3D5E4E] block mb-1">
+            <span className="text-xs font-semibold text-sage-ink block mb-1">
               محیط استاندارد جلسات
             </span>
-            <h2 className="text-lg sm:text-xl font-extrabold text-[#292D2A]">
+            <h2 className="text-lg sm:text-xl font-extrabold text-ink">
               فضای انتظار حضوری در کلینیک پیوند امن و اتاق جلسات آنلاین
             </h2>
           </div>
@@ -408,14 +408,14 @@ export const FeesView: React.FC<FeesViewProps> = ({
         </div>
 
         {/* Section 3: FAQs on Fees */}
-        <div className="bg-[#FCFBF8] rounded-2xl p-6 sm:p-10 border border-[#E5E0D8]">
+        <div className="bg-surface rounded-2xl p-6 sm:p-10 border border-line">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-[#EDF2EE] text-[#344A42] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-surface-sage text-forest flex items-center justify-center">
               <HelpCircle className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-xs font-semibold text-[#3D5E4E] block">پرسش‌های پرتکرار</span>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-[#292D2A]">
+              <span className="text-xs font-semibold text-sage-ink block">پرسش‌های پرتکرار</span>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-ink">
                 سوالات متداول درباره هزینه و تعرفه جلسات
               </h2>
             </div>
@@ -427,25 +427,25 @@ export const FeesView: React.FC<FeesViewProps> = ({
               return (
                 <div
                   key={index}
-                  className="rounded-xl border border-[#E5E0D8] overflow-hidden"
+                  className="rounded-xl border border-line overflow-hidden"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaqIndex(isOpen ? null : index)}
                     aria-expanded={isOpen}
-                    className="w-full text-right p-5 flex items-center justify-between gap-4 bg-[#F4F1EC] hover:bg-[#ECE7DF] transition-colors cursor-pointer"
+                    className="w-full text-right p-5 flex items-center justify-between gap-4 bg-canvas hover:bg-surface-warm transition-colors cursor-pointer"
                   >
-                    <span className="font-bold text-xs sm:text-sm text-[#292D2A]">
+                    <span className="font-bold text-xs sm:text-sm text-ink">
                       {faq.q}
                     </span>
                     <ChevronDown
-                      className={`w-4 h-4 text-[#344A42] transition-transform shrink-0 ${
+                      className={`w-4 h-4 text-forest transition-transform shrink-0 ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="p-5 bg-[#FCFBF8] text-xs sm:text-sm text-[#555650] leading-[1.9] border-t border-[#E5E0D8]">
+                    <div className="p-5 bg-surface text-xs sm:text-sm text-ink-soft leading-[1.9] border-t border-line">
                       {faq.a}
                     </div>
                   )}

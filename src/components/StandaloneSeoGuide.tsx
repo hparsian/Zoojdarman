@@ -75,25 +75,25 @@ export const StandaloneSeoGuide: React.FC<StandaloneSeoGuideProps> = ({
       aria-label="راهنمای تخصصی و سوالات متداول"
       className={`container-custom ${maxWidthClass} py-12 space-y-8`}
     >
-      <div className="bg-[#FCFBF8] rounded-2xl p-6 sm:p-10 border border-[#E5E0D8]">
-        <span className="text-xs font-semibold text-[#3D5E4E] block mb-2">
+      <div className="bg-surface rounded-2xl p-6 sm:p-10 border border-line">
+        <span className="text-xs font-semibold text-sage-ink block mb-2">
           راهنمای جامع بالینی کلینیک پیوند امن · پروانه نظام ۱۴۱۴۰۸۳
         </span>
 
-        <h2 className="balance-text text-xl sm:text-2xl font-extrabold text-[#292D2A] mb-6 leading-snug">
+        <h2 className="balance-text text-xl sm:text-2xl font-extrabold text-ink mb-6 leading-snug">
           {entry.heading}
         </h2>
 
         <div
-          className="article-rendered-content text-sm sm:text-base text-[#292D2A] leading-[2.05] space-y-5"
+          className="article-rendered-content text-sm sm:text-base text-ink leading-[2.05] space-y-5"
           dangerouslySetInnerHTML={{ __html: sanitizeHtml(entry.bodyHtml) }}
         />
       </div>
 
       {!skipFaqSchema && entry.faqs && entry.faqs.length > 0 && (
-        <div className="bg-[#FCFBF8] rounded-2xl p-6 sm:p-10 border border-[#E5E0D8]">
-          <h2 className="text-lg sm:text-xl font-extrabold text-[#292D2A] mb-5 flex items-center gap-2">
-            <HelpCircle className="w-5 h-5 text-[#344A42]" />
+        <div className="bg-surface rounded-2xl p-6 sm:p-10 border border-line">
+          <h2 className="text-lg sm:text-xl font-extrabold text-ink mb-5 flex items-center gap-2">
+            <HelpCircle className="w-5 h-5 text-forest" />
             <span>پرسش‌های متداول تکمیلی</span>
           </h2>
 
@@ -105,8 +105,8 @@ export const StandaloneSeoGuide: React.FC<StandaloneSeoGuideProps> = ({
                   key={idx}
                   className={`rounded-xl border transition-colors ${
                     isOpen
-                      ? 'bg-[#F4F1EC] border-[#8FAE9B]'
-                      : 'bg-[#FCFBF8] border-[#E5E0D8] hover:border-[#8FAE9B]'
+                      ? 'bg-canvas border-sage'
+                      : 'bg-surface border-line hover:border-sage'
                   }`}
                 >
                   <button
@@ -114,11 +114,11 @@ export const StandaloneSeoGuide: React.FC<StandaloneSeoGuideProps> = ({
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     className="w-full p-4 sm:p-5 text-right flex items-center justify-between gap-4 cursor-pointer"
                   >
-                    <span className="text-xs sm:text-sm font-bold text-[#292D2A] leading-snug">
+                    <span className="text-xs sm:text-sm font-bold text-ink leading-snug">
                       {faq.q}
                     </span>
                     <ChevronDown
-                      className={`w-4 h-4 text-[#344A42] shrink-0 transition-transform ${
+                      className={`w-4 h-4 text-forest shrink-0 transition-transform ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
@@ -126,7 +126,7 @@ export const StandaloneSeoGuide: React.FC<StandaloneSeoGuideProps> = ({
 
                   {isOpen && (
                     <div
-                      className="px-4 pb-5 sm:px-5 sm:pb-5 pt-1 text-xs sm:text-sm text-[#555650] leading-[1.9] border-t border-[#E5E0D8] text-justify"
+                      className="px-4 pb-5 sm:px-5 sm:pb-5 pt-1 text-xs sm:text-sm text-ink-soft leading-[1.9] border-t border-line text-justify"
                       dangerouslySetInnerHTML={{ __html: sanitizeHtml(faq.a) }}
                     />
                   )}

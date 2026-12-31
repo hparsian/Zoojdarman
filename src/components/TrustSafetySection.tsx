@@ -8,22 +8,22 @@ interface TrustSafetySectionProps {
 
 const SAFETY_PILLARS = [
   {
-    icon: <Lock className="w-5 h-5 text-[#344A42]" />,
+    icon: <Lock className="w-5 h-5 text-forest" />,
     title: 'محرمانگی حرفه‌ای مطابق منشور نظام روان‌شناسی',
     desc: 'تمامی گفت‌وگوها و سوابق مراجعان تحت اصول اخلاقی سازمان نظام روان‌شناسی (پروانه ۱۴۱۴۰۸۳) محفوظ می‌ماند و بدون رضایت صریح هیچ اطلاعاتی افشا نمی‌شود (جز در موارد استثنای قانونی و خطر جانی فوری).',
   },
   {
-    icon: <ShieldCheck className="w-5 h-5 text-[#344A42]" />,
+    icon: <ShieldCheck className="w-5 h-5 text-forest" />,
     title: 'عدم ضبط صدا و تصویر در جلسات آنلاین',
     desc: 'جلسات تصویری در بسترهای رمزنگاری‌شده برگزار می‌شوند و هیچ‌گونه ضبط صوتی یا تصویری از فضای امن درمان انجام نمی‌گیرد.',
   },
   {
-    icon: <Scale className="w-5 h-5 text-[#344A42]" />,
+    icon: <Scale className="w-5 h-5 text-forest" />,
     title: 'بی‌طرفی حرفه‌ای و نبود جانب‌داری',
     desc: 'درمانگر قاضی نیست و طرف هیچ‌یک از زوجین را نمی‌گیرد؛ هم‌ترازی حرفه‌ای به گونه‌ای است که هر دو نفر احساس امنیت و انصاف داشته باشند.',
   },
   {
-    icon: <HeartHandshake className="w-5 h-5 text-[#344A42]" />,
+    icon: <HeartHandshake className="w-5 h-5 text-forest" />,
     title: 'شروع بدون فشار و تصمیم‌گیری آگاهانه',
     desc: 'هدف تحمیل یک نسخه از پیش آماده برای ماندن یا جدا شدن نیست؛ بلکه کمک به شما برای دیدن واقعیت رابطه و انتخاب مسیری با کمترین آسیب است.',
   },
@@ -33,17 +33,17 @@ export const TrustSafetySection: React.FC<TrustSafetySectionProps> = ({
   onNavigatePrivacy,
 }) => {
   return (
-    <section id="trust-safety" className="py-16 sm:py-20 bg-[#EDF2EE] border-b border-[#D3E0D7]">
+    <section id="trust-safety" className="py-16 sm:py-20 bg-surface-sage border-b border-line-sage">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-10">
           <div className="lg:col-span-7 space-y-4">
-            <p className="text-xs font-semibold text-[#3D5E4E]">
+            <p className="text-xs font-semibold text-sage-ink">
               امنیت روانی و اخلاق حرفه‌ای
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#292D2A] leading-snug">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-ink leading-snug">
               چرا می‌توانید با آرامش خاطر گفت‌وگو را آغاز کنید؟
             </h2>
-            <p className="text-sm sm:text-base text-[#555650] leading-relaxed max-w-2xl">
+            <p className="text-sm sm:text-base text-ink-soft leading-relaxed max-w-2xl">
               حفاظت از حریم خصوصی، شأن انسانی و مرزهای اخلاقی، شرط اول هر مداخله مؤثر در زوج‌درمانی است.
               تمامی جلسات حضوری و آنلاین در محیطی کاملاً خصوصی، ایزوله و بدون حضور شخص ثالث برگزار می‌شود.
             </p>
@@ -53,7 +53,7 @@ export const TrustSafetySection: React.FC<TrustSafetySectionProps> = ({
                 <button
                   type="button"
                   onClick={onNavigatePrivacy}
-                  className="text-xs sm:text-sm font-semibold text-[#344A42] hover:underline cursor-pointer whitespace-nowrap"
+                  className="text-xs sm:text-sm font-semibold text-forest hover:underline cursor-pointer whitespace-nowrap"
                 >
                   مطالعه منشور حریم خصوصی سایت
                 </button>
@@ -73,15 +73,15 @@ export const TrustSafetySection: React.FC<TrustSafetySectionProps> = ({
           {SAFETY_PILLARS.map((pillar) => (
             <div
               key={pillar.title}
-              className="bg-[#FCFBF8] border border-[#D3E0D7] rounded-xl p-6"
+              className="bg-surface border border-line-sage rounded-xl p-6"
             >
-              <div className="w-10 h-10 rounded-lg bg-[#EDF2EE] flex items-center justify-center mb-4">
+              <div className="w-10 h-10 rounded-lg bg-surface-sage flex items-center justify-center mb-4">
                 {pillar.icon}
               </div>
-              <h3 className="text-sm sm:text-base font-bold text-[#292D2A] mb-2 leading-snug">
+              <h3 className="text-sm sm:text-base font-bold text-ink mb-2 leading-snug">
                 {pillar.title}
               </h3>
-              <p className="text-xs sm:text-sm text-[#555650] leading-relaxed">
+              <p className="text-xs sm:text-sm text-ink-soft leading-relaxed">
                 {pillar.desc}
               </p>
             </div>

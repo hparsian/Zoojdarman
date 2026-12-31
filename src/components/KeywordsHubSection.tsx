@@ -600,33 +600,33 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
   });
 
   return (
-    <section className="py-12 sm:py-16 bg-[#F4F1EC]" id="seo-hub">
+    <section className="py-12 sm:py-16 bg-canvas" id="seo-hub">
       <div className="container-custom">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <p className="text-xs font-semibold text-[#3D5E4E] mb-2">
+          <p className="text-xs font-semibold text-sage-ink mb-2">
             دانشنامه موضوعی و راهنمای بالینی مراجعان
           </p>
 
-          <h1 className="text-2xl sm:text-4xl font-extrabold text-[#292D2A] mb-4 leading-tight">
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-ink mb-4 leading-tight">
             پاسخ بالینی به پرتکرارترین پرسش‌ها و موضوعات{' '}
-            <span className="text-[#344A42]">زوج‌درمانی و روان‌شناسی رابطه</span>
+            <span className="text-forest">زوج‌درمانی و روان‌شناسی رابطه</span>
           </h1>
 
-          <p className="text-sm sm:text-base text-[#555650] leading-relaxed max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-ink-soft leading-relaxed max-w-2xl mx-auto">
             توضیحات تخصصی مهناز خوینی (کارشناس ارشد روان‌شناسی عمومی، پروانه اشتغال ۱۴۱۴۰۸۳) پیرامون موضوعات پرتکرار مراجعان در تهران، شهرستان‌ها و جلسات آنلاین.
           </p>
         </div>
 
         {/* 4 Pillars Topics Box */}
         <div className="max-w-4xl mx-auto mb-8 space-y-4">
-          <div className="bg-[#FCFBF8] p-5 sm:p-7 rounded-2xl border border-[#E5E0D8]">
-            <div className="flex items-center justify-between flex-wrap gap-2 mb-4 pb-3 border-b border-[#E5E0D8]">
-              <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#292D2A]">
-                <TrendingUp className="w-4 h-4 text-[#3D5E4E]" />
+          <div className="bg-surface p-5 sm:p-7 rounded-2xl border border-line">
+            <div className="flex items-center justify-between flex-wrap gap-2 mb-4 pb-3 border-b border-line">
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-ink">
+                <TrendingUp className="w-4 h-4 text-sage-ink" />
                 <span>دسته‌بندی موضوعات و پرسش‌های پرمراجعه:</span>
               </div>
-              <span className="text-[11px] text-[#6B6D67]">برای مشاهده پاسخ روی هر عبارت کلیک کنید</span>
+              <span className="text-xs text-muted">برای مشاهده پاسخ روی هر عبارت کلیک کنید</span>
             </div>
 
             {/* Pillar Grid Tabs */}
@@ -644,21 +644,21 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
                     }}
                     className={`p-3.5 rounded-xl text-right transition-colors cursor-pointer border ${
                       isClusterActive
-                        ? 'bg-[#344A42] text-[#FCFBF8] border-[#344A42]'
-                        : 'bg-[#F4F1EC] text-[#292D2A] border-[#E5E0D8] hover:border-[#8FAE9B]'
+                        ? 'bg-forest text-surface border-forest'
+                        : 'bg-canvas text-ink border-line hover:border-sage'
                     }`}
                   >
                     <div className="flex items-center gap-2 mb-1.5">
                       <div
                         className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${
-                          isClusterActive ? 'bg-[#273932] text-[#DCE4DE]' : 'bg-[#EDF2EE] text-[#344A42]'
+                          isClusterActive ? 'bg-forest-hover text-on-dark-muted' : 'bg-surface-sage text-forest'
                         }`}
                       >
                         <IconComponent className="w-4 h-4" />
                       </div>
                       <span className="text-xs font-bold truncate">{pillar.title}</span>
                     </div>
-                    <span className={`text-[11px] block ${isClusterActive ? 'text-[#DCE4DE]' : 'text-[#555650]'}`}>
+                    <span className={`text-xs block ${isClusterActive ? 'text-on-dark-muted' : 'text-ink-soft'}`}>
                       {pillar.keywords.length} موضوع پرتکرار
                     </span>
                   </button>
@@ -680,11 +680,11 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
                     onClick={() => handlePillClick(keyword)}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer border ${
                       isSelected
-                        ? 'bg-[#344A42] text-[#FCFBF8] border-[#344A42]'
-                        : 'bg-[#F4F1EC] hover:bg-[#ECE7DF] text-[#292D2A] border-[#E5E0D8]'
+                        ? 'bg-forest text-surface border-forest'
+                        : 'bg-canvas hover:bg-surface-warm text-ink border-line'
                     }`}
                   >
-                    <Search className="w-3 h-3 text-[#3D5E4E]" />
+                    <Search className="w-3 h-3 text-sage-ink" />
                     <span>{keyword}</span>
                   </button>
                 );
@@ -702,14 +702,14 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="جستجوی مستقیم موضوع یا پرسش (مثال: مشاوره خیانت، زوج درمانگر مشهد، روان‌شناسی بالینی...)"
               aria-label="جستجوی موضوعات و پرسش‌ها"
-              className="w-full px-5 py-4 pr-12 bg-[#FCFBF8] border border-[#E5E0D8] rounded-xl text-xs sm:text-sm font-medium text-[#292D2A] focus:border-[#344A42] focus:outline-none"
+              className="w-full px-5 py-4 pr-12 bg-surface border border-line rounded-xl text-xs sm:text-sm font-medium text-ink focus:border-forest focus:outline-none"
             />
-            <Search className="w-5 h-5 text-[#6B6D67] absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-5 h-5 text-muted absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             {searchTerm && (
               <button
                 type="button"
                 onClick={() => setSearchTerm('')}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#555650] hover:text-[#292D2A] cursor-pointer"
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-ink-soft hover:text-ink cursor-pointer"
               >
                 پاک کردن
               </button>
@@ -720,10 +720,10 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
         {/* Accordion List */}
         <div className="max-w-4xl mx-auto space-y-3 mb-12">
           {filteredTopics.length === 0 ? (
-            <div className="text-center py-12 bg-[#FCFBF8] rounded-2xl border border-[#E5E0D8]">
-              <HelpCircle className="w-10 h-10 text-[#6B6D67] mx-auto mb-3" />
-              <h2 className="text-base font-bold text-[#292D2A] mb-1">موضوعی با این عبارت یافت نشد</h2>
-              <p className="text-xs text-[#555650] mb-4">
+            <div className="text-center py-12 bg-surface rounded-2xl border border-line">
+              <HelpCircle className="w-10 h-10 text-muted mx-auto mb-3" />
+              <h2 className="text-base font-bold text-ink mb-1">موضوعی با این عبارت یافت نشد</h2>
+              <p className="text-xs text-ink-soft mb-4">
                 می‌توانید عبارت دیگری را جستجو کنید یا همه موضوعات را مشاهده فرمایید.
               </p>
               <button
@@ -732,7 +732,7 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
                   setSearchTerm('');
                   setActiveCluster('all');
                 }}
-                className="text-xs font-semibold text-[#344A42] underline cursor-pointer"
+                className="text-xs font-semibold text-forest underline cursor-pointer"
               >
                 مشاهده همه موضوعات
               </button>
@@ -743,8 +743,8 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
               return (
                 <div
                   key={topic.id}
-                  className={`rounded-xl border transition-colors overflow-hidden bg-[#FCFBF8] ${
-                    isOpen ? 'border-[#344A42]' : 'border-[#E5E0D8] hover:border-[#8FAE9B]'
+                  className={`rounded-xl border transition-colors overflow-hidden bg-surface ${
+                    isOpen ? 'border-forest' : 'border-line hover:border-sage'
                   }`}
                 >
                   <button
@@ -757,17 +757,17 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
                       <span
                         className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
                           isOpen
-                            ? 'bg-[#344A42] text-[#FCFBF8]'
-                            : 'bg-[#EDF2EE] text-[#344A42]'
+                            ? 'bg-forest text-surface'
+                            : 'bg-surface-sage text-forest'
                         }`}
                       >
                         <BookOpen className="w-4 h-4" />
                       </span>
                       <div>
-                        <h3 className="text-sm sm:text-base font-bold text-[#292D2A] leading-snug mb-1">
+                        <h3 className="text-sm sm:text-base font-bold text-ink leading-snug mb-1">
                           {topic.query}
                         </h3>
-                        <span className="text-[11px] font-semibold text-[#3D5E4E]">
+                        <span className="text-xs font-semibold text-sage-ink">
                           {topic.clusterLabel} · {topic.badge}
                         </span>
                       </div>
@@ -775,7 +775,7 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
 
                     <div
                       className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-transform ${
-                        isOpen ? 'rotate-180 bg-[#344A42] text-[#FCFBF8]' : 'bg-[#F4F1EC] text-[#344A42]'
+                        isOpen ? 'rotate-180 bg-forest text-surface' : 'bg-canvas text-forest'
                       }`}
                     >
                       <ChevronDown className="w-4 h-4" />
@@ -783,22 +783,22 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 pb-6 sm:px-6 sm:pb-6 pt-3 border-t border-[#E5E0D8] bg-[#FCFBF8]">
-                      <p className="text-xs sm:text-sm text-[#555650] leading-[1.9] mb-4 text-justify">
+                    <div className="px-5 pb-6 sm:px-6 sm:pb-6 pt-3 border-t border-line bg-surface">
+                      <p className="text-xs sm:text-sm text-ink-soft leading-[1.9] mb-4 text-justify">
                         {topic.answerSummary}
                       </p>
 
-                      <div className="bg-[#F4F1EC] p-5 rounded-xl border border-[#E5E0D8] mb-5">
-                        <span className="block text-xs font-bold text-[#292D2A] mb-2">
+                      <div className="bg-canvas p-5 rounded-xl border border-line mb-5">
+                        <span className="block text-xs font-bold text-ink mb-2">
                           نکات کلیدی مهناز خوینی:
                         </span>
                         <ul className="space-y-2">
                           {topic.keyPoints.map((point, pIdx) => (
                             <li
                               key={pIdx}
-                              className="text-xs text-[#555650] flex items-start gap-2.5 leading-relaxed"
+                              className="text-xs text-ink-soft flex items-start gap-2.5 leading-relaxed"
                             >
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#3D5E4E] mt-0.5 shrink-0" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-sage-ink mt-0.5 shrink-0" />
                               <span>{point}</span>
                             </li>
                           ))}
@@ -814,7 +814,7 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
                                 e.preventDefault();
                                 onSelectArticle(topic.articleSlug!);
                               }}
-                              className="inline-flex items-center gap-1.5 text-[#344A42] font-bold hover:underline cursor-pointer"
+                              className="inline-flex items-center gap-1.5 text-forest font-bold hover:underline cursor-pointer"
                             >
                               <span>مطالعه مقاله کامل تخصصی</span>
                               <ArrowRight className="w-3.5 h-3.5 rotate-180" />
@@ -827,7 +827,7 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
                                 e.preventDefault();
                                 onSelectService(topic.serviceSlug!);
                               }}
-                              className="inline-flex items-center gap-1.5 text-[#3D5E4E] font-semibold hover:underline cursor-pointer"
+                              className="inline-flex items-center gap-1.5 text-sage-ink font-semibold hover:underline cursor-pointer"
                             >
                               <span>مشاهده پروتکل خدمت</span>
                             </a>
@@ -838,9 +838,9 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
                           href="https://wa.me/989199087264?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%87%D9%85%D8%A7%D9%87%D9%86%DA%AF%DB%8C%20%D9%86%D9%88%D8%A8%D8%AA%20%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87%20%D8%A8%D8%A7%20%D8%AE%D8%A7%D9%86%D9%85%20%D8%AE%D9%88%DB%8C%D9%86%DB%8C%20%D9%BE%DB%8C%D8%A7%D9%85%20%D9%85%DB%8C%E2%80%8C%D8%AF%D9%87%D9%85."
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-[#292D2A] bg-[#F4F1EC] border border-[#E5E0D8] hover:border-[#344A42] px-3.5 py-2 rounded-lg font-semibold transition-colors"
+                          className="inline-flex items-center gap-1.5 text-ink bg-canvas border border-line hover:border-forest px-3.5 py-2 rounded-lg font-semibold transition-colors"
                         >
-                          <MessageSquare className="w-3.5 h-3.5 text-[#344A42]" />
+                          <MessageSquare className="w-3.5 h-3.5 text-forest" />
                           <span>هماهنگی نوبت (حضوری / آنلاین)</span>
                         </a>
                       </div>
@@ -853,19 +853,19 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
         </div>
 
         {/* Topical Authority Index */}
-        <div className="bg-[#FCFBF8] rounded-2xl p-6 sm:p-8 border border-[#E5E0D8] mb-10">
-          <div className="flex items-center justify-between flex-wrap gap-2 mb-4 pb-3 border-b border-[#E5E0D8]">
-            <h2 className="text-sm sm:text-base font-extrabold text-[#292D2A]">
+        <div className="bg-surface rounded-2xl p-6 sm:p-8 border border-line mb-10">
+          <div className="flex items-center justify-between flex-wrap gap-2 mb-4 pb-3 border-b border-line">
+            <h2 className="text-sm sm:text-base font-extrabold text-ink">
               فهرست موضوعی دغدغه‌های مراجعان
             </h2>
-            <span className="text-[11px] text-[#6B6D67]">برای فیلتر پاسخ‌ها روی هر عبارت کلیک کنید</span>
+            <span className="text-xs text-muted">برای فیلتر پاسخ‌ها روی هر عبارت کلیک کنید</span>
           </div>
 
           <div className="space-y-4 text-xs">
-            <div className="bg-[#F4F1EC] p-4 rounded-xl border border-[#E5E0D8]">
+            <div className="bg-canvas p-4 rounded-xl border border-line">
               <div className="flex items-center gap-2 mb-2.5">
-                <Compass className="w-4 h-4 text-[#344A42]" />
-                <span className="font-bold text-[#292D2A]">مرکز زوج‌درمان و کلینیک‌ها:</span>
+                <Compass className="w-4 h-4 text-forest" />
+                <span className="font-bold text-ink">مرکز زوج‌درمان و کلینیک‌ها:</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {[
@@ -884,7 +884,7 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
                     key={i}
                     type="button"
                     onClick={() => handlePillClick(kw)}
-                    className="bg-[#FCFBF8] hover:bg-[#EDF2EE] text-[#344A42] border border-[#E5E0D8] px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer"
+                    className="bg-surface hover:bg-surface-sage text-forest border border-line px-2.5 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer"
                   >
                     {kw}
                   </button>
@@ -892,10 +892,10 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
               </div>
             </div>
 
-            <div className="bg-[#F4F1EC] p-4 rounded-xl border border-[#E5E0D8]">
+            <div className="bg-canvas p-4 rounded-xl border border-line">
               <div className="flex items-center gap-2 mb-2.5">
-                <HeartCrack className="w-4 h-4 text-[#9E563E]" />
-                <span className="font-bold text-[#292D2A]">بحران خیانت و ترمیم اعتماد:</span>
+                <HeartCrack className="w-4 h-4 text-terracotta" />
+                <span className="font-bold text-ink">بحران خیانت و ترمیم اعتماد:</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {[
@@ -910,7 +910,7 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
                     key={i}
                     type="button"
                     onClick={() => handlePillClick(kw)}
-                    className="bg-[#FCFBF8] hover:bg-[#F5EBE7] text-[#9E563E] border border-[#E5E0D8] px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer"
+                    className="bg-surface hover:bg-[#F5EBE7] text-terracotta border border-line px-2.5 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer"
                   >
                     {kw}
                   </button>
@@ -918,10 +918,10 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
               </div>
             </div>
 
-            <div className="bg-[#F4F1EC] p-4 rounded-xl border border-[#E5E0D8]">
+            <div className="bg-canvas p-4 rounded-xl border border-line">
               <div className="flex items-center gap-2 mb-2.5">
-                <Brain className="w-4 h-4 text-[#3D5E4E]" />
-                <span className="font-bold text-[#292D2A]">روان‌شناسی بالینی و جلسات آنلاین:</span>
+                <Brain className="w-4 h-4 text-sage-ink" />
+                <span className="font-bold text-ink">روان‌شناسی بالینی و جلسات آنلاین:</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {[
@@ -936,7 +936,7 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
                     key={i}
                     type="button"
                     onClick={() => handlePillClick(kw)}
-                    className="bg-[#FCFBF8] hover:bg-[#EDF2EE] text-[#3D5E4E] border border-[#E5E0D8] px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer"
+                    className="bg-surface hover:bg-surface-sage text-sage-ink border border-line px-2.5 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer"
                   >
                     {kw}
                   </button>
@@ -947,15 +947,15 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
         </div>
 
         {/* Assessment Banner */}
-        <div className="bg-[#344A42] rounded-2xl p-6 sm:p-10 text-[#FCFBF8] flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="bg-forest rounded-2xl p-6 sm:p-10 text-surface flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="max-w-xl text-right">
-            <p className="text-xs font-semibold text-[#DCE4DE] mb-2">
+            <p className="text-xs font-semibold text-on-dark-muted mb-2">
               خودسنجی رایگان و محرمانه در مرورگر
             </p>
             <h3 className="text-xl sm:text-2xl font-extrabold mb-2">
               می‌خواهید وضعیت فعلی رابطه را آرام‌تر بررسی کنید؟
             </h3>
-            <p className="text-xs sm:text-sm text-[#DCE4DE] leading-relaxed">
+            <p className="text-xs sm:text-sm text-on-dark-muted leading-relaxed">
               پرسشنامه‌های خودسنجی رابطه (رضایت زناشویی، الگوهای گفت‌وگو، سبک دلبستگی و زبان عشق) برای شناخت اولیه طراحی شده‌اند.
             </p>
           </div>
@@ -963,7 +963,7 @@ export const KeywordsHubSection: React.FC<KeywordsHubSectionProps> = ({
           <button
             type="button"
             onClick={onScrollToTools}
-            className="w-full md:w-auto px-6 py-3.5 bg-[#FCFBF8] hover:bg-[#F4F1EC] text-[#344A42] rounded-lg font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+            className="w-full md:w-auto px-6 py-3.5 bg-surface hover:bg-canvas text-forest rounded-lg font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 shrink-0 cursor-pointer"
           >
             <Compass className="w-4 h-4" />
             <span>مشاهده ابزارهای خودسنجی رایگان</span>

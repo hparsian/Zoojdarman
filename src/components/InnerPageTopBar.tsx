@@ -22,7 +22,7 @@ export const InnerPageTopBar: React.FC<InnerPageTopBarProps> = ({
       <a href="#main-content" className="skip-link">
         رفتن به محتوای اصلی
       </a>
-      <div className="sticky top-0 z-40 bg-[#F4F1EC]/95 backdrop-blur-md border-b border-[#E5E0D8]">
+      <div className="sticky top-0 z-40 bg-canvas/95 backdrop-blur-md border-b border-line">
         <nav
           aria-label="ناوبری بالای صفحه"
           className={`${maxWidthClass} mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3 sm:gap-4`}
@@ -31,7 +31,7 @@ export const InnerPageTopBar: React.FC<InnerPageTopBarProps> = ({
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-semibold text-[#344A42] hover:text-[#273932] transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-semibold text-forest hover:text-forest-hover transition-colors cursor-pointer whitespace-nowrap"
             >
               <ArrowRight className="w-4 h-4 shrink-0" />
               <span>{backLabel}</span>
@@ -50,7 +50,7 @@ export const InnerPageTopBar: React.FC<InnerPageTopBarProps> = ({
             <BrandMark className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" />
             <div className="flex flex-col items-start text-right">
               <ZoojdarmanWordmark className="text-xs sm:text-sm" />
-              <span className="hidden md:block text-[10.5px] font-medium text-[#555650] leading-tight mt-0.5 tabular-nums">
+              <span className="hidden md:block text-xs font-medium text-ink-soft leading-tight mt-0.5 tabular-nums">
                 مهناز خوینی · نظام روان‌شناسی ۱۴۱۴۰۸۳
               </span>
             </div>
@@ -61,7 +61,7 @@ export const InnerPageTopBar: React.FC<InnerPageTopBarProps> = ({
               <button
                 type="button"
                 onClick={onNavigateTools}
-                className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-[#344A42] hover:bg-[#ECE7DF] transition-colors cursor-pointer whitespace-nowrap"
+                className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-forest hover:bg-surface-warm transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Compass className="w-3.5 h-3.5" />
                 <span>خودسنجی رابطه</span>
@@ -71,7 +71,7 @@ export const InnerPageTopBar: React.FC<InnerPageTopBarProps> = ({
               <button
                 type="button"
                 onClick={onNavigateContact}
-                className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-lg bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-lg bg-forest hover:bg-forest-hover text-surface text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Calendar className="w-3.5 h-3.5" />
                 <span>رزرو جلسه</span>
@@ -79,7 +79,7 @@ export const InnerPageTopBar: React.FC<InnerPageTopBarProps> = ({
             ) : (
               <a
                 href="/contact"
-                className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-lg bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] text-xs font-semibold transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-lg bg-forest hover:bg-forest-hover text-surface text-xs font-semibold transition-colors whitespace-nowrap"
               >
                 <Calendar className="w-3.5 h-3.5" />
                 <span>رزرو جلسه</span>

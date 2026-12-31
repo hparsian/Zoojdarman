@@ -11,12 +11,12 @@ export const SeoTakeawaysCard: React.FC<SeoTakeawaysCardProps> = ({ title, items
   if (!items || items.length === 0) return null;
 
   return (
-    <div className="bg-[#EDF2EE] border border-[#D3E0D7] rounded-2xl p-6 sm:p-8 mb-8">
-      <h2 className="text-base sm:text-lg font-bold text-[#344A42] mb-3 flex items-center gap-2">
-        <Lightbulb className="w-5 h-5 text-[#3D5E4E] shrink-0" />
+    <div className="bg-surface-sage border border-line-sage rounded-2xl p-6 sm:p-8 mb-8">
+      <h2 className="text-base sm:text-lg font-bold text-forest mb-3 flex items-center gap-2">
+        <Lightbulb className="w-5 h-5 text-sage-ink shrink-0" />
         <span>{title}</span>
       </h2>
-      <ul className="flex flex-col gap-2.5 text-xs sm:text-sm text-[#292D2A] leading-relaxed list-disc list-inside">
+      <ul className="flex flex-col gap-2.5 text-xs sm:text-sm text-ink leading-relaxed list-disc list-inside">
         {items.map((item, idx) => (
           <li key={idx}>{item}</li>
         ))}
@@ -33,18 +33,18 @@ export const StructuredTablesSection: React.FC<StructuredTablesSectionProps> = (
   if (!tables || tables.length === 0) return null;
 
   return (
-    <div className="mt-10 pt-8 border-t border-[#E5E0D8] space-y-10">
+    <div className="mt-10 pt-8 border-t border-line space-y-10">
       {tables.map((table, tIdx) => (
         <section key={table.id || `structured-table-${tIdx}`}>
           <h2
             id={table.id || `clinical-table-${tIdx + 1}`}
-            className="flex items-center gap-2 text-[#292D2A]"
+            className="flex items-center gap-2 text-ink"
           >
-            <Table2 className="w-5 h-5 text-[#3D5E4E] shrink-0 inline-block" />
+            <Table2 className="w-5 h-5 text-sage-ink shrink-0 inline-block" />
             <span>{table.title}</span>
           </h2>
           {table.subtitle && (
-            <p className="text-sm text-[#555650] leading-relaxed mb-4">{table.subtitle}</p>
+            <p className="text-sm text-ink-soft leading-relaxed mb-4">{table.subtitle}</p>
           )}
           <div className="article-table-wrap">
             <table>
@@ -61,7 +61,7 @@ export const StructuredTablesSection: React.FC<StructuredTablesSectionProps> = (
                 {table.rows.map((row, rIdx) => (
                   <tr key={rIdx}>
                     {row.map((cell, cIdx) => (
-                      <td key={cIdx} className={cIdx === 0 ? 'font-bold text-[#292D2A]' : ''}>
+                      <td key={cIdx} className={cIdx === 0 ? 'font-bold text-ink' : ''}>
                         {cell}
                       </td>
                     ))}
@@ -96,17 +96,17 @@ export const InteractiveFaqSection: React.FC<InteractiveFaqSectionProps> = ({
   return (
     <section
       aria-label={title}
-      className="bg-[#FCFBF8] rounded-2xl p-6 sm:p-9 border border-[#E5E0D8] mb-10"
+      className="bg-surface rounded-2xl p-6 sm:p-9 border border-line mb-10"
     >
-      <div className="flex items-center justify-between gap-3 mb-6 flex-wrap pb-4 border-b border-[#E5E0D8]">
+      <div className="flex items-center justify-between gap-3 mb-6 flex-wrap pb-4 border-b border-line">
         <h2
           id="faq-section"
-          className="text-lg sm:text-xl font-extrabold text-[#292D2A] flex items-center gap-2 m-0"
+          className="text-lg sm:text-xl font-extrabold text-ink flex items-center gap-2 m-0"
         >
-          <BookOpen className="w-5 h-5 text-[#344A42] shrink-0" />
+          <BookOpen className="w-5 h-5 text-forest shrink-0" />
           <span>{title}</span>
         </h2>
-        <span className="text-xs font-medium text-[#6E6E68]">
+        <span className="text-xs font-medium text-muted">
           {faqs.length} پرسش تخصصی
         </span>
       </div>
@@ -117,7 +117,7 @@ export const InteractiveFaqSection: React.FC<InteractiveFaqSectionProps> = ({
           return (
             <div
               key={idx}
-              className="bg-[#F4F1EC] rounded-xl border border-[#E5E0D8] overflow-hidden transition-colors hover:border-[#8FAE9B]"
+              className="bg-canvas rounded-xl border border-line overflow-hidden transition-colors hover:border-sage"
             >
               <button
                 type="button"
@@ -125,17 +125,17 @@ export const InteractiveFaqSection: React.FC<InteractiveFaqSectionProps> = ({
                 aria-expanded={!isCollapsed}
                 className="w-full text-right p-5 flex items-center justify-between gap-3 cursor-pointer"
               >
-                <h3 className="text-sm sm:text-base font-bold text-[#292D2A] m-0 leading-snug">
+                <h3 className="text-sm sm:text-base font-bold text-ink m-0 leading-snug">
                   {faq.q}
                 </h3>
                 <ChevronDown
-                  className={`w-4 h-4 text-[#344A42] shrink-0 transition-transform duration-200 ${
+                  className={`w-4 h-4 text-forest shrink-0 transition-transform duration-200 ${
                     isCollapsed ? '' : 'rotate-180'
                   }`}
                 />
               </button>
               <div className={`px-5 pb-5 pt-0 ${isCollapsed ? 'hidden' : 'block'}`}>
-                <p className="text-xs sm:text-sm text-[#555650] leading-[1.9] text-justify m-0">
+                <p className="text-xs sm:text-sm text-ink-soft leading-[1.9] text-justify m-0">
                   {faq.a}
                 </p>
               </div>

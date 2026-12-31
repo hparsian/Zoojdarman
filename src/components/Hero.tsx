@@ -55,33 +55,33 @@ export const Hero: React.FC<HeroProps> = ({
   return (
     <section
       id="top"
-      className="relative bg-[#F4F1EC] border-b border-[#E5E0D8] overflow-hidden"
+      className="relative bg-canvas border-b border-line overflow-hidden"
     >
       {/* Architectural calm spatial backdrop behind clinician gallery column on desktop */}
       <div
         aria-hidden="true"
-        className="hidden lg:block absolute inset-y-0 left-0 w-[39%] bg-[#ECE7DF]/55 border-r border-[#E5E0D8]/80 pointer-events-none"
+        className="hidden lg:block absolute inset-y-0 left-0 w-[39%] bg-surface-warm/55 border-r border-line/80 pointer-events-none"
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Right Column (7 cols): Empathetic Copy, Primary Action & Direct Pathways */}
           <div className="lg:col-span-7 text-right flex flex-col justify-center">
-            <p className="text-xs sm:text-sm font-semibold text-[#3D5E4E] mb-4">
+            <p className="text-xs sm:text-sm font-semibold text-sage-ink mb-4">
               کلینیک تخصصی زوج‌درمانی و روان‌شناسی روابط · حضوری تهران و آنلاین
             </p>
 
-            <h1 className="balance-text text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-[#292D2A] leading-[1.3] mb-6 max-w-2xl">
+            <h1 className="balance-text text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-ink leading-[1.3] mb-6 max-w-2xl">
               گاهی مشکل، نبودنِ عشق نیست؛
-              <span className="block text-[#344A42] mt-2">
+              <span className="block text-forest mt-2">
                 ناتوانی در شنیدنِ یکدیگر است.
               </span>
             </h1>
 
-            <p className="text-base sm:text-[17px] text-[#555650] leading-[1.9] max-w-xl mb-8">
+            <p className="text-base sm:text-[17px] text-ink-soft leading-[1.9] max-w-xl mb-8">
               اگر میان بحث‌های تکراری، سکوت طولانی یا تردید پس از آسیب اعتماد مانده‌اید،
               اینجا فضایی امن، بی‌طرف و بدون قضاوت برای شنیده‌شدن هر دو نفر است — با هدایت{' '}
-              <strong className="font-semibold text-[#292D2A]">مهناز خوینی</strong>،
+              <strong className="font-semibold text-ink">مهناز خوینی</strong>،
               زوج‌درمانگر بالینی و درمانگر رویکرد شناختی-رفتاری (CBT / CBCT).
             </p>
 
@@ -96,7 +96,7 @@ export const Hero: React.FC<HeroProps> = ({
                     scrollTo('contact');
                   }
                 }}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-forest hover:bg-forest-hover text-surface text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Calendar className="w-4 h-4 shrink-0" />
                 <span>رزرو جلسه ارزیابی</span>
@@ -105,7 +105,7 @@ export const Hero: React.FC<HeroProps> = ({
               <button
                 type="button"
                 onClick={() => scrollTo('services')}
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg border border-[#CFC7BA] bg-[#FCFBF8] hover:bg-[#ECE7DF] text-[#344A42] text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg border border-line-strong bg-surface hover:bg-surface-warm text-forest text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
               >
                 <span>آشنایی با خدمات تخصصی</span>
                 <ArrowLeft className="w-4 h-4 shrink-0" />
@@ -120,7 +120,7 @@ export const Hero: React.FC<HeroProps> = ({
                     scrollTo('tools');
                   }
                 }}
-                className="inline-flex items-center justify-center gap-2 px-3 py-2 text-xs sm:text-sm font-semibold text-[#3D5E4E] hover:text-[#273932] transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-3 py-2 text-xs sm:text-sm font-semibold text-sage-ink hover:text-forest-hover transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Compass className="w-4 h-4 shrink-0" />
                 <span>خودسنجی آنلاین رابطه</span>
@@ -128,8 +128,8 @@ export const Hero: React.FC<HeroProps> = ({
             </div>
 
             {/* Interactive Concern Pathways (Functional entry points, zero static pills) */}
-            <div className="pt-6 border-t border-[#E5E0D8]">
-              <p className="text-xs font-semibold text-[#555650] mb-3">
+            <div className="pt-6 border-t border-line">
+              <p className="text-xs font-semibold text-ink-soft mb-3">
                 مسیر سریع متناسب با دغدغه فعلی شما:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -144,17 +144,17 @@ export const Hero: React.FC<HeroProps> = ({
                         scrollTo('services');
                       }
                     }}
-                    className="group flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-[#FCFBF8] border border-[#E5E0D8] hover:border-[#344A42] text-right transition-colors cursor-pointer"
+                    className="group flex items-center justify-between gap-3 px-4 py-3 rounded-lg bg-surface border border-line hover:border-forest text-right transition-colors cursor-pointer"
                   >
                     <div className="min-w-0">
-                      <span className="block text-xs sm:text-sm font-bold text-[#292D2A] group-hover:text-[#344A42] transition-colors">
+                      <span className="block text-xs sm:text-sm font-bold text-ink group-hover:text-forest transition-colors">
                         {item.title}
                       </span>
-                      <span className="block text-[11px] text-[#6E6E68] mt-0.5 truncate">
+                      <span className="block text-xs text-muted mt-0.5 truncate">
                         {item.hint}
                       </span>
                     </div>
-                    <ArrowLeft className="w-4 h-4 text-[#8FAE9B] group-hover:text-[#344A42] group-hover:-translate-x-0.5 transition-all shrink-0" />
+                    <ArrowLeft className="w-4 h-4 text-sage-ink group-hover:text-forest group-hover:-translate-x-0.5 transition-all shrink-0" />
                   </button>
                 ))}
               </div>
@@ -167,11 +167,11 @@ export const Hero: React.FC<HeroProps> = ({
               {/* Warm architectural sand backing offset */}
               <div
                 aria-hidden="true"
-                className="hidden sm:block absolute inset-0 rounded-2xl bg-[#D8CBB9]/45 -translate-x-2.5 translate-y-2.5 pointer-events-none"
+                className="hidden sm:block absolute inset-0 rounded-2xl bg-sand/45 -translate-x-2.5 translate-y-2.5 pointer-events-none"
               />
 
-              <div className="relative flex-1 flex flex-col bg-[#FCFBF8] border border-[#E5E0D8] rounded-2xl p-4 sm:p-5">
-                <div className="relative w-full aspect-[4/5] lg:aspect-auto lg:flex-1 lg:min-h-[520px] overflow-hidden rounded-xl bg-[#ECE7DF]">
+              <div className="relative flex-1 flex flex-col bg-surface border border-line rounded-2xl p-4 sm:p-5">
+                <div className="relative w-full aspect-[4/5] lg:aspect-auto lg:flex-1 lg:min-h-[520px] overflow-hidden rounded-xl bg-surface-warm">
                   <img
                     src="/images/mahnaz-khoini-thumb.webp"
                     onError={(e) => {
@@ -190,14 +190,14 @@ export const Hero: React.FC<HeroProps> = ({
                   {/* Measured contrast scrim at bottom edge only */}
                   <div
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-[28%] bg-gradient-to-t from-[#1D2B26]/85 via-[#1D2B26]/35 to-transparent pointer-events-none"
+                    className="absolute inset-x-0 bottom-0 h-[28%] bg-gradient-to-t from-forest-deep/85 via-forest-deep/35 to-transparent pointer-events-none"
                   />
 
-                  <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-right text-[#FCFBF8]">
+                  <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-right text-surface">
                     <p className="text-base sm:text-lg font-extrabold leading-snug">
                       مهناز خوینی
                     </p>
-                    <p className="text-xs sm:text-sm text-[#E5E0D8] mt-0.5">
+                    <p className="text-xs sm:text-sm text-line mt-0.5">
                       کارشناس ارشد روان‌شناسی عمومی · زوج‌درمانگر شناختی-رفتاری (CBCT)
                     </p>
                   </div>
@@ -205,7 +205,7 @@ export const Hero: React.FC<HeroProps> = ({
 
                 {/* Clean hairline credential footer inside gallery frame */}
                 <div className="pt-4 mt-1 flex items-center justify-between gap-3 text-xs">
-                  <div className="flex items-center gap-2 text-[#555650]">
+                  <div className="flex items-center gap-2 text-ink-soft">
                     {/* Two-hearts brand connection signature */}
                     <svg
                       viewBox="0 0 54 30"
@@ -225,7 +225,7 @@ export const Hero: React.FC<HeroProps> = ({
                         />
                       </g>
                     </svg>
-                    <span className="font-semibold text-[#344A42] tabular-nums">
+                    <span className="font-semibold text-forest tabular-nums">
                       پروانه نظام ۱۴۱۴۰۸۳
                     </span>
                   </div>
@@ -239,7 +239,7 @@ export const Hero: React.FC<HeroProps> = ({
                         scrollTo('bio');
                       }
                     }}
-                    className="inline-flex items-center gap-1 font-semibold text-[#3D5E4E] hover:text-[#273932] transition-colors cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center gap-1 font-semibold text-sage-ink hover:text-forest-hover transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <span>سوابق درمانگر</span>
                     <ArrowLeft className="w-3.5 h-3.5" />
@@ -251,56 +251,56 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
 
         {/* Full-Width Unboxed 4-Column Clinical Trust Ledger below Hero Split */}
-        <div className="mt-12 lg:mt-16 pt-8 border-t border-[#E5E0D8] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-right">
+        <div className="mt-12 lg:mt-16 pt-8 border-t border-line grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-right">
           <div className="flex items-start gap-3">
-            <ShieldCheck className="w-4 h-4 text-[#3D5E4E] shrink-0 mt-1" />
+            <ShieldCheck className="w-4 h-4 text-sage-ink shrink-0 mt-1" />
             <div>
-              <p className="text-xs sm:text-sm font-bold text-[#292D2A] tabular-nums">
+              <p className="text-xs sm:text-sm font-bold text-ink tabular-nums">
                 مجوز رسمی نظام روان‌شناسی
               </p>
-              <p className="text-xs text-[#555650] mt-1 leading-relaxed tabular-nums">
+              <p className="text-xs text-ink-soft mt-1 leading-relaxed tabular-nums">
                 شماره پروانه ۱۴۱۴۰۸۳ · مسئول فنی کلینیک پیوند امن
               </p>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
-            <BookOpen className="w-4 h-4 text-[#9E563E] shrink-0 mt-1" />
+            <BookOpen className="w-4 h-4 text-terracotta shrink-0 mt-1" />
             <div>
-              <p className="text-xs sm:text-sm font-bold text-[#292D2A]">
+              <p className="text-xs sm:text-sm font-bold text-ink">
                 رویکرد علمی شناختی-رفتاری (CBCT)
               </p>
-              <p className="text-xs text-[#555650] mt-1 leading-relaxed">
+              <p className="text-xs text-ink-soft mt-1 leading-relaxed">
                 شناسایی خطاهای شناختی، اصلاح الگوهای رفتاری و آموزش گفت‌وگوی سازنده
               </p>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
-            <ShieldCheck className="w-4 h-4 text-[#3D5E4E] shrink-0 mt-1" />
+            <ShieldCheck className="w-4 h-4 text-sage-ink shrink-0 mt-1" />
             <div>
-              <p className="text-xs sm:text-sm font-bold text-[#292D2A]">
+              <p className="text-xs sm:text-sm font-bold text-ink">
                 محرمانگی حرفه‌ای جلسات
               </p>
-              <p className="text-xs text-[#555650] mt-1 leading-relaxed">
+              <p className="text-xs text-ink-soft mt-1 leading-relaxed">
                 رعایت کامل حریم خصوصی و منشور اخلاقی روان‌شناسی
               </p>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
-            <MapPin className="w-4 h-4 text-[#3D5E4E] shrink-0 mt-1" />
+            <MapPin className="w-4 h-4 text-sage-ink shrink-0 mt-1" />
             <div>
-              <p className="text-xs sm:text-sm font-bold text-[#292D2A]">
+              <p className="text-xs sm:text-sm font-bold text-ink">
                 حضوری تهران و آنلاین سراسری
               </p>
-              <p className="text-xs text-[#555650] mt-1 leading-relaxed">
+              <p className="text-xs text-ink-soft mt-1 leading-relaxed">
                 تهران، پونک (منطقه ۲) ·{' '}
                 <a
                   href="https://maps.app.goo.gl/b9dx9xeA69wJJPzd6"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#344A42] font-semibold underline underline-offset-4 hover:text-[#273932]"
+                  className="text-forest font-semibold underline underline-offset-4 hover:text-forest-hover"
                 >
                   نقشه گوگل
                 </a>
