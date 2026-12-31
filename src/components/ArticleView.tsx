@@ -187,7 +187,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
 
       <div className="container-custom max-w-6xl pt-8 sm:pt-12">
         {/* Breadcrumbs */}
-        <nav className="flex items-center gap-2 text-xs text-muted mb-5 flex-wrap">
+        <nav aria-label="مسیر صفحه" className="breadcrumb mb-5">
           <a
             href="/"
             onClick={(e) => {
@@ -199,7 +199,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
           >
             صفحه اصلی
           </a>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <a
             href="/articles"
             onClick={(e) => {
@@ -210,8 +210,8 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
           >
             بانک مقالات
           </a>
-          <span>/</span>
-          <span className="text-forest font-semibold">{article.category}</span>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" className="text-forest font-semibold">{article.category}</span>
         </nav>
 
         <p className="text-xs font-semibold text-sage-ink mb-3">

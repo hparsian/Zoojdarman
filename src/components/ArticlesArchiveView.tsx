@@ -50,7 +50,7 @@ export const ArticlesArchiveView: React.FC<ArticlesArchiveViewProps> = ({
       />
 
       <div className="container-custom max-w-6xl pt-8 sm:pt-12">
-        <nav className="flex items-center gap-2 text-xs text-muted mb-6">
+        <nav aria-label="مسیر صفحه" className="breadcrumb mb-6">
           <a
             href="/"
             onClick={(e) => {
@@ -61,8 +61,8 @@ export const ArticlesArchiveView: React.FC<ArticlesArchiveViewProps> = ({
           >
             صفحه اصلی
           </a>
-          <span>/</span>
-          <span className="text-forest font-semibold">بانک مقالات تخصصی</span>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" className="text-forest font-semibold">بانک مقالات تخصصی</span>
         </nav>
 
         <div className="max-w-2xl mb-10">

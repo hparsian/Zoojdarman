@@ -150,7 +150,7 @@ export const ConsultationForm: React.FC = () => {
                   <div>
                     <label
                       htmlFor="intake-name"
-                      className="block text-xs sm:text-sm font-semibold text-ink mb-2"
+                      className="field-label"
                     >
                       نام یا نام مستعار (اختیاری)
                     </label>
@@ -160,14 +160,14 @@ export const ConsultationForm: React.FC = () => {
                       value={nameOrAlias}
                       onChange={(e) => setNameOrAlias(e.target.value)}
                       placeholder="مثلاً: سارا یا فقط حروف اول"
-                      className="w-full px-4 py-3 rounded-lg bg-surface border border-line-strong focus:border-forest focus:outline-none text-sm text-ink placeholder:text-muted"
+                      className="field-input"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="intake-contact"
-                      className="block text-xs sm:text-sm font-semibold text-ink mb-2"
+                      className="field-label"
                     >
                       شماره تماس یا راه ارتباطی ترجیحی *
                     </label>
@@ -194,7 +194,7 @@ export const ConsultationForm: React.FC = () => {
                         }
                       }}
                       placeholder="0912... یا @telegram یا ایمیل"
-                      className={`w-full px-4 py-3 rounded-lg bg-surface border focus:outline-none text-sm text-ink placeholder:text-muted text-left transition-colors ${
+                      className={`field-input text-left ${
                         contactError
                           ? 'border-danger bg-surface-rose focus:border-danger'
                           : 'border-line-strong focus:border-forest'
@@ -216,7 +216,7 @@ export const ConsultationForm: React.FC = () => {
                 <div>
                   <label
                     htmlFor="intake-topic"
-                    className="block text-xs sm:text-sm font-semibold text-ink mb-2"
+                    className="field-label"
                   >
                     موضوع کلی جلسه (بدون نیاز به شرح جزئیات)
                   </label>
@@ -224,7 +224,7 @@ export const ConsultationForm: React.FC = () => {
                     id="intake-topic"
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
-                    className="w-full px-4 py-3 rounded-lg bg-surface border border-line-strong focus:border-forest focus:outline-none text-sm text-ink"
+                    className="field-input"
                   >
                     <option value="زوج‌درمانی و بهبود گفت‌وگو">زوج‌درمانی شناختی-رفتاری و بهبود گفت‌وگو (CBCT)</option>
                     <option value="مدیریت بحران و ترمیم خیانت">مدیریت بحران و ترمیم خیانت</option>
@@ -237,7 +237,7 @@ export const ConsultationForm: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <span className="block text-xs sm:text-sm font-semibold text-ink mb-2">
+                    <span className="field-label">
                       شیوه برگزاری جلسه
                     </span>
                     <div className="grid grid-cols-2 gap-2.5">
@@ -246,7 +246,8 @@ export const ConsultationForm: React.FC = () => {
                           key={opt}
                           type="button"
                           onClick={() => setFormat(opt)}
-                          className={`py-2.5 px-3 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                          aria-pressed={format === opt}
+                          className={`min-h-11 px-3 rounded-lg text-sm font-semibold border transition-colors cursor-pointer ${
                             format === opt
                               ? 'bg-forest text-surface border-forest'
                               : 'bg-surface text-ink border-line-strong'
@@ -261,7 +262,7 @@ export const ConsultationForm: React.FC = () => {
                   <div>
                     <label
                       htmlFor="intake-time"
-                      className="block text-xs sm:text-sm font-semibold text-ink mb-2"
+                      className="field-label"
                     >
                       بازه زمانی ترجیحی
                     </label>
@@ -269,7 +270,7 @@ export const ConsultationForm: React.FC = () => {
                       id="intake-time"
                       value={timeSlot}
                       onChange={(e) => setTimeSlot(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-lg bg-surface border border-line-strong focus:border-forest focus:outline-none text-sm text-ink"
+                      className="field-input"
                     >
                       <option value="صبح (۹ تا ۱۳)">صبح (۹ تا ۱۳)</option>
                       <option value="عصر (۱۶ تا ۲۱)">عصر (۱۶ تا ۲۱)</option>
@@ -285,7 +286,7 @@ export const ConsultationForm: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 px-6 rounded-lg bg-forest hover:bg-forest-hover text-surface text-sm font-semibold transition-colors cursor-pointer"
+                  className="btn btn-primary btn-lg w-full"
                 >
                   آماده‌سازی درخواست نوبت
                 </button>

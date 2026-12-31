@@ -190,7 +190,7 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
 
       <div className="container-custom max-w-4xl pt-8 sm:pt-12">
         {/* Breadcrumbs (properly routes Home to / and Tools to /tools) */}
-        <nav className="flex items-center gap-2 text-xs text-muted mb-6 flex-wrap">
+        <nav aria-label="مسیر صفحه" className="breadcrumb mb-6">
           <a
             href="/"
             onClick={(e) => {
@@ -202,7 +202,7 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
           >
             صفحه اصلی
           </a>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <a
             href="/tools"
             onClick={(e) => {
@@ -213,8 +213,8 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
           >
             خودسنجی‌های آنلاین رابطه
           </a>
-          <span>/</span>
-          <span className="text-forest font-semibold">{test.title}</span>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" className="text-forest font-semibold">{test.title}</span>
         </nav>
 
         {/* Page Hero Box */}

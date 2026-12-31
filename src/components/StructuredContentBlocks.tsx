@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useId } from 'react';
 import { Lightbulb, BookOpen, Table2, ChevronDown } from 'lucide-react';
 import type { ContentTable, FaqItem } from '../types';
 
@@ -86,6 +86,7 @@ export const InteractiveFaqSection: React.FC<InteractiveFaqSectionProps> = ({
   title = 'سوالات متداول مراجعان',
 }) => {
   const [collapsedIndices, setCollapsedIndices] = useState<Record<number, boolean>>({});
+  const baseId = useId();
 
   if (!faqs || faqs.length === 0) return null;
 
@@ -114,16 +115,20 @@ export const InteractiveFaqSection: React.FC<InteractiveFaqSectionProps> = ({
       <div className="flex flex-col gap-3">
         {faqs.map((faq, idx) => {
           const isCollapsed = Boolean(collapsedIndices[idx]);
+          const btnId = `${baseId}-q-${idx}`;
+          const panelId = `${baseId}-a-${idx}`;
           return (
             <div
               key={idx}
-              className="bg-canvas rounded-xl border border-line overflow-hidden transition-colors hover:border-sage"
+              className="bg-canvas rounded-xl border border-line overflow-hidden transition-colors duration-[var(--dur-fast)] hover:border-line-strong"
             >
               <button
+                id={btnId}
                 type="button"
                 onClick={() => toggleIndex(idx)}
                 aria-expanded={!isCollapsed}
-                className="w-full text-right p-5 flex items-center justify-between gap-3 cursor-pointer"
+                aria-controls={panelId}
+                className="w-full min-h-14 text-right p-5 flex items-center justify-between gap-3 cursor-pointer"
               >
                 <h3 className="text-sm sm:text-base font-bold text-ink m-0 leading-snug">
                   {faq.q}
@@ -134,10 +139,18 @@ export const InteractiveFaqSection: React.FC<InteractiveFaqSectionProps> = ({
                   }`}
                 />
               </button>
-              <div className={`px-5 pb-5 pt-0 ${isCollapsed ? 'hidden' : 'block'}`}>
-                <p className="text-xs sm:text-sm text-ink-soft leading-[1.9] text-justify m-0">
-                  {faq.a}
-                </p>
+              <div
+                id={panelId}
+                role="region"
+                aria-labelledby={btnId}
+                inert={isCollapsed}
+                className={`zd-collapse ${isCollapsed ? '' : 'is-open'}`}
+              >
+                <div className="zd-collapse-inner">
+                  <p className="px-5 pb-5 pt-0 text-sm text-ink-soft leading-[1.9] m-0">
+                    {faq.a}
+                  </p>
+                </div>
               </div>
             </div>
           );

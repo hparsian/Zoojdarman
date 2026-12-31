@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useId } from 'react';
 import { mainFaqsList } from '../data/faqsData';
 import { ChevronDown, ArrowLeft } from 'lucide-react';
 
@@ -13,6 +13,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
 }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const faqsToShow = mainFaqsList.slice(0, limit);
+  const baseId = useId();
 
   return (
     <section id="faq" className="py-16 sm:py-24 bg-canvas border-b border-line">
@@ -31,7 +32,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
             <button
               type="button"
               onClick={onNavigateFaq}
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-forest hover:text-forest-hover border-b border-forest/30 pb-1 self-start sm:self-auto cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-2 min-h-11 text-sm font-semibold text-forest hover:text-forest-hover underline decoration-forest/30 underline-offset-8 hover:decoration-forest self-start sm:self-auto cursor-pointer whitespace-nowrap"
             >
               <span>مشاهده همه پرسش‌ها</span>
               <ArrowLeft className="w-4 h-4" />
@@ -42,16 +43,22 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
         <div className="space-y-3">
           {faqsToShow.map((faq, idx) => {
             const isOpen = openIndex === idx;
+            const btnId = `${baseId}-q-${idx}`;
+            const panelId = `${baseId}-a-${idx}`;
             return (
               <div
                 key={idx}
-                className="bg-surface border border-line rounded-xl overflow-hidden transition-colors"
+                className={`bg-surface border rounded-xl overflow-hidden transition-colors duration-[var(--dur-fast)] ${
+                  isOpen ? 'border-line-strong' : 'border-line hover:border-line-strong'
+                }`}
               >
                 <button
+                  id={btnId}
                   type="button"
                   aria-expanded={isOpen}
+                  aria-controls={panelId}
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full px-5 sm:px-6 py-4 sm:py-5 text-right flex items-center justify-between gap-4 cursor-pointer"
+                  className="w-full min-h-14 px-5 sm:px-6 py-4 sm:py-5 text-right flex items-center justify-between gap-4 cursor-pointer"
                 >
                   <span className="text-sm sm:text-base font-bold text-ink leading-snug">
                     {faq.q}
@@ -62,11 +69,19 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                     }`}
                   />
                 </button>
-                {isOpen && (
-                  <div className="px-5 sm:px-6 pb-5 pt-1 text-xs sm:text-sm text-ink-soft leading-[1.9] border-t border-line/70">
-                    {faq.a}
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={btnId}
+                  inert={!isOpen}
+                  className={`zd-collapse ${isOpen ? 'is-open' : ''}`}
+                >
+                  <div className="zd-collapse-inner">
+                    <div className="px-5 sm:px-6 pb-5 pt-3 text-sm text-ink-soft leading-[1.9] border-t border-line/70">
+                      {faq.a}
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

@@ -110,7 +110,7 @@ export const BestTherapistView: React.FC<BestTherapistViewProps> = ({
       />
 
       <div className="container-custom max-w-5xl pt-8 sm:pt-12">
-        <nav aria-label="مسیر صفحه" className="flex items-center gap-2 text-xs text-muted mb-8">
+        <nav aria-label="مسیر صفحه" className="breadcrumb mb-8">
           <a
             href="/"
             onClick={(e) => {
@@ -121,8 +121,8 @@ export const BestTherapistView: React.FC<BestTherapistViewProps> = ({
           >
             صفحه اصلی
           </a>
-          <span>/</span>
-          <span className="text-forest font-semibold">راهنمای انتخاب زوج‌درمانگر خوب در تهران و آنلاین</span>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" className="text-forest font-semibold">راهنمای انتخاب زوج‌درمانگر خوب در تهران و آنلاین</span>
         </nav>
 
         {/* Hero Section */}

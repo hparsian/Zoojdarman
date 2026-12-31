@@ -43,7 +43,7 @@ export const CitiesHubView: React.FC<CitiesHubViewProps> = ({
       {/* Hero Bar */}
       <div className="bg-surface py-12 lg:py-16 border-b border-line">
         <div className="container-custom max-w-5xl">
-          <nav aria-label="مسیر صفحه" className="flex items-center gap-2 text-xs text-muted mb-4">
+          <nav aria-label="مسیر صفحه" className="breadcrumb mb-4">
             <button
               type="button"
               onClick={onNavigateHome}
@@ -51,8 +51,8 @@ export const CitiesHubView: React.FC<CitiesHubViewProps> = ({
             >
               صفحه اصلی
             </button>
-            <span>/</span>
-            <span className="text-forest font-semibold">مراکز و شهرهای ایران</span>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" className="text-forest font-semibold">مراکز و شهرهای ایران</span>
           </nav>
 
           <p className="text-xs font-semibold text-sage-ink mb-2">

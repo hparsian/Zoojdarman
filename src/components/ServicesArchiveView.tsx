@@ -34,7 +34,7 @@ export const ServicesArchiveView: React.FC<ServicesArchiveViewProps> = ({
       />
 
       <div className="container-custom max-w-4xl pt-8 sm:pt-12">
-        <nav className="flex items-center gap-2 text-xs text-muted mb-6">
+        <nav aria-label="مسیر صفحه" className="breadcrumb mb-6">
           <a
             href="/"
             onClick={(e) => {
@@ -45,8 +45,8 @@ export const ServicesArchiveView: React.FC<ServicesArchiveViewProps> = ({
           >
             صفحه اصلی
           </a>
-          <span>/</span>
-          <span className="text-forest font-semibold">خدمات تخصصی</span>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" className="text-forest font-semibold">خدمات تخصصی</span>
         </nav>
 
         <div className="max-w-2xl mb-8">

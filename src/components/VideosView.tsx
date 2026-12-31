@@ -33,7 +33,7 @@ export const VideosView: React.FC<VideosViewProps> = ({
 
       <div className="bg-surface py-12 border-b border-line">
         <div className="container-custom max-w-5xl">
-          <nav aria-label="مسیر صفحه" className="flex items-center gap-2 text-xs text-muted mb-4">
+          <nav aria-label="مسیر صفحه" className="breadcrumb mb-4">
             <button
               type="button"
               onClick={onNavigateHome}
@@ -41,8 +41,8 @@ export const VideosView: React.FC<VideosViewProps> = ({
             >
               صفحه اصلی
             </button>
-            <span>/</span>
-            <span className="text-forest font-semibold">ویدیوها و آموزش تصویری</span>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" className="text-forest font-semibold">ویدیوها و آموزش تصویری</span>
           </nav>
 
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">

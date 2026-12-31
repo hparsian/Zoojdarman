@@ -60,7 +60,7 @@ export const FloatingActions: React.FC<FloatingActionsProps> = ({ onNavigateCont
 
       {/* Compact Mobile Bottom Action Bar (appears after scrolling past fold, hides when typing) */}
       {showMobileBar && !isInputFocused && (
-        <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-surface/95 backdrop-blur-md border-t border-line px-4 py-2 flex items-center gap-2.5">
+        <div className="sm:hidden fixed bottom-0 inset-x-0 z-[var(--z-floating)] bg-surface/95 backdrop-blur-md border-t border-line px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex items-center gap-2.5 shadow-[var(--shadow-calm-md)] animate-[zd-fade-up_var(--dur-base)_var(--ease-calm)]">
           <a
             href={CLINIC_PROFILE.bookingUrl}
             target="_blank"

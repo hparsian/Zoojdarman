@@ -39,17 +39,51 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const drawerRef = useRef<HTMLDivElement | null>(null);
+  const [scrolled, setScrolled] = useState(false);
 
+  // Subtle elevation once the page scrolls (no layout change → no CLS)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Drawer: focus first control, trap Tab, close on Escape, lock page scroll, restore focus
   useEffect(() => {
     if (!mobileMenuOpen) return;
+    const trigger = menuButtonRef.current;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     closeButtonRef.current?.focus();
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMobileMenuOpen(false);
+        return;
+      }
+      if (e.key !== 'Tab' || !drawerRef.current) return;
+      const focusables = drawerRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+      trigger?.focus();
+    };
   }, [mobileMenuOpen]);
 
   const handleAction = (e: React.MouseEvent, callback?: () => void, fallbackSection?: string) => {
@@ -64,13 +98,11 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <nav aria-label="پرش به محتوا" className="skip-nav">
-        <a href="#main-content" className="skip-link">
-          رفتن به محتوای اصلی
-        </a>
-      </nav>
-
-      <header className="sticky top-0 z-50 bg-canvas/95 backdrop-blur-md border-b border-line">
+      <header
+        className={`sticky top-0 z-[var(--z-header)] bg-canvas/95 backdrop-blur-md border-b transition-shadow duration-[var(--dur-base)] ${
+          scrolled ? 'border-line shadow-[var(--shadow-calm-sm)]' : 'border-line'
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-6 sm:gap-8">
           {/* Zone 1: Brand Icon, Zoojdarman Wordmark, Therapist Name & License */}
           <a
@@ -111,7 +143,7 @@ export const Header: React.FC<HeaderProps> = ({
                   href={item.href}
                   aria-current={isActive ? 'page' : undefined}
                   onClick={(e) => handleAction(e, item.cb, item.fallback)}
-                  className={`relative whitespace-nowrap shrink-0 py-2 transition-colors border-b-2 ${
+                  className={`relative whitespace-nowrap shrink-0 py-2 transition-colors duration-[var(--dur-fast)] border-b-2 rounded-xs ${
                     isActive
                       ? 'text-forest font-bold border-forest'
                       : 'border-transparent hover:text-forest hover:border-sage'
@@ -136,11 +168,13 @@ export const Header: React.FC<HeaderProps> = ({
             </a>
 
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
-              aria-label="باز کردن منوی ناوبری"
-              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-line-strong bg-surface text-forest cursor-pointer"
+              aria-controls="mobile-nav-drawer"
+              aria-label={mobileMenuOpen ? 'بستن منوی ناوبری' : 'باز کردن منوی ناوبری'}
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-line-strong bg-surface text-forest hover:border-forest transition-colors cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -154,11 +188,13 @@ export const Header: React.FC<HeaderProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label="منوی ناوبری موبایل"
-          className="fixed inset-0 z-50 lg:hidden bg-ink/40 backdrop-blur-xs flex justify-end"
+          id="mobile-nav-drawer"
+          className="fixed inset-0 z-[var(--z-drawer)] lg:hidden bg-ink/40 backdrop-blur-xs flex justify-end animate-[zd-fade-in_var(--dur-fast)_var(--ease-standard)]"
           onClick={() => setMobileMenuOpen(false)}
         >
           <div
-            className="w-full max-w-xs h-full bg-surface border-r border-line p-6 overflow-y-auto flex flex-col justify-between"
+            ref={drawerRef}
+            className="w-full max-w-[20rem] h-full bg-surface border-r border-line shadow-[var(--shadow-calm-lg)] p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain flex flex-col justify-between animate-[zd-drawer-in_var(--dur-base)_var(--ease-calm)]"
             onClick={(e) => e.stopPropagation()}
           >
             <div>
@@ -177,7 +213,7 @@ export const Header: React.FC<HeaderProps> = ({
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="بستن منو"
-                  className="w-9 h-9 rounded-lg border border-line flex items-center justify-center text-ink-soft cursor-pointer"
+                  className="w-11 h-11 rounded-lg border border-line flex items-center justify-center text-ink-soft hover:text-forest hover:border-forest transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -187,70 +223,70 @@ export const Header: React.FC<HeaderProps> = ({
                 <a
                   href="/services"
                   onClick={(e) => handleAction(e, onNavigateServices, 'services')}
-                  className="px-3 py-2.5 rounded-lg hover:bg-canvas transition-colors"
+                  className="px-3 min-h-11 flex items-center rounded-lg hover:bg-canvas hover:text-forest transition-colors"
                 >
                   خدمات تخصصی زوج‌درمانی
                 </a>
                 <a
                   href="/tools"
                   onClick={(e) => handleAction(e, onNavigateTools, 'tools')}
-                  className="px-3 py-2.5 rounded-lg hover:bg-canvas transition-colors"
+                  className="px-3 min-h-11 flex items-center rounded-lg hover:bg-canvas hover:text-forest transition-colors"
                 >
                   خودسنجی و تست آنلاین
                 </a>
                 <a
                   href="/articles"
                   onClick={(e) => handleAction(e, onNavigateArticles, 'articles')}
-                  className="px-3 py-2.5 rounded-lg hover:bg-canvas transition-colors"
+                  className="px-3 min-h-11 flex items-center rounded-lg hover:bg-canvas hover:text-forest transition-colors"
                 >
                   دانشنامه و مقالات علمی
                 </a>
                 <a
                   href="/about"
                   onClick={(e) => handleAction(e, onNavigateAbout, 'bio')}
-                  className="px-3 py-2.5 rounded-lg hover:bg-canvas transition-colors"
+                  className="px-3 min-h-11 flex items-center rounded-lg hover:bg-canvas hover:text-forest transition-colors"
                 >
                   درباره مهناز خوینی
                 </a>
                 <a
                   href="/process"
                   onClick={(e) => handleAction(e, onNavigateProcess, 'process')}
-                  className="px-3 py-2.5 rounded-lg hover:bg-canvas transition-colors"
+                  className="px-3 min-h-11 flex items-center rounded-lg hover:bg-canvas hover:text-forest transition-colors"
                 >
                   مسیر جلسات CBCT
                 </a>
                 <a
                   href="/fees"
                   onClick={(e) => handleAction(e, onNavigateFees, 'faq')}
-                  className="px-3 py-2.5 rounded-lg hover:bg-canvas transition-colors"
+                  className="px-3 min-h-11 flex items-center rounded-lg hover:bg-canvas hover:text-forest transition-colors"
                 >
                   تعرفه و بیمه تکمیلی
                 </a>
                 <a
                   href="/faq"
                   onClick={(e) => handleAction(e, onNavigateFaq, 'faq')}
-                  className="px-3 py-2.5 rounded-lg hover:bg-canvas transition-colors"
+                  className="px-3 min-h-11 flex items-center rounded-lg hover:bg-canvas hover:text-forest transition-colors"
                 >
                   پرسش‌های متداول
                 </a>
                 <a
                   href="/videos"
                   onClick={(e) => handleAction(e, onNavigateVideos, 'videos')}
-                  className="px-3 py-2.5 rounded-lg hover:bg-canvas transition-colors"
+                  className="px-3 min-h-11 flex items-center rounded-lg hover:bg-canvas hover:text-forest transition-colors"
                 >
                   ویدیوهای آموزشی
                 </a>
                 <a
                   href="/cities"
                   onClick={(e) => handleAction(e, onNavigateCities, 'regions')}
-                  className="px-3 py-2.5 rounded-lg hover:bg-canvas transition-colors"
+                  className="px-3 min-h-11 flex items-center rounded-lg hover:bg-canvas hover:text-forest transition-colors"
                 >
                   مراکز شهرهای ایران
                 </a>
                 <a
                   href="/countries"
                   onClick={(e) => handleAction(e, onNavigateCountries, 'regions')}
-                  className="px-3 py-2.5 rounded-lg hover:bg-canvas transition-colors"
+                  className="px-3 min-h-11 flex items-center rounded-lg hover:bg-canvas hover:text-forest transition-colors"
                 >
                   ایرانیان خارج از کشور
                 </a>

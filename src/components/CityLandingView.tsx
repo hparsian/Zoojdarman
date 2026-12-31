@@ -76,11 +76,11 @@ export const CityLandingView: React.FC<CityLandingViewProps> = ({
       {/* Hero Banner */}
       <div className="bg-surface py-12 lg:py-16 border-b border-line">
         <div className="container-custom max-w-5xl">
-          <nav aria-label="مسیر صفحه" className="flex flex-wrap items-center gap-2 text-xs text-muted mb-6">
+          <nav aria-label="مسیر صفحه" className="breadcrumb mb-6">
             <button type="button" onClick={onNavigateHome} className="hover:text-forest cursor-pointer">
               صفحه اصلی
             </button>
-            <span>/</span>
+            <span aria-hidden="true">/</span>
             <button
               type="button"
               onClick={() => onSelectCity('hub')}
@@ -88,8 +88,8 @@ export const CityLandingView: React.FC<CityLandingViewProps> = ({
             >
               مراکز و شهرهای ایران
             </button>
-            <span>/</span>
-            <span className="text-forest font-semibold">زوج‌درمانی در {cityData.cityName}</span>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" className="text-forest font-semibold">زوج‌درمانی در {cityData.cityName}</span>
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
