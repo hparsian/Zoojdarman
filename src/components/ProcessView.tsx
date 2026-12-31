@@ -3,6 +3,7 @@ import { ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { InnerPageTopBar } from './InnerPageTopBar';
 import { StandaloneSeoGuide } from './StandaloneSeoGuide';
 import { ClinicSpaceFigure } from './ClinicSpaceFigure';
+import { CLINIC_PROFILE } from '../data/clinicProfile';
 
 interface ProcessViewProps {
   onBack: () => void;
@@ -188,13 +189,15 @@ export const ProcessView: React.FC<ProcessViewProps> = ({
             پیش از تعیین وقت، می‌توانید با ابزارهای خودسنجی رایگان نگاه روشن‌تری به وضعیت رابطه پیدا کنید یا برای هماهنگی جلسه اول اقدام نمایید.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={onNavigateContact}
-              className="px-6 py-3 bg-surface text-forest rounded-lg font-semibold text-xs hover:bg-canvas transition-colors cursor-pointer"
+            <a
+              href={CLINIC_PROFILE.bookingUrl}
+              target="_blank"
+              rel="noopener"
+              className="btn btn-on-dark"
             >
-              هماهنگی جلسه اول (پذیرش)
-            </button>
+              رزرو جلسه اول
+              <span className="sr-only">(در سایت پیوند امن)</span>
+            </a>
             <button
               type="button"
               onClick={onNavigateTools}

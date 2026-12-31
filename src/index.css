@@ -494,9 +494,20 @@ footer a:focus-visible, footer button:focus-visible {
 
 /* Article & Service Editorial Prose Styling */
 .article-rendered-content {
-  font-size: 1.03rem;
-  line-height: 2.05;
+  font-size: var(--fs-md);
+  line-height: var(--lh-prose);
   color: var(--text-primary);
+  max-width: var(--measure);
+  margin-inline: auto;
+  overflow-wrap: anywhere; /* long Latin URLs/DOIs never force horizontal scroll */
+}
+
+.article-rendered-content :is(h2, h3, h4)[id] {
+  scroll-margin-top: 6rem;
+}
+
+.article-rendered-content img {
+  border-radius: var(--radius-md);
 }
 
 .article-rendered-content h2 {
@@ -535,11 +546,7 @@ footer a:focus-visible, footer button:focus-visible {
   text-align: right;
 }
 
-@media (min-width: 768px) {
-  .article-rendered-content p {
-    text-align: justify;
-  }
-}
+/* Persian prose reads better ragged than justified (no kashida → no rivers) */
 
 .article-rendered-content ul,
 .article-rendered-content ol {

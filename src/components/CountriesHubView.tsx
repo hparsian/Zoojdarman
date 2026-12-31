@@ -97,7 +97,7 @@ export const CountriesHubView: React.FC<CountriesHubViewProps> = ({
                 e.preventDefault();
                 onSelectCountry(country.slug);
               }}
-              className="bg-surface rounded-2xl p-6 border border-line hover:border-forest transition-colors flex flex-col justify-between cursor-pointer group"
+              className="bg-surface rounded-2xl p-6 border border-line hover:border-forest card-interactive flex flex-col justify-between cursor-pointer group"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">

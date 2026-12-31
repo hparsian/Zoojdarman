@@ -5,6 +5,7 @@ import { StandaloneSeoGuide } from './StandaloneSeoGuide';
 import { InnerPageTopBar } from './InnerPageTopBar';
 import { ClinicSpaceFigure } from './ClinicSpaceFigure';
 import { ChevronLeft } from 'lucide-react';
+import { CLINIC_PROFILE } from '../data/clinicProfile';
 
 interface ServicesArchiveViewProps {
   onBack: () => void;
@@ -93,13 +94,15 @@ export const ServicesArchiveView: React.FC<ServicesArchiveViewProps> = ({
                   <span>جزئیات کامل پروتکل</span>
                   <ChevronLeft className="w-4 h-4" />
                 </a>
-                <button
-                  type="button"
-                  onClick={onNavigateContact}
-                  className="px-5 py-2.5 bg-canvas hover:bg-surface-warm text-forest border border-line-strong rounded-lg font-semibold text-xs transition-colors text-center cursor-pointer"
+                <a
+                  href={CLINIC_PROFILE.bookingUrl}
+                  target="_blank"
+                  rel="noopener"
+                  className="btn btn-secondary"
                 >
-                  درخواست نوبت
-                </button>
+                  رزرو نوبت
+                  <span className="sr-only">(در سایت پیوند امن)</span>
+                </a>
               </div>
             </div>
           ))}

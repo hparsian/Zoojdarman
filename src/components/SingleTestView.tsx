@@ -19,6 +19,7 @@ import {
   ChevronLeft,
   AlertCircle,
 } from 'lucide-react';
+import { CLINIC_PROFILE } from '../data/clinicProfile';
 
 interface SingleTestViewProps {
   testSlug: string;
@@ -448,13 +449,15 @@ export const SingleTestView: React.FC<SingleTestViewProps> = ({
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-                <button
-                  type="button"
-                  onClick={onNavigateContact}
-                  className="flex-1 min-w-[220px] py-3.5 px-6 bg-forest hover:bg-forest-hover text-surface rounded-lg font-semibold text-xs sm:text-sm transition-colors cursor-pointer"
-                >
+                <a
+              href={CLINIC_PROFILE.bookingUrl}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center justify-center gap-2 flex-1 min-w-[220px] min-h-11 py-2 px-6 bg-forest hover:bg-forest-hover text-surface rounded-lg font-semibold text-xs sm:text-sm transition-colors"
+            >
                   رزرو جلسه گفت‌وگو و ارزیابی بالینی
-                </button>
+                <span className="sr-only">(در سایت پیوند امن)</span>
+            </a>
 
                 <button
                   type="button"

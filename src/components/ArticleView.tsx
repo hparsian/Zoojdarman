@@ -24,6 +24,7 @@ import { ParentClinicBridge } from './ParentClinicBridge';
 import { parentTopicForArticle } from '../utils/parentClinicLinks';
 import { getArticleSocialMeta } from '../utils/socialShareSeo';
 import { sanitizeHtml } from '../utils/sanitizeHtml';
+import { BookingActions } from './BookingActions';
 
 interface ArticleViewProps {
   slug: string;
@@ -215,11 +216,11 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
           <span aria-current="page" className="text-forest font-semibold">{article.category}</span>
         </nav>
 
-        <p className="text-xs font-semibold text-sage-ink mb-3">
+        <p className="eyebrow mb-3">
           {article.category}
         </p>
 
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink leading-[1.35] mb-6 max-w-4xl">
+        <h1 className="text-[length:var(--fs-3xl)] font-extrabold text-ink leading-[1.35] mb-6 max-w-4xl">
           {article.h1 || article.title}
         </h1>
 
@@ -263,7 +264,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
               />
             </div>
 
-            <article className="bg-surface rounded-2xl p-6 sm:p-11 border border-line mb-10">
+            <article className="bg-surface rounded-2xl px-5 py-7 sm:p-11 border border-line mb-10">
               <div ref={contentRef} onClick={handleContentClick} className="article-rendered-content">
                 <div dangerouslySetInnerHTML={{ __html: sanitizeHtml(article.bodyHtml) }} />
                 <StructuredTablesSection tables={article.structuredTables} />
@@ -280,26 +281,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
                 در یک جلسه ارزیابی با مهناز خوینی، چرخه فعلی رابطه با بی‌طرفی بررسی شده و مسیر
                 مناسب گفت‌وگو یا بازسازی اعتماد مشخص می‌شود.
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-3">
-                {onNavigateContact && (
-                  <button
-                    type="button"
-                    onClick={onNavigateContact}
-                    className="inline-flex items-center gap-2 bg-forest hover:bg-forest-hover text-surface text-xs sm:text-sm font-semibold px-7 py-3 rounded-lg transition-colors cursor-pointer"
-                  >
-                    <span>هماهنگی جلسه مشاوره</span>
-                  </button>
-                )}
-                <a
-                  href="https://wa.me/989199087264"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-forest bg-surface hover:bg-canvas text-forest text-xs sm:text-sm font-semibold px-6 py-3 rounded-lg transition-colors"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                  <span>پذیرش واتساپ</span>
-                </a>
-              </div>
+              <BookingActions onNavigateContact={onNavigateContact} className="flex flex-col items-center [&>div]:justify-center" />
             </div>
 
             <ParentClinicBridge topic={parentTopicForArticle(article.slug, article.category)} />

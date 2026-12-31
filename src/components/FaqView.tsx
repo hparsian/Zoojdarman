@@ -119,26 +119,31 @@ export const FaqView: React.FC<FaqViewProps> = ({
         <div className="space-y-3 mb-12">
           {filteredFaqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
+            const btnId = `faqv-q-${idx}`;
+            const panelId = `faqv-a-${idx}`;
             return (
               <div
                 key={idx}
-                className={`rounded-xl border transition-colors ${
+                className={`rounded-xl border overflow-hidden transition-colors duration-[var(--dur-fast)] ${
                   isOpen
                     ? 'bg-surface border-forest'
-                    : 'bg-surface border-line hover:border-sage'
+                    : 'bg-surface border-line hover:border-line-strong'
                 }`}
               >
                 <button
+                  id={btnId}
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="w-full p-5 sm:p-6 text-right flex items-center justify-between gap-4 cursor-pointer"
+                  aria-controls={panelId}
+                  className="w-full min-h-14 p-5 sm:p-6 text-right flex items-center justify-between gap-4 cursor-pointer"
                 >
-                  <span className="text-xs sm:text-base font-bold text-ink leading-snug">
+                  <span className="text-sm sm:text-base font-bold text-ink leading-snug">
                     {faq.q}
                   </span>
                   <div
-                    className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-transform ${
+                    aria-hidden="true"
+                    className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-[transform,background-color] duration-[var(--dur-base)] ${
                       isOpen ? 'rotate-180 bg-forest text-surface' : 'bg-canvas text-forest'
                     }`}
                   >
@@ -146,11 +151,13 @@ export const FaqView: React.FC<FaqViewProps> = ({
                   </div>
                 </button>
 
-                {isOpen && (
-                  <div className="px-5 pb-6 sm:px-6 sm:pb-6 pt-3 text-xs sm:text-sm text-ink-soft leading-[1.9] border-t border-line text-justify">
-                    {faq.a}
+                <div id={panelId} role="region" aria-labelledby={btnId} inert={!isOpen} className={`zd-collapse ${isOpen ? 'is-open' : ''}`}>
+                  <div className="zd-collapse-inner">
+                    <div className="px-5 pb-6 sm:px-6 sm:pb-6 pt-3 text-sm text-ink-soft leading-[1.9] border-t border-line">
+                      {faq.a}
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

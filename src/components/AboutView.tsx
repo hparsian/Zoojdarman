@@ -13,6 +13,7 @@ import { SeoCertificationSummaryCard } from './SeoCertificationSummaryCard';
 import { StandaloneSeoGuide } from './StandaloneSeoGuide';
 import { ClinicGallery } from './ClinicGallery';
 import { PARENT_CLINIC_LINKS } from '../utils/parentClinicLinks';
+import { CLINIC_PROFILE } from '../data/clinicProfile';
 
 interface AboutViewProps {
   onBack: () => void;
@@ -94,14 +95,16 @@ export const AboutView: React.FC<AboutViewProps> = ({
               </p>
 
               <div className="flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={onNavigateContact}
-                  className="inline-flex items-center gap-2 bg-forest hover:bg-forest-hover text-surface text-xs font-semibold px-5 py-3 rounded-lg transition-colors cursor-pointer"
-                >
+                <a
+              href={CLINIC_PROFILE.bookingUrl}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-2 bg-forest hover:bg-forest-hover text-surface text-xs font-semibold px-5 min-h-11 py-2 rounded-lg transition-colors"
+            >
                   <Calendar className="w-4 h-4" />
-                  <span>هماهنگی و رزرو جلسه</span>
-                </button>
+                  <span>رزرو نوبت</span>
+                <span className="sr-only">(در سایت پیوند امن)</span>
+            </a>
                 <button
                   type="button"
                   onClick={onNavigateTools}
@@ -229,13 +232,15 @@ export const AboutView: React.FC<AboutViewProps> = ({
           </div>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
-            <button
-              type="button"
-              onClick={onNavigateContact}
-              className="w-full sm:w-auto px-6 py-3 bg-forest hover:bg-forest-hover text-surface rounded-lg font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap"
+            <a
+              href={CLINIC_PROFILE.bookingUrl}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 min-h-11 py-2 bg-forest hover:bg-forest-hover text-surface rounded-lg font-semibold text-xs transition-colors whitespace-nowrap"
             >
-              اطلاعات تماس و رزرو جلسه
-            </button>
+              رزرو نوبت
+            <span className="sr-only">(در سایت پیوند امن)</span>
+            </a>
             <a
               href="https://maps.app.goo.gl/b9dx9xeA69wJJPzd6"
               target="_blank"

@@ -16,6 +16,7 @@ import { InnerPageTopBar } from './InnerPageTopBar';
 import { SeoCertificationSummaryCard } from './SeoCertificationSummaryCard';
 import { StandaloneSeoGuide } from './StandaloneSeoGuide';
 import { ClinicSpaceFigure } from './ClinicSpaceFigure';
+import { CLINIC_PROFILE } from '../data/clinicProfile';
 
 interface BestTherapistViewProps {
   onBack: () => void;
@@ -165,14 +166,16 @@ export const BestTherapistView: React.FC<BestTherapistViewProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={onNavigateContact}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-forest hover:bg-forest-hover text-surface font-semibold text-xs sm:text-sm px-6 py-3.5 rounded-lg transition-colors cursor-pointer"
+            <a
+              href={CLINIC_PROFILE.bookingUrl}
+              target="_blank"
+              rel="noopener"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-forest hover:bg-forest-hover text-surface font-semibold text-xs sm:text-sm px-6 min-h-11 py-2 rounded-lg transition-colors"
             >
               <MessageSquare className="w-4 h-4" />
-              <span>هماهنگی جلسه حضوری یا آنلاین (۰۹۱۹۹۰۸۷۲۶۴)</span>
-            </button>
+              <span>رزرو نوبت حضوری یا آنلاین</span>
+            <span className="sr-only">(در سایت پیوند امن)</span>
+            </a>
 
             <button
               type="button"
@@ -383,13 +386,15 @@ export const BestTherapistView: React.FC<BestTherapistViewProps> = ({
               <p className="text-xs text-on-dark-muted">
                 امکان هماهنگی زمان متناسب با منطقه زمانی شما
               </p>
-              <button
-                type="button"
-                onClick={onNavigateContact}
-                className="w-full py-3 bg-surface hover:bg-canvas text-forest text-xs font-semibold rounded-lg transition-colors cursor-pointer"
-              >
-                درخواست وقت جلسه آنلاین
-              </button>
+              <a
+              href={CLINIC_PROFILE.bookingUrl}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center justify-center gap-2 w-full min-h-11 py-2 bg-surface hover:bg-canvas text-forest text-xs font-semibold rounded-lg transition-colors"
+            >
+                رزرو نوبت آنلاین
+              <span className="sr-only">(در سایت پیوند امن)</span>
+            </a>
             </div>
           </div>
         </div>
@@ -453,13 +458,15 @@ export const BestTherapistView: React.FC<BestTherapistViewProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
-            <button
-              type="button"
-              onClick={onNavigateContact}
-              className="w-full sm:w-auto px-6 py-3 bg-forest hover:bg-forest-hover text-surface font-semibold text-xs rounded-lg transition-colors cursor-pointer"
+            <a
+              href={CLINIC_PROFILE.bookingUrl}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 min-h-11 py-2 bg-forest hover:bg-forest-hover text-surface font-semibold text-xs rounded-lg transition-colors"
             >
-              درخواست رزرو نوبت
-            </button>
+              رزرو نوبت
+            <span className="sr-only">(در سایت پیوند امن)</span>
+            </a>
             <button
               type="button"
               onClick={onNavigateTools}

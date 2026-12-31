@@ -19,6 +19,7 @@ import {
   ArrowLeft,
   CreditCard,
 } from 'lucide-react';
+import { BookingActions } from './BookingActions';
 
 interface CountryLandingViewProps {
   countrySlug: string;
@@ -129,23 +130,7 @@ export const CountryLandingView: React.FC<CountryLandingViewProps> = ({
                 <h2 className="text-base font-extrabold">رزرو آنلاین جلسه مشاوره</h2>
               </div>
 
-              <button
-                type="button"
-                onClick={onNavigateContact}
-                className="w-full py-3 bg-surface hover:bg-canvas text-forest rounded-lg font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
-              >
-                <MessageSquare className="w-4 h-4" />
-                <span>هماهنگی نوبت و ساعت محلی</span>
-              </button>
-
-              <a
-                href="tel:09199087264"
-                className="w-full py-3 bg-forest-hover hover:bg-forest-deep text-surface rounded-lg font-semibold text-xs flex items-center justify-center gap-2 transition-colors border border-sage/25"
-                dir="ltr"
-              >
-                <Phone className="w-4 h-4" />
-                <span>+98 919 908 7264</span>
-              </a>
+              <BookingActions tone="dark" stackOnMobile={false} onNavigateContact={onNavigateContact} className="[&_a]:w-full [&_button]:w-full" />
 
               <p className="text-xs text-on-dark-muted leading-relaxed">
                 برگزاری جلسات تصویری امن بدون ضبط روی Google Meet یا WhatsApp با تایید وقت قبلی

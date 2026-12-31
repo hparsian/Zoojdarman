@@ -18,6 +18,7 @@ import {
   Brain,
   Layers
 } from 'lucide-react';
+import { CLINIC_PROFILE } from '../data/clinicProfile';
 
 type LoveTrait = 'words' | 'quality_time' | 'gifts' | 'acts' | 'touch';
 
@@ -1020,14 +1021,16 @@ export const InteractiveToolsSuite: React.FC<InteractiveToolsSuiteProps> = ({
               {/* Privacy-First Actions */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                 {onNavigateContact ? (
-                  <button
-                    type="button"
-                    onClick={onNavigateContact}
-                    className="py-3.5 px-5 bg-forest hover:bg-forest-hover text-surface rounded-lg font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
-                  >
+                  <a
+              href={CLINIC_PROFILE.bookingUrl}
+              target="_blank"
+              rel="noopener"
+              className="min-h-11 py-2 px-5 bg-forest hover:bg-forest-hover text-surface rounded-lg font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors"
+            >
                     <MessageSquare className="w-4 h-4" />
-                    <span>هماهنگی جلسه ارزیابی بالینی</span>
-                  </button>
+                    <span>رزرو جلسه ارزیابی</span>
+                  <span className="sr-only">(در سایت پیوند امن)</span>
+            </a>
                 ) : (
                   <a
                     href="https://wa.me/989199087264?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%87%D9%85%D8%A7%D9%87%D9%86%DA%AF%DB%8C%20%D9%86%D9%88%D8%A8%D8%AA%20%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87%20%D8%B2%D9%88%D8%AC%E2%80%8C%D8%AF%D8%B1%D9%85%D8%A7%D9%86%DB%8C%20%D9%BE%DB%8C%D8%A7%D9%85%20%D9%85%DB%8C%E2%80%8C%D8%AF%D9%87%D9%85."
