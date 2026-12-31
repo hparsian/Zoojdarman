@@ -105,6 +105,15 @@ try {
   const { mainFaqsList } = await vite.ssrLoadModule('/src/data/faqsData.ts');
   const { getParentLinksForTopic, parentTopicForArticle } =
     await vite.ssrLoadModule('/src/utils/parentClinicLinks.ts');
+  const { CLINIC_PROFILE } = await vite.ssrLoadModule('/src/data/clinicProfile.ts');
+
+  // راه‌های مستقیم رزرو (تلفن، واتساپ، فرم) در HTML پیش‌رندر هم باشد تا بدون JS هم دیده شود.
+  const BOOKING_CTA_ROUTES = new Set(['home', 'service', 'article', 'city', 'country', 'contact', 'about', 'fees', 'bestTherapist']);
+  function renderBookingCtaHtml(route) {
+    if (!BOOKING_CTA_ROUTES.has(route.type)) return '';
+    const c = CLINIC_PROFILE;
+    return `<section aria-label="رزرو نوبت"><h2>رزرو نوبت مشاوره</h2><p>جلسات حضوری در ${escapeHtml(c.addressShort)} و آنلاین. پاسخ‌گویی پذیرش: ${escapeHtml(c.hoursSummary)}.</p><ul><li><a href="tel:${escapeHtml(c.phoneLandlineTel)}">تماس با پذیرش: ${escapeHtml(c.phoneLandlineDisplay)}</a></li><li><a href="${escapeHtml(c.whatsappBase)}">واتساپ پذیرش: ${escapeHtml(c.phoneMobileDisplay)}</a></li><li><a href="/contact">فرم درخواست نوبت</a></li><li><a href="${escapeHtml(c.googleMapsUrl)}">مسیر کلینیک روی نقشه</a></li></ul></section>`;
+  }
 
   // زوج‌درمان آموزشی است؛ بلوک رزرو پیوند امن باید در HTML پیش‌رندر هم باشد.
   function renderParentBridgeHtml(route) {
@@ -279,7 +288,7 @@ try {
       mainHtml += renderFaqsHtml(faqs);
     }
 
-    return `<div style="direction:rtl;text-align:right;max-width:960px;margin:0 auto;padding:24px;font-family:Vazirmatn,sans-serif"><header>${navLinks}</header>${bcHtml}<main>${mainHtml}${renderParentBridgeHtml(route)}</main></div>`;
+    return `<div style="direction:rtl;text-align:right;max-width:960px;margin:0 auto;padding:24px;font-family:Vazirmatn,sans-serif"><header>${navLinks}</header>${bcHtml}<main>${mainHtml}${renderBookingCtaHtml(route)}${renderParentBridgeHtml(route)}</main></div>`;
   }
 
   function faqsForRoute(route) {

@@ -31,7 +31,7 @@ const ENAMAD_URL =
   'https://trustseal.enamad.ir/?id=643054&Code=nx981iXskBJv092Gl1DLZ7th8oSh1hI2';
 const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/b9dx9xeA69wJJPzd6';
 
-const HOME_TITLE = 'مرکز تخصصی زوج درمان | خودسنجی زوجین و مشاوره آنلاین | مهناز خوینی (نظام ۱۴۱۴۰۸۳)';
+const HOME_TITLE = 'زوج درمان | مشاوره زوج درمانی در تهران و آنلاین | مهناز خوینی';
 const HOME_DESCRIPTION =
   'زوج درمانگر خوب در تهران (حضوری) و مشاوره آنلاین زوج درمانی در کرج، مشهد، اصفهان و خارج کشور با مهناز خوینی. درمان خیانت، طلاق عاطفی، خودسنجی رایگان رابطه و پاسخ مستقل دو شریک با تمرکز بر ایمنی.';
 
@@ -414,15 +414,32 @@ function serviceSchema(slug: string, url: string): Record<string, unknown>[] {
       inLanguage: 'fa-IR',
       category: service.category || 'خدمات تخصصی زوج‌درمانی',
       serviceType: 'زوج‌درمانی، مشاوره خانواده و روانشناسی بالینی',
-      provider: {
-        '@type': 'MedicalBusiness',
-        '@id': `${SITE_URL}/#clinic`,
-        name: 'مرکز تخصصی زوج درمان مهناز خوینی',
-        telephone: '+989199087264',
-        parentOrganization: { '@id': PARENT_CLINIC_ID },
-      },
-      areaServed: ['تهران', 'کرج', 'اصفهان', 'کرمان', 'شیراز', 'مشهد', 'سراسر ایران', 'خارج از کشور'],
+      provider: [{ '@id': THERAPIST_ID }, { '@id': PARENT_CLINIC_ID }],
+      areaServed: [
+        { '@type': 'City', name: 'تهران' },
+        { '@type': 'Country', name: 'ایران' },
+      ],
       availableLanguage: 'fa-IR',
+      availableChannel: {
+        '@type': 'ServiceChannel',
+        name: 'رزرو نوبت تلفنی، واتساپ و فرم درخواست',
+        serviceUrl: absoluteUrl('/contact'),
+        servicePhone: [
+          { '@type': 'ContactPoint', telephone: '+982144600980', contactType: 'appointments', availableLanguage: 'fa' },
+          { '@type': 'ContactPoint', telephone: '+989199087264', contactType: 'appointments', availableLanguage: 'fa' },
+        ],
+        serviceLocation: {
+          '@type': 'Place',
+          name: 'کلینیک تخصصی روان‌شناسی پیوند امن',
+          hasMap: GOOGLE_MAPS_URL,
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: 'پونک، بلوار عدل شمالی، کوچه کربلایی',
+            addressLocality: 'تهران',
+            addressCountry: 'IR',
+          },
+        },
+      },
       ...(service.relatedArticleSlugs && service.relatedArticleSlugs.length > 0
         ? {
             isRelatedTo: service.relatedArticleSlugs.map((aSlug) => absoluteUrl(`/articles/${aSlug}`)),
@@ -684,7 +701,7 @@ function clinicEntityNode(): Record<string, unknown> {
     hasCredential: [
       {
         '@type': 'EducationalOccupationalCredential',
-        credentialCategory: 'پروانه اشتغال تخصصی روانشناسی بالینی و زوج‌درمانی',
+        credentialCategory: 'پروانه اشتغال تخصصی سازمان نظام روان‌شناسی و مشاوره',
         identifier: '1414083',
         url: PCOIRAN_MEMBER_URL,
         validThrough: '2028-04-20',
@@ -922,13 +939,13 @@ export function seoForRoute(route: RouteState): SeoPage {
           { name: 'خدمات تخصصی', path: '/services' },
           { name: service.h1 || service.title },
         ],
-        jsonLd: serviceSchema(service.slug, absoluteUrl(path)),
+        jsonLd: [...serviceSchema(service.slug, absoluteUrl(path)), therapistEntityNode(), parentClinicNode()],
       };
     }
 
     case 'services':
       return {
-        title: 'راهنمای آموزشی موضوعات زوج‌درمانی، خیانت و روابط عاطفی | مهناز خوینی',
+        title: 'خدمات زوج درمانی، مشاوره خیانت، طلاق و قبل از ازدواج | مهناز خوینی',
         description:
           'راهنمای آموزشی ۶ موضوع زوج‌درمانی، خیانت، طلاق، پیش از ازدواج، الگوهای رابطه و مشاوره آنلاین؛ رزرو جلسه در کلینیک پیوند امن.',
         path: '/services',
@@ -995,7 +1012,7 @@ export function seoForRoute(route: RouteState): SeoPage {
       return {
         title: 'درباره مهناز خوینی | زوج درمانگر بالینی (نظام ۱۴۱۴۰۸۳)',
         description:
-          'مهناز خوینی، کارشناس ارشد روان‌شناسی بالینی (پروانه ۱۴۱۴۰۸۳)، مسئول فنی کلینیک پیوند امن و زوج‌درمانگر رویکرد شناختی-رفتاری (CBCT)؛ رزرو مشاوره حضوری تهران و آنلاین.',
+          'مهناز خوینی، کارشناس ارشد روان‌شناسی عمومی (پروانه ۱۴۱۴۰۸۳)، مسئول فنی کلینیک پیوند امن و زوج‌درمانگر رویکرد شناختی-رفتاری (CBCT)؛ رزرو مشاوره حضوری تهران و آنلاین.',
         path: '/about',
         webPageType: 'ProfilePage',
         mainEntity: therapistEntityNode(),
@@ -1023,7 +1040,7 @@ export function seoForRoute(route: RouteState): SeoPage {
 
     case 'contact':
       return {
-        title: 'تماس با مرکز آموزشی زوج‌درمان و راهنمای رزرو در پیوند امن | مهناز خوینی',
+        title: 'رزرو نوبت زوج درمانی و تماس | مهناز خوینی',
         description:
           'رزرو وقت حضوری در تهران و مشاوره آنلاین سراسر جهان؛ آدرس کلینیک پیوند امن، ساعات کاری، تماس مستقیم و هماهنگی نوبت.',
         path: '/contact',

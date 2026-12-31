@@ -19,6 +19,7 @@ import {
   BookOpen,
   AlertCircle,
   ExternalLink,
+  Phone,
 } from 'lucide-react';
 import { SocialShareButtons } from './SocialShareButtons';
 import { getServiceSocialMeta } from '../utils/socialShareSeo';
@@ -27,6 +28,7 @@ import { ParentClinicBridge } from './ParentClinicBridge';
 import { ClinicSpaceFigure, ClinicSpaceKey } from './ClinicSpaceFigure';
 import { ClinicalTrustFooter } from './ClinicalTrustFooter';
 import { sanitizeHtml } from '../utils/sanitizeHtml';
+import { CLINIC_PROFILE } from '../data/clinicProfile';
 
 const SERVICE_SPACE_MAP: Record<string, ClinicSpaceKey> = {
   'couples-therapy': 'tehran-sunlit-mustard-room',
@@ -214,6 +216,47 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
             <span className="text-xs font-semibold text-[#292D2A]">پروتکل علمی CBCT و گاتمن</span>
           </div>
         </div>
+
+        <section
+          aria-label="رزرو نوبت"
+          className="bg-[#EDF2EE] border border-[#D3E0D7] rounded-2xl p-5 sm:p-6 mb-6 flex flex-col lg:flex-row lg:items-center gap-4 justify-between"
+        >
+          <div>
+            <h2 className="text-base sm:text-lg font-extrabold text-[#292D2A] mb-1">
+              رزرو نوبت {service.h1?.split('؛')[0] || 'مشاوره'}
+            </h2>
+            <p className="text-xs sm:text-sm text-[#555650] leading-relaxed">
+              حضوری در {CLINIC_PROFILE.addressShort} یا آنلاین · پاسخ‌گویی پذیرش: {CLINIC_PROFILE.hoursSummary}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 tabular-nums">
+            <a
+              href={`tel:${CLINIC_PROFILE.phoneLandlineTel}`}
+              className="inline-flex items-center gap-2 bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] text-xs sm:text-sm font-semibold px-5 py-3 rounded-lg transition-colors"
+            >
+              <Phone className="w-4 h-4" />
+              <span>تماس: {CLINIC_PROFILE.phoneLandlineDisplay}</span>
+            </a>
+            <a
+              href={CLINIC_PROFILE.whatsappBase}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 border border-[#344A42] bg-[#FCFBF8] hover:bg-[#F4F1EC] text-[#344A42] text-xs sm:text-sm font-semibold px-5 py-3 rounded-lg transition-colors"
+            >
+              <MessageSquare className="w-4 h-4" />
+              <span>واتساپ پذیرش: {CLINIC_PROFILE.phoneMobileDisplay}</span>
+            </a>
+            {onNavigateContact && (
+              <button
+                type="button"
+                onClick={onNavigateContact}
+                className="inline-flex items-center gap-2 text-[#344A42] underline underline-offset-4 text-xs sm:text-sm font-semibold px-3 py-3 cursor-pointer"
+              >
+                فرم درخواست نوبت
+              </button>
+            )}
+          </div>
+        </section>
 
         <div className="mb-8">
           <SocialShareButtons meta={socialMeta} />
