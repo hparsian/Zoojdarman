@@ -213,7 +213,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
             بانک مقالات
           </a>
           <span aria-hidden="true">/</span>
-          <span aria-current="page" className="text-forest font-semibold">{article.category}</span>
+          <span aria-current="page" className="text-forest font-semibold line-clamp-1">{article.title.split('|')[0].trim()}</span>
         </nav>
 
         <p className="eyebrow mb-3">

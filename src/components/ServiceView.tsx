@@ -181,7 +181,7 @@ export const ServiceView: React.FC<ServiceViewProps> = ({
             خدمات تخصصی
           </a>
           <span aria-hidden="true">/</span>
-          <span aria-current="page" className="text-forest font-semibold">{service.title}</span>
+          <span aria-current="page" className="text-forest font-semibold">{(service.h1?.split('؛')[0] || service.title.split('|')[0]).trim()}</span>
         </nav>
 
         <p className="eyebrow mb-3">

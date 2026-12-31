@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { articlesMeta } from '../data/articlesMeta';
 import { Search, ArrowLeft } from 'lucide-react';
+import { toFaDigits } from '../utils/faDigits';
 
 interface ArticlesSectionProps {
   onSelectArticle: (slug: string) => void;
@@ -62,7 +63,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
               onClick={onNavigateArticles}
               className="inline-flex items-center gap-2 min-h-11 text-sm font-semibold text-forest hover:text-forest-hover underline decoration-forest/30 underline-offset-8 hover:decoration-forest self-start md:self-auto cursor-pointer whitespace-nowrap"
             >
-              <span>آرشیو کامل ({articlesMeta.length} مقاله)</span>
+              <span>آرشیو کامل ({toFaDigits(articlesMeta.length)} مقاله)</span>
               <ArrowLeft className="w-4 h-4" />
             </button>
           )}

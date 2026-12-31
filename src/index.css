@@ -559,31 +559,24 @@ footer a:focus-visible, footer button:focus-visible {
 }
 
 .article-rendered-content a {
-  display: inline;
-  color: var(--brand-forest);
-  background: rgba(143, 174, 155, 0.16);
-  padding: 0.05rem 0.3rem;
-  margin: 0 0.1rem;
-  border-radius: 4px;
-  text-decoration: none;
-  font-weight: 700;
-  border-bottom: 1.5px solid rgba(52, 74, 66, 0.45);
-  transition: background-color 0.2s var(--ease-calm), border-color 0.2s var(--ease-calm);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+  color: var(--color-forest);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-sage) 70%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.35em;
+  transition: text-decoration-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
 }
 
 .article-rendered-content a:hover {
-  background: rgba(143, 174, 155, 0.30);
-  border-bottom-color: var(--brand-forest);
+  color: var(--color-forest-hover);
+  text-decoration-color: var(--color-forest);
 }
 
 .article-rendered-content a[href^="#"] {
-  background: transparent;
-  border-bottom: 1px dashed rgba(85, 86, 80, 0.4);
-  font-weight: 600;
-  padding: 0;
-  margin: 0;
+  text-decoration-style: dashed;
+  text-decoration-color: color-mix(in srgb, var(--color-ink-soft) 45%, transparent);
+  font-weight: var(--fw-semibold);
 }
 
 .article-rendered-content .callout {

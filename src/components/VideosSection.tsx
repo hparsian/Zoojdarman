@@ -6,6 +6,7 @@ import {
   type VideoItem,
 } from '../data/videosData';
 import { Play, ArrowLeft, ExternalLink, X } from 'lucide-react';
+import { toFaDigits } from '../utils/faDigits';
 
 interface VideosSectionProps {
   onNavigateContact?: () => void;
@@ -54,6 +55,8 @@ const ThumbnailWithFallback: React.FC<{
     <img
       src={src}
       alt={alt}
+      width={1280}
+      height={720}
       loading="lazy"
       decoding="async"
       referrerPolicy="no-referrer"
@@ -116,7 +119,7 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
               onClick={onNavigateVideos}
               className="inline-flex items-center gap-2 min-h-11 text-sm font-semibold text-forest hover:text-forest-hover underline decoration-forest/30 underline-offset-8 hover:decoration-forest self-start md:self-auto cursor-pointer whitespace-nowrap shrink-0"
             >
-              <span>مشاهده همه ویدیوها ({VIDEOS_DATA.length})</span>
+              <span>مشاهده همه ویدیوها ({toFaDigits(VIDEOS_DATA.length)})</span>
               <ArrowLeft className="w-4 h-4" />
             </button>
           )}
@@ -134,6 +137,8 @@ export const VideosSection: React.FC<VideosSectionProps> = ({
                 <img
                   src={YOUTUBE_CHANNEL_META.avatar}
                   alt={YOUTUBE_CHANNEL_META.name}
+                  width={96}
+                  height={96}
                   loading="lazy"
                   decoding="async"
                   referrerPolicy="no-referrer"

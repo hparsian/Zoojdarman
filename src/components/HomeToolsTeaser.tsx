@@ -1,6 +1,7 @@
 import React from 'react';
 import { TESTS_META } from '../data/testsMeta';
 import { ArrowLeft, Compass } from 'lucide-react';
+import { toFaDigits } from '../utils/faDigits';
 
 interface HomeToolsTeaserProps {
   onNavigateTools: () => void;
@@ -53,7 +54,7 @@ export const HomeToolsTeaser: React.FC<HomeToolsTeaserProps> = ({
                 <div className="flex items-center justify-between gap-2 text-xs font-medium text-muted mb-3 tabular-nums">
                   <span>{test.clinicalFocus}</span>
                   <span>
-                    {test.questionsCount} پرسش · {test.timeEstimate}
+                    {toFaDigits(test.questionsCount)} پرسش · {test.timeEstimate}
                   </span>
                 </div>
 

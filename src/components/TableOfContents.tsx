@@ -10,6 +10,7 @@ import {
   Sparkles,
   HeartHandshake,
 } from 'lucide-react';
+import { toFaDigits } from '../utils/faDigits';
 
 export interface TocHeading {
   id: string;
@@ -147,7 +148,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
               {headingTitle}
             </h3>
             <span className="text-xs text-muted block mt-0.5">
-              {headings.length} سرفصل
+              {toFaDigits(headings.length)} سرفصل
             </span>
           </div>
         </div>
@@ -166,20 +167,20 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
       {/* Reading progress bar */}
       <div className="w-full bg-surface-warm h-1.5 rounded-full mt-3 overflow-hidden">
         <div
-          className="bg-forest h-full rounded-full transition-all duration-150"
-          style={{ width: `${progressPercent}%` }}
+          className="bg-forest h-full rounded-full origin-right transition-transform duration-150"
+          style={{ transform: `scaleX(${progressPercent / 100})` }}
         />
       </div>
       <div className="flex items-center justify-between text-xs text-muted mt-1 mb-2">
         <span>پیشرفت مطالعه</span>
-        <span className="font-semibold text-forest">{progressPercent}%</span>
+        <span className="font-semibold text-forest tabular-nums">{toFaDigits(progressPercent)}٪</span>
       </div>
 
       {isOpen && (
         <div className="mt-3">
           <nav
             aria-label="سرفصل‌های مقاله"
-            className="max-h-[300px] lg:max-h-[420px] overflow-y-auto pl-1.5 pr-0.5 space-y-1 text-right"
+            className="max-h-[300px] lg:max-h-[min(420px,calc(100vh-16rem))] overflow-y-auto overscroll-contain pl-1.5 pr-0.5 pb-2 space-y-1 text-right [mask-image:linear-gradient(to_bottom,#000_calc(100%-1.5rem),transparent)]"
           >
             {headings.map((item, idx) => {
               const isActive = activeId === item.id;

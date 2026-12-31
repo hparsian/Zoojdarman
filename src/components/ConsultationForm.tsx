@@ -89,11 +89,11 @@ export const ConsultationForm: React.FC = () => {
                 <div className="space-y-1">
                   <span className="font-bold text-ink block">تماس مستقیم کلینیک</span>
                   <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs sm:text-sm" dir="ltr">
-                    <a href="tel:02144600980" className="text-forest font-semibold hover:underline">
-                      021-44600980
+                    <a href="tel:+982144600980" className="text-forest font-semibold hover:underline tabular-nums">
+                      ۰۲۱-۴۴۶۰۰۹۸۰
                     </a>
-                    <a href="tel:09199087264" className="text-forest font-semibold hover:underline">
-                      0919-908-7264
+                    <a href="tel:+989199087264" className="text-forest font-semibold hover:underline tabular-nums">
+                      ۰۹۱۹ ۹۰۸ ۷۲۶۴
                     </a>
                   </div>
                 </div>

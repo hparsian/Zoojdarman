@@ -92,7 +92,7 @@ export const Footer: React.FC<FooterProps> = ({
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-sage shrink-0" />
-                <span dir="ltr">021-44600980 · 0919-908-7264</span>
+                <span dir="ltr" className="tabular-nums">{CLINIC_PROFILE.receptionPhoneDisplay} · {CLINIC_PROFILE.phoneMobileDisplay}</span>
               </div>
               <p className="text-xs text-sand pt-1 leading-relaxed">
                 زوج‌درمان، زیرمجموعه آموزشی{' '}

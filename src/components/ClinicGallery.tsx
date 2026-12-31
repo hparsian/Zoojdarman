@@ -275,6 +275,7 @@ export const ClinicGallery: React.FC = () => {
                   key={activeItem.key}
                   src={CLINIC_SPACES[activeItem.key].src}
                   alt={CLINIC_SPACES[activeItem.key].alt}
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   onError={() => markFailed(activeItem.key)}
                   className="max-h-[68vh] sm:max-h-[72vh] w-auto max-w-full object-contain rounded-xl shadow-2xl"
@@ -319,6 +320,8 @@ export const ClinicGallery: React.FC = () => {
                     <img
                       src={thumbMeta.src}
                       alt={thumbMeta.title}
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"
                     />
