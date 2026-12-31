@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Calendar, Menu, X } from 'lucide-react';
 import { BrandMark, ZoojdarmanWordmark } from './BrandMark';
 import { BookingActions } from './BookingActions';
 import { CLINIC_PROFILE } from '../data/clinicProfile';
@@ -99,11 +99,11 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <>
       <header
-        className={`sticky top-0 z-[var(--z-header)] bg-canvas/95 backdrop-blur-md border-b transition-shadow duration-[var(--dur-base)] ${
-          scrolled ? 'border-line shadow-[var(--shadow-calm-sm)]' : 'border-line'
+        className={`sticky top-0 z-[var(--z-header)] bg-forest-deep text-on-dark border-b transition-shadow duration-[var(--dur-base)] ${
+          scrolled ? 'border-on-dark/10 shadow-[var(--shadow-calm-md)]' : 'border-on-dark/10'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[4.5rem] flex items-center justify-between gap-2 sm:gap-8">
           {/* Zone 1: Brand Icon, Zoojdarman Wordmark, Therapist Name & License */}
           <a
             href="/"
@@ -117,8 +117,8 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <BrandMark className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 transition-transform duration-300 group-hover:scale-105" />
             <div className="flex flex-col items-start text-right min-w-0">
-              <ZoojdarmanWordmark className="text-base sm:text-[17px]" />
-              <span className="text-[11px] min-[360px]:text-xs font-medium text-ink-soft leading-tight mt-0.5 whitespace-nowrap max-w-full truncate">
+              <ZoojdarmanWordmark variant="dark" className="text-base sm:text-lg" />
+              <span className="text-[11px] min-[360px]:text-xs font-medium text-on-dark-muted leading-tight mt-0.5 whitespace-nowrap max-w-full truncate">
                 مهناز خوینی · نظام روان‌شناسی ۱۴۱۴۰۸۳
               </span>
             </div>
@@ -127,7 +127,7 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Zone 2: Primary Desktop Navigation (5 concise items) */}
           <nav
             aria-label="ناوبری اصلی"
-            className="hidden lg:flex items-center gap-7 text-sm font-medium text-ink"
+            className="hidden lg:flex items-center gap-7 text-sm font-medium text-on-dark-muted"
           >
             {[
               { key: 'services', href: '/services', label: 'خدمات تخصصی', cb: onNavigateServices, fallback: 'services' },
@@ -145,8 +145,8 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={(e) => handleAction(e, item.cb, item.fallback)}
                   className={`relative whitespace-nowrap shrink-0 py-2 transition-colors duration-[var(--dur-fast)] border-b-2 rounded-xs ${
                     isActive
-                      ? 'text-forest font-bold border-forest'
-                      : 'border-transparent hover:text-forest hover:border-sage'
+                      ? 'text-on-dark font-bold border-clay'
+                      : 'border-transparent hover:text-on-dark hover:border-clay/60'
                   }`}
                 >
                   {item.label}
@@ -161,8 +161,9 @@ export const Header: React.FC<HeaderProps> = ({
               href={CLINIC_PROFILE.bookingUrl}
               target="_blank"
               rel="noopener"
-              className="hidden sm:inline-flex items-center justify-center min-h-11 px-5 rounded-lg bg-forest hover:bg-forest-hover text-surface text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex items-center justify-center gap-2 min-h-11 px-6 rounded-full bg-clay hover:bg-clay-hover text-forest-deep text-sm font-extrabold transition-colors whitespace-nowrap shrink-0"
             >
+              <Calendar className="w-4 h-4 shrink-0" aria-hidden="true" />
               رزرو نوبت
               <span className="sr-only">(در سایت پیوند امن)</span>
             </a>
@@ -174,7 +175,7 @@ export const Header: React.FC<HeaderProps> = ({
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={mobileMenuOpen ? 'بستن منوی ناوبری' : 'باز کردن منوی ناوبری'}
-              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-line-strong bg-surface text-forest hover:border-forest transition-colors cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-on-dark-muted/40 text-on-dark hover:border-on-dark hover:bg-forest transition-colors cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>

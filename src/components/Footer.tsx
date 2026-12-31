@@ -3,6 +3,7 @@ import { CLINIC_PROFILE } from '../data/clinicProfile';
 import { Phone, MapPin } from 'lucide-react';
 import { BrandMark, ZoojdarmanWordmark } from './BrandMark';
 import { FooterCredentials } from './FooterCredentials';
+import { BookingActions } from './BookingActions';
 import { PARENT_CLINIC_LINKS } from '../utils/parentClinicLinks';
 
 interface FooterProps {
@@ -60,8 +61,24 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer className="bg-forest text-canvas border-t border-forest-hover pb-[env(safe-area-inset-bottom)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <footer className="bg-forest-deep text-canvas pb-[env(safe-area-inset-bottom)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-14 sm:pb-16">
+        {/* Closing booking band — the same money path on every page */}
+        <div className="relative overflow-hidden rounded-[2rem] bg-forest-hover ring-1 ring-on-dark/10 p-6 sm:p-10 lg:p-12 mb-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7">
+            <p className="eyebrow eyebrow-on-dark mb-3">قدم اول را بردارید</p>
+            <h2 className="font-display text-[length:var(--fs-2xl)] font-extrabold text-on-dark leading-snug">
+              برای شروع جلسه مشاوره، همین حالا نوبت بگیرید
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-on-dark-muted leading-relaxed tabular-nums">
+              جلسه فردی {CLINIC_PROFILE.sessionLengthIndividualFa} · جلسه مشترک {CLINIC_PROFILE.sessionLengthJointFa} · ساعات پذیرش: {CLINIC_PROFILE.hoursSummary}
+            </p>
+          </div>
+          <div className="lg:col-span-5 lg:justify-self-end">
+            <BookingActions tone="dark" size="lg" hideWhatsapp showNote={false} />
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-surface/15">
           {/* Col 1: Brand Identity */}
           <div className="space-y-4">

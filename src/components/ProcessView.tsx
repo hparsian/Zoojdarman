@@ -114,7 +114,7 @@ export const ProcessView: React.FC<ProcessViewProps> = ({
               className="bg-surface rounded-2xl p-6 sm:p-8 border border-line"
             >
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4 tabular-nums">
-                <span className="text-2xl sm:text-3xl font-extrabold text-forest/35 font-mono" dir="ltr">
+                <span className="text-2xl sm:text-3xl font-extrabold text-terracotta font-mono" dir="ltr">
                   {s.num}
                 </span>
                 <span className="text-xs font-semibold text-sage-ink bg-surface-sage px-3 py-1 rounded-lg border border-line-sage">

@@ -63,6 +63,7 @@ export const ZoojdarmanWordmark: React.FC<ZoojdarmanWordmarkProps> = ({
   return (
     <span
       dir="ltr"
+      role="img"
       aria-label="Zoojdarman"
       className={`inline-flex w-fit items-baseline font-extrabold tracking-tight leading-none select-none ${textColor} ${className}`}
     >

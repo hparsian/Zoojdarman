@@ -96,7 +96,7 @@ interface ClinicSpaceFigureProps {
   caption?: string;
   showTitle?: boolean;
   showCaption?: boolean;
-  aspectRatio?: '3/4' | '4/5';
+  aspectRatio?: '3/4' | '4/5' | '4/3';
   priority?: boolean;
   className?: string;
 }
@@ -117,7 +117,8 @@ export const ClinicSpaceFigure: React.FC<ClinicSpaceFigureProps> = ({
   const resolvedTitle = title ?? meta.title;
   const resolvedAlt = alt || meta.alt;
   const resolvedCaption = caption ?? meta.caption;
-  const aspectClass = aspectRatio === '4/5' ? 'aspect-[4/5]' : 'aspect-[3/4]';
+  const aspectClass =
+    aspectRatio === '4/5' ? 'aspect-[4/5]' : aspectRatio === '4/3' ? 'aspect-[4/3]' : 'aspect-[3/4]';
 
   return (
     <figure

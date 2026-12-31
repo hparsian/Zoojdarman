@@ -176,7 +176,7 @@ export const ArticleView: React.FC<ArticleViewProps> = ({
       <div className="sticky top-0 z-40">
         <div
           aria-hidden="true"
-          className="h-1 bg-forest origin-right will-change-transform"
+          className="h-1 bg-clay origin-right will-change-transform"
           style={{ transform: `scaleX(${readingProgress / 100})` }}
         />
         <InnerPageTopBar
