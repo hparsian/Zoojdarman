@@ -33,7 +33,7 @@ export const ConsultationForm: React.FC = () => {
   const [contactTouched, setContactTouched] = useState(false);
   const [topic, setTopic] = useState('زوج‌درمانی و بهبود گفت‌وگو');
   const [format, setFormat] = useState('آنلاین تصویری');
-  const [timeSlot, setTimeSlot] = useState('عصر (۱۶ تا ۲۱)');
+  const [timeSlot, setTimeSlot] = useState('عصر (۱۴ تا ۱۹)');
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
   const contactInputRef = useRef<HTMLInputElement | null>(null);
@@ -65,52 +65,52 @@ export const ConsultationForm: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-24 bg-[#FCFBF8]">
+    <section id="contact" className="section-y bg-surface">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Contact & Location Info (5 cols) */}
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <p className="text-xs font-semibold text-[#3D5E4E] mb-2">
+              <p className="eyebrow mb-2">
                 هماهنگی امن و محترمانه
               </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#292D2A] leading-snug mb-3">
+              <h2 className="text-[length:var(--fs-2xl)] font-extrabold text-ink leading-snug mb-3">
                 درخواست نوبت یا گفت‌وگوی کوتاه پذیرش
               </h2>
-              <p className="text-sm sm:text-base text-[#555650] leading-relaxed">
+              <p className="text-sm sm:text-base text-ink-soft leading-relaxed">
                 نیازی به نوشتن جزئیات خصوصی زندگی خود در فرم سایت نیست. تنها با انتخاب موضوع کلی و
                 شیوه جلسه، همکاران پذیرش برای هماهنگی ساعت مناسب با شما تماس می‌گیرند.
               </p>
             </div>
 
-            <div className="bg-[#F4F1EC] border border-[#E5E0D8] rounded-2xl p-6 space-y-5 text-sm">
+            <div className="bg-canvas border border-line rounded-2xl p-6 space-y-5 text-sm">
               <div className="flex items-start gap-3.5">
-                <Phone className="w-5 h-5 text-[#344A42] shrink-0 mt-0.5" />
+                <Phone className="w-5 h-5 text-forest shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <span className="font-bold text-[#292D2A] block">تماس مستقیم کلینیک</span>
+                  <span className="font-bold text-ink block">تماس مستقیم کلینیک</span>
                   <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs sm:text-sm" dir="ltr">
-                    <a href="tel:02144600980" className="text-[#344A42] font-semibold hover:underline">
-                      021-44600980
+                    <a href="tel:+982144600980" className="text-forest font-semibold hover:underline tabular-nums">
+                      ۰۲۱-۴۴۶۰۰۹۸۰
                     </a>
-                    <a href="tel:09199087264" className="text-[#344A42] font-semibold hover:underline">
-                      0919-908-7264
+                    <a href="tel:+989199087264" className="text-forest font-semibold hover:underline tabular-nums">
+                      ۰۹۱۹ ۹۰۸ ۷۲۶۴
                     </a>
                   </div>
                 </div>
               </div>
 
               <div className="flex items-start gap-3.5">
-                <MapPin className="w-5 h-5 text-[#344A42] shrink-0 mt-0.5" />
+                <MapPin className="w-5 h-5 text-forest shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-bold text-[#292D2A] block">نشانی جلسات حضوری</span>
-                  <p className="text-xs sm:text-sm text-[#555650] leading-relaxed mt-1">
+                  <span className="font-bold text-ink block">نشانی جلسات حضوری</span>
+                  <p className="text-xs sm:text-sm text-ink-soft leading-relaxed mt-1">
                     تهران، پونک (منطقه ۲)، کلینیک پیوند امن
                   </p>
                   <a
                     href="https://maps.app.goo.gl/b9dx9xeA69wJJPzd6"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#344A42] hover:text-[#273932] underline underline-offset-4 mt-1.5 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-forest hover:text-forest-hover underline underline-offset-4 mt-1.5 transition-colors"
                   >
                     <span>مسیریابی و نظرات مراجعین در گوگل‌مپ</span>
                     <ExternalLink className="w-3 h-3" />
@@ -119,21 +119,21 @@ export const ConsultationForm: React.FC = () => {
               </div>
 
               <div className="flex items-start gap-3.5">
-                <Clock className="w-5 h-5 text-[#344A42] shrink-0 mt-0.5" />
+                <Clock className="w-5 h-5 text-forest shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-bold text-[#292D2A] block">ساعات پاسخگویی و جلسات</span>
-                  <p className="text-xs sm:text-sm text-[#555650] leading-relaxed mt-1">
+                  <span className="font-bold text-ink block">ساعات پاسخگویی و جلسات</span>
+                  <p className="text-xs sm:text-sm text-ink-soft leading-relaxed mt-1">
                     شنبه تا چهارشنبه ۱۱ تا ۱۹ · پنج‌شنبه ۱۱ تا ۱۵ · جمعه تعطیل
                   </p>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#E5E0D8]">
+              <div className="pt-4 border-t border-line">
                 <a
                   href={PARENT_CLINIC_LINKS.portal}
                   target="_blank"
                   rel="noopener"
-                  className="inline-flex items-center gap-2 text-xs font-semibold text-[#344A42] hover:text-[#273932] underline underline-offset-4 transition-colors"
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-forest hover:text-forest-hover underline underline-offset-4 transition-colors"
                 >
                   <span>ورود به پورتال مراجعان کلینیک پیوند امن</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -143,14 +143,14 @@ export const ConsultationForm: React.FC = () => {
           </div>
 
           {/* Privacy-First Minimal Intake Form (7 cols) */}
-          <div className="lg:col-span-7 bg-[#F4F1EC] border border-[#E5E0D8] rounded-2xl p-6 sm:p-9">
+          <div className="lg:col-span-7 bg-canvas border border-line rounded-2xl p-6 sm:p-9">
             {!submitted ? (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label
                       htmlFor="intake-name"
-                      className="block text-xs sm:text-sm font-semibold text-[#292D2A] mb-2"
+                      className="field-label"
                     >
                       نام یا نام مستعار (اختیاری)
                     </label>
@@ -160,14 +160,14 @@ export const ConsultationForm: React.FC = () => {
                       value={nameOrAlias}
                       onChange={(e) => setNameOrAlias(e.target.value)}
                       placeholder="مثلاً: سارا یا فقط حروف اول"
-                      className="w-full px-4 py-3 rounded-lg bg-[#FCFBF8] border border-[#CFC7BA] focus:border-[#344A42] focus:outline-none text-sm text-[#292D2A] placeholder:text-[#6E6E68]"
+                      className="field-input"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="intake-contact"
-                      className="block text-xs sm:text-sm font-semibold text-[#292D2A] mb-2"
+                      className="field-label"
                     >
                       شماره تماس یا راه ارتباطی ترجیحی *
                     </label>
@@ -194,17 +194,17 @@ export const ConsultationForm: React.FC = () => {
                         }
                       }}
                       placeholder="0912... یا @telegram یا ایمیل"
-                      className={`w-full px-4 py-3 rounded-lg bg-[#FCFBF8] border focus:outline-none text-sm text-[#292D2A] placeholder:text-[#6E6E68] text-left transition-colors ${
+                      className={`field-input text-left ${
                         contactError
-                          ? 'border-[#8C3F30] bg-[#FAF1ED] focus:border-[#8C3F30]'
-                          : 'border-[#CFC7BA] focus:border-[#344A42]'
+                          ? 'border-danger bg-surface-rose focus:border-danger'
+                          : 'border-line-strong focus:border-forest'
                       }`}
                     />
                     {contactError && (
                       <p
                         id="intake-contact-error"
                         role="alert"
-                        className="mt-1.5 text-[11px] font-medium text-[#8C3F30] flex items-start gap-1.5 leading-relaxed"
+                        className="mt-1.5 text-xs font-medium text-danger flex items-start gap-1.5 leading-relaxed"
                       >
                         <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                         <span>{contactError}</span>
@@ -216,7 +216,7 @@ export const ConsultationForm: React.FC = () => {
                 <div>
                   <label
                     htmlFor="intake-topic"
-                    className="block text-xs sm:text-sm font-semibold text-[#292D2A] mb-2"
+                    className="field-label"
                   >
                     موضوع کلی جلسه (بدون نیاز به شرح جزئیات)
                   </label>
@@ -224,7 +224,7 @@ export const ConsultationForm: React.FC = () => {
                     id="intake-topic"
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
-                    className="w-full px-4 py-3 rounded-lg bg-[#FCFBF8] border border-[#CFC7BA] focus:border-[#344A42] focus:outline-none text-sm text-[#292D2A]"
+                    className="field-input"
                   >
                     <option value="زوج‌درمانی و بهبود گفت‌وگو">زوج‌درمانی شناختی-رفتاری و بهبود گفت‌وگو (CBCT)</option>
                     <option value="مدیریت بحران و ترمیم خیانت">مدیریت بحران و ترمیم خیانت</option>
@@ -237,7 +237,7 @@ export const ConsultationForm: React.FC = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <span className="block text-xs sm:text-sm font-semibold text-[#292D2A] mb-2">
+                    <span className="field-label">
                       شیوه برگزاری جلسه
                     </span>
                     <div className="grid grid-cols-2 gap-2.5">
@@ -246,10 +246,11 @@ export const ConsultationForm: React.FC = () => {
                           key={opt}
                           type="button"
                           onClick={() => setFormat(opt)}
-                          className={`py-2.5 px-3 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                          aria-pressed={format === opt}
+                          className={`min-h-11 px-3 rounded-lg text-sm font-semibold border transition-colors cursor-pointer ${
                             format === opt
-                              ? 'bg-[#344A42] text-[#FCFBF8] border-[#344A42]'
-                              : 'bg-[#FCFBF8] text-[#292D2A] border-[#CFC7BA]'
+                              ? 'bg-forest text-surface border-forest'
+                              : 'bg-surface text-ink border-line-strong'
                           }`}
                         >
                           {opt}
@@ -261,7 +262,7 @@ export const ConsultationForm: React.FC = () => {
                   <div>
                     <label
                       htmlFor="intake-time"
-                      className="block text-xs sm:text-sm font-semibold text-[#292D2A] mb-2"
+                      className="field-label"
                     >
                       بازه زمانی ترجیحی
                     </label>
@@ -269,23 +270,23 @@ export const ConsultationForm: React.FC = () => {
                       id="intake-time"
                       value={timeSlot}
                       onChange={(e) => setTimeSlot(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-lg bg-[#FCFBF8] border border-[#CFC7BA] focus:border-[#344A42] focus:outline-none text-sm text-[#292D2A]"
+                      className="field-input"
                     >
-                      <option value="صبح (۹ تا ۱۳)">صبح (۹ تا ۱۳)</option>
-                      <option value="عصر (۱۶ تا ۲۱)">عصر (۱۶ تا ۲۱)</option>
-                      <option value="پنج‌شنبه‌ها یا آخر هفته">پنج‌شنبه‌ها یا آخر هفته</option>
+                      <option value="ظهر (۱۱ تا ۱۴)">ظهر (۱۱ تا ۱۴)</option>
+                      <option value="عصر (۱۴ تا ۱۹)">عصر (۱۴ تا ۱۹)</option>
+                      <option value="پنج‌شنبه (۱۱ تا ۱۵)">پنج‌شنبه (۱۱ تا ۱۵)</option>
                       <option value="متناسب با اختلاف ساعت خارج از کشور">متناسب با اختلاف ساعت خارج از کشور</option>
                     </select>
                   </div>
                 </div>
 
-                <p className="text-xs text-[#555650] leading-relaxed">
+                <p className="text-xs text-ink-soft leading-relaxed">
                   برای حفظ حریم خصوصی شما، هیچ اطلاعات حساس بالینی در این فرم ذخیره یا به پیام‌رسان‌ها منتقل نمی‌شود.
                 </p>
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 px-6 rounded-lg bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] text-sm font-semibold transition-colors cursor-pointer"
+                  className="btn btn-primary btn-lg w-full"
                 >
                   آماده‌سازی درخواست نوبت
                 </button>
@@ -293,19 +294,19 @@ export const ConsultationForm: React.FC = () => {
             ) : (
               <div className="space-y-5">
                 <div className="flex items-start gap-3">
-                  <CheckCircle2 className="w-6 h-6 text-[#3D5E4E] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-6 h-6 text-sage-ink shrink-0 mt-0.5" />
                   <div>
-                    <h3 className="text-lg font-bold text-[#292D2A] mb-1">
+                    <h3 className="text-lg font-bold text-ink mb-1">
                       خلاصه درخواست شما آماده است
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#555650] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-ink-soft leading-relaxed">
                       برای حفظ محرمانگی، هیچ متنی به‌صورت خودکار ارسال نشد. می‌توانید از طریق تماس
                       مستقیم یا کپی‌کردن خلاصه زیر در پیام به پذیرش کلینیک اقدام کنید.
                     </p>
                   </div>
                 </div>
 
-                <div className="bg-[#FCFBF8] border border-[#E5E0D8] rounded-xl p-4 text-xs sm:text-sm text-[#292D2A] whitespace-pre-line leading-relaxed">
+                <div className="bg-surface border border-line rounded-xl p-4 text-xs sm:text-sm text-ink whitespace-pre-line leading-relaxed">
                   {`${summaryText}\nراه ارتباطی: ${contactWay.trim()}`}
                 </div>
 
@@ -316,7 +317,7 @@ export const ConsultationForm: React.FC = () => {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] text-xs font-semibold transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-forest hover:bg-forest-hover text-surface text-xs font-semibold transition-colors"
                   >
                     <MessageSquare className="w-4 h-4" />
                     <span>ارسال مستقیم در واتساپ پذیرش</span>
@@ -328,7 +329,7 @@ export const ConsultationForm: React.FC = () => {
                     )}&body=${encodeURIComponent(
                       `${summaryText}\nراه ارتباطی: ${contactWay.trim()}`
                     )}`}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#344A42] text-[#344A42] hover:bg-[#EDF2EE] text-xs font-semibold transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-forest text-forest hover:bg-surface-sage text-xs font-semibold transition-colors"
                   >
                     <span>ارسال از طریق ایمیل</span>
                   </a>
@@ -336,7 +337,7 @@ export const ConsultationForm: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleCopySummary}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#CFC7BA] bg-[#FCFBF8] hover:bg-[#ECE7DF] text-[#292D2A] text-xs font-semibold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-line-strong bg-surface hover:bg-surface-warm text-ink text-xs font-semibold transition-colors cursor-pointer"
                   >
                     {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                     <span>{copied ? 'خلاصه کپی شد' : 'کپی متن'}</span>
@@ -345,7 +346,7 @@ export const ConsultationForm: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="text-xs font-semibold text-[#555650] hover:text-[#292D2A] mr-auto cursor-pointer"
+                    className="text-xs font-semibold text-ink-soft hover:text-ink mr-auto cursor-pointer"
                   >
                     ویرایش اطلاعات
                   </button>

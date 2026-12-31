@@ -41,7 +41,7 @@ export const PageLoader: React.FC<PageLoaderProps> = ({
       role="status"
       aria-live="polite"
       aria-label="در حال بارگذاری صفحه"
-      className="fixed inset-0 z-[90] bg-[#F4F1EC]/96 backdrop-blur-sm flex flex-col items-center justify-center px-6 transition-opacity duration-200"
+      className="fixed inset-0 z-[90] bg-canvas/96 backdrop-blur-sm flex flex-col items-center justify-center px-6 transition-opacity duration-200"
     >
       <div className="flex flex-col items-center gap-5 text-center">
         {/* Animated Two-Hearts Brand Icon */}
@@ -83,7 +83,7 @@ export const PageLoader: React.FC<PageLoaderProps> = ({
         {/* Zoojdarman Two-Hearts Wordmark */}
         <div className="flex flex-col items-center gap-1.5">
           <ZoojdarmanWordmark className="text-2xl sm:text-[26px]" />
-          <p className="text-xs font-medium text-[#555650]">
+          <p className="text-xs font-medium text-ink-soft">
             مهناز خوینی · مرکز تخصصی زوج‌درمان
           </p>
         </div>
@@ -91,12 +91,12 @@ export const PageLoader: React.FC<PageLoaderProps> = ({
         {/* Subtle Compositor Progress Bar */}
         <div
           aria-hidden="true"
-          className="w-40 h-[3px] rounded-full bg-[#E5E0D8] overflow-hidden"
+          className="w-40 h-[3px] rounded-full bg-line overflow-hidden"
         >
-          <div className="h-full w-1/2 rounded-full bg-[#344A42] zd-loader-sweep" />
+          <div className="h-full w-1/2 rounded-full bg-forest zd-loader-sweep" />
         </div>
 
-        <span className="text-xs font-medium text-[#3D5E4E]">{label}</span>
+        <span className="text-xs font-medium text-sage-ink">{label}</span>
       </div>
     </div>
   );

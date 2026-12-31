@@ -10,6 +10,7 @@ import {
   Sparkles,
   HeartHandshake,
 } from 'lucide-react';
+import { toFaDigits } from '../utils/faDigits';
 
 export interface TocHeading {
   id: string;
@@ -135,19 +136,19 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
 
   return (
     <div
-      className={`bg-[#FCFBF8] border border-[#E5E0D8] rounded-2xl p-4 sm:p-5 overflow-hidden ${className}`}
+      className={`bg-surface border border-line rounded-2xl p-4 sm:p-5 overflow-hidden ${className}`}
     >
-      <div className="flex items-center justify-between pb-3.5 border-b border-[#E5E0D8]">
+      <div className="flex items-center justify-between pb-3.5 border-b border-line">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-[#EDF2EE] flex items-center justify-center text-[#344A42] shrink-0">
+          <div className="w-8 h-8 rounded-lg bg-surface-sage flex items-center justify-center text-forest shrink-0">
             <Compass className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-[#292D2A] m-0 leading-tight">
+            <h3 className="text-sm font-bold text-ink m-0 leading-tight">
               {headingTitle}
             </h3>
-            <span className="text-[11px] text-[#6E6E68] block mt-0.5">
-              {headings.length} سرفصل
+            <span className="text-xs text-muted block mt-0.5">
+              {toFaDigits(headings.length)} سرفصل
             </span>
           </div>
         </div>
@@ -156,30 +157,30 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
           type="button"
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? 'بستن فهرست' : 'نمایش فهرست'}
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[#344A42] bg-[#F4F1EC] hover:bg-[#ECE7DF] border border-[#E5E0D8] px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-forest bg-canvas hover:bg-surface-warm border border-line px-2.5 py-1.5 rounded-lg cursor-pointer transition-colors"
         >
-          <span className="text-[11px]">{isOpen ? 'بستن' : 'نمایش'}</span>
+          <span className="text-xs">{isOpen ? 'بستن' : 'نمایش'}</span>
           {isOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
         </button>
       </div>
 
       {/* Reading progress bar */}
-      <div className="w-full bg-[#ECE7DF] h-1.5 rounded-full mt-3 overflow-hidden">
+      <div className="w-full bg-surface-warm h-1.5 rounded-full mt-3 overflow-hidden">
         <div
-          className="bg-[#344A42] h-full rounded-full transition-all duration-150"
-          style={{ width: `${progressPercent}%` }}
+          className="bg-forest h-full rounded-full origin-right transition-transform duration-150"
+          style={{ transform: `scaleX(${progressPercent / 100})` }}
         />
       </div>
-      <div className="flex items-center justify-between text-[11px] text-[#6E6E68] mt-1 mb-2">
+      <div className="flex items-center justify-between text-xs text-muted mt-1 mb-2">
         <span>پیشرفت مطالعه</span>
-        <span className="font-semibold text-[#344A42]">{progressPercent}%</span>
+        <span className="font-semibold text-forest tabular-nums">{toFaDigits(progressPercent)}٪</span>
       </div>
 
       {isOpen && (
         <div className="mt-3">
           <nav
             aria-label="سرفصل‌های مقاله"
-            className="max-h-[300px] lg:max-h-[420px] overflow-y-auto pl-1.5 pr-0.5 space-y-1 text-right"
+            className="max-h-[300px] lg:max-h-[min(420px,calc(100vh-16rem))] overflow-y-auto overscroll-contain pl-1.5 pr-0.5 pb-2 space-y-1 text-right [mask-image:linear-gradient(to_bottom,#000_calc(100%-1.5rem),transparent)]"
           >
             {headings.map((item, idx) => {
               const isActive = activeId === item.id;
@@ -193,19 +194,19 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
                   title={item.text}
                   className={`w-full text-right transition-colors flex items-start gap-2 py-1.5 px-2.5 rounded-lg cursor-pointer ${
                     isH3
-                      ? 'mr-3 text-[11px] text-[#555650]'
-                      : 'text-xs font-semibold text-[#292D2A]'
+                      ? 'mr-3 text-xs text-ink-soft'
+                      : 'text-xs font-semibold text-ink'
                   } ${
                     isActive
-                      ? 'bg-[#EDF2EE] text-[#344A42] font-bold'
-                      : 'hover:bg-[#F4F1EC] hover:text-[#344A42]'
+                      ? 'bg-surface-sage text-forest font-bold'
+                      : 'hover:bg-canvas hover:text-forest'
                   }`}
                 >
                   <span
                     className={`shrink-0 mt-1.5 ${
                       isH3
-                        ? 'w-1 h-1 rounded-full bg-[#CFC7BA]'
-                        : 'w-1.5 h-1.5 rounded-full bg-[#8FAE9B]'
+                        ? 'w-1 h-1 rounded-full bg-line-strong'
+                        : 'w-1.5 h-1.5 rounded-full bg-sage'
                     }`}
                   />
                   <span className="leading-relaxed line-clamp-1 break-words">{item.text}</span>
@@ -214,10 +215,10 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
             })}
           </nav>
 
-          <div className="mt-4 pt-3.5 border-t border-[#E5E0D8]">
+          <div className="mt-4 pt-3.5 border-t border-line">
             <div className="flex items-center gap-1.5 mb-2.5">
-              <Link2 className="w-3.5 h-3.5 text-[#3D5E4E]" />
-              <span className="text-xs font-bold text-[#292D2A]">
+              <Link2 className="w-3.5 h-3.5 text-sage-ink" />
+              <span className="text-xs font-bold text-ink">
                 مسیرهای مرتبط
               </span>
             </div>
@@ -229,9 +230,9 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
                     key={idx}
                     href={link.path}
                     onClick={(e) => handleLinkClick(link.path, e)}
-                    className="flex items-center gap-2 text-xs font-medium text-[#344A42] bg-[#F4F1EC] hover:bg-[#EDF2EE] border border-[#E5E0D8] px-3 py-2 rounded-lg transition-colors cursor-pointer"
+                    className="flex items-center gap-2 text-xs font-medium text-forest bg-canvas hover:bg-surface-sage border border-line px-3 py-2 rounded-lg transition-colors cursor-pointer"
                   >
-                    <Icon className="w-3.5 h-3.5 text-[#3D5E4E] shrink-0" />
+                    <Icon className="w-3.5 h-3.5 text-sage-ink shrink-0" />
                     <span className="truncate">{link.label}</span>
                   </a>
                 );

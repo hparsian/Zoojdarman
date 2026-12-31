@@ -22,7 +22,7 @@ export const VideosView: React.FC<VideosViewProps> = ({
   }, []);
 
   return (
-    <div className="bg-[#F4F1EC] pb-12 sm:pb-16 text-[#292D2A]">
+    <div className="bg-canvas pb-12 sm:pb-16 text-ink">
       <InnerPageTopBar
         onBack={onNavigateHome}
         backLabel="صفحه اصلی"
@@ -31,29 +31,29 @@ export const VideosView: React.FC<VideosViewProps> = ({
         maxWidthClass="max-w-5xl"
       />
 
-      <div className="bg-[#FCFBF8] py-12 border-b border-[#E5E0D8]">
+      <div className="bg-surface py-12 border-b border-line">
         <div className="container-custom max-w-5xl">
-          <nav aria-label="مسیر صفحه" className="flex items-center gap-2 text-xs text-[#6B6D67] mb-4">
+          <nav aria-label="مسیر صفحه" className="breadcrumb mb-4">
             <button
               type="button"
               onClick={onNavigateHome}
-              className="hover:text-[#344A42] cursor-pointer"
+              className="hover:text-forest cursor-pointer"
             >
               صفحه اصلی
             </button>
-            <span>/</span>
-            <span className="text-[#344A42] font-semibold">ویدیوها و آموزش تصویری</span>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" className="text-forest font-semibold">ویدیوها و آموزش تصویری</span>
           </nav>
 
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
-              <p className="text-xs font-semibold text-[#3D5E4E] mb-2">
+              <p className="eyebrow mb-2">
                 رسانه آموزشی زوج‌درمانی
               </p>
-              <h1 className="text-2xl sm:text-4xl font-extrabold text-[#292D2A] tracking-tight">
+              <h1 className="text-[length:var(--fs-3xl)] font-extrabold text-ink tracking-tight">
                 ویدیوهای آموزشی و کارگاه‌های تصویری مهناز خوینی
               </h1>
-              <p className="text-xs sm:text-sm text-[#555650] mt-2 max-w-2xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-ink-soft mt-2 max-w-2xl leading-relaxed">
                 مجموعه ویدیوهای آموزشی و تحلیل‌های تخصصی زوج‌درمانی، بازسازی اعتماد، درمان طلاق عاطفی و مهارت‌های گفت‌وگو در آپارات و یوتیوب.
               </p>
             </div>
@@ -61,7 +61,7 @@ export const VideosView: React.FC<VideosViewProps> = ({
             <button
               type="button"
               onClick={onNavigateContact}
-              className="px-6 py-3 bg-[#344A42] hover:bg-[#273932] text-[#FCFBF8] font-semibold text-xs rounded-lg transition-colors inline-flex items-center gap-2 cursor-pointer shrink-0"
+              className="px-6 py-3 bg-forest hover:bg-forest-hover text-surface font-semibold text-xs rounded-lg transition-colors inline-flex items-center gap-2 cursor-pointer shrink-0"
             >
               <Calendar className="w-4 h-4" />
               <span>رزرو مشاوره مستقیم</span>

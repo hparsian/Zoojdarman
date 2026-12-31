@@ -1,7 +1,7 @@
 export const CLINIC_PROFILE = {
   therapistName: 'مهناز خوینی',
   therapistNameEn: 'Mahnaz Khoini',
-  academicDegree: 'کارشناس ارشد روان‌شناسی عمومی',
+  academicDegree: 'کارشناس ارشد روان‌شناسی بالینی',
   clinicalRole: 'زوج‌درمانگر بالینی و مسئول فنی کلینیک پیوند امن',
   licenseNumber: '1414083',
   licenseNumberFa: '۱۴۱۴۰۸۳',
@@ -20,6 +20,16 @@ export const CLINIC_PROFILE = {
   phoneMobileDisplay: '۰۹۱۹ ۹۰۸ ۷۲۶۴',
   phoneMobileTel: '+989199087264',
   whatsappBase: 'https://wa.me/989199087264',
+  /** Booking & payment happen on the parent clinic site (peyvandamn.ir). */
+  bookingUrl: 'https://peyvandamn.ir/checkout/',
+  pricingUrl: 'https://peyvandamn.ir/pricing/',
+  parentSiteUrl: 'https://peyvandamn.ir/',
+  receptionPhoneDisplay: '۰۲۱-۴۴۶۰۰۹۸۰',
+  receptionPhoneTel: '+982144600980',
+  educationalRoleFa: 'زوج‌درمان، زیرمجموعه آموزشی پیوند امن',
+  sessionLengthIndividualFa: '۴۵ دقیقه',
+  sessionLengthJointFa: '۹۰ دقیقه',
+  paymentMethodsFa: 'پرداخت آنلاین در صفحه رزرو پیوند امن یا کارت به کارت (شتاب)',
   email: 'Khoini.1988@gmail.com',
   hoursSummary: 'شنبه تا چهارشنبه ۱۱ تا ۱۹ · پنج‌شنبه ۱۱ تا ۱۵ · جمعه تعطیل',
 } as const;
