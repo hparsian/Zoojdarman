@@ -260,7 +260,7 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={(e) => handleAction(e, onNavigateFees, 'faq')}
                   className="px-3 min-h-11 flex items-center rounded-lg hover:bg-canvas hover:text-forest transition-colors"
                 >
-                  تعرفه و بیمه تکمیلی
+                  تعرفه جلسات
                 </a>
                 <a
                   href="/faq"

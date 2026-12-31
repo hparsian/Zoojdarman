@@ -179,12 +179,12 @@ export const CityLandingView: React.FC<CityLandingViewProps> = ({
         {/* Session Environment for this City */}
         <div className="bg-surface p-6 sm:p-8 rounded-2xl border border-line">
           <h2 className="text-base sm:text-lg font-extrabold text-ink mb-4">
-            {cityData.slug === 'tehran'
+            {cityData.slug === 'couples-therapist-tehran'
               ? 'فضای جلسات حضوری و سالن انتظار کلینیک پیوند امن در تهران'
               : `فضای برگزاری جلسات آنلاین تصویری برای مراجعان ${cityData.cityName}`}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {cityData.slug === 'tehran' ? (
+            {cityData.slug === 'couples-therapist-tehran' ? (
               <>
                 <ClinicSpaceFigure space="tehran-sunlit-mustard-room" aspectRatio="4/5" />
                 <ClinicSpaceFigure space="waiting-lounge-doors" aspectRatio="4/5" />

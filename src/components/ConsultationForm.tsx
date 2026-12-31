@@ -33,7 +33,7 @@ export const ConsultationForm: React.FC = () => {
   const [contactTouched, setContactTouched] = useState(false);
   const [topic, setTopic] = useState('زوج‌درمانی و بهبود گفت‌وگو');
   const [format, setFormat] = useState('آنلاین تصویری');
-  const [timeSlot, setTimeSlot] = useState('عصر (۱۶ تا ۲۱)');
+  const [timeSlot, setTimeSlot] = useState('عصر (۱۴ تا ۱۹)');
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
   const contactInputRef = useRef<HTMLInputElement | null>(null);
@@ -272,9 +272,9 @@ export const ConsultationForm: React.FC = () => {
                       onChange={(e) => setTimeSlot(e.target.value)}
                       className="field-input"
                     >
-                      <option value="صبح (۹ تا ۱۳)">صبح (۹ تا ۱۳)</option>
-                      <option value="عصر (۱۶ تا ۲۱)">عصر (۱۶ تا ۲۱)</option>
-                      <option value="پنج‌شنبه‌ها یا آخر هفته">پنج‌شنبه‌ها یا آخر هفته</option>
+                      <option value="ظهر (۱۱ تا ۱۴)">ظهر (۱۱ تا ۱۴)</option>
+                      <option value="عصر (۱۴ تا ۱۹)">عصر (۱۴ تا ۱۹)</option>
+                      <option value="پنج‌شنبه (۱۱ تا ۱۵)">پنج‌شنبه (۱۱ تا ۱۵)</option>
                       <option value="متناسب با اختلاف ساعت خارج از کشور">متناسب با اختلاف ساعت خارج از کشور</option>
                     </select>
                   </div>

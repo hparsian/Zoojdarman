@@ -146,7 +146,7 @@ export const ContactView: React.FC<ContactViewProps> = ({ onBack, onNavigateTool
                 <a href="tel:02144600980" className="text-forest font-semibold underline" dir="ltr">
                   ۰۲۱ ۴۴۶۰۰۹۸۰
                 </a>{' '}
-                (شنبه تا پنج‌شنبه)
+                (شنبه تا چهارشنبه ۱۱ تا ۱۹، پنج‌شنبه ۱۱ تا ۱۵)
               </p>
               <p>
                 <strong className="text-ink">دسترسی حمل‌ونقل:</strong> دسترسی آسان از طریق بزرگراه‌های یادگار امام، اشرفی اصفهانی، چمران و ایستگاه‌های مترو منطقه ۲.
@@ -186,7 +186,6 @@ export const ContactView: React.FC<ContactViewProps> = ({ onBack, onNavigateTool
                 <li>شنبه تا چهارشنبه: ۱۱:۰۰ صبح الی ۱۹:۰۰</li>
                 <li>پنج‌شنبه‌ها: ۱۱:۰۰ صبح الی ۱۵:۰۰</li>
                 <li>جمعه‌ها: تعطیل</li>
-                <li>جمعه‌ها و ایام تعطیل رسمی: پذیرش آنلاین با هماهنگی قبلی</li>
               </ul>
               <div className="pt-3 border-t border-line text-xs text-muted">
                 آدرس دقیق و دستورالعمل ورود پس از هماهنگی نوبت در اختیار مراجع قرار می‌گیرد.

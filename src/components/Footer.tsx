@@ -247,7 +247,7 @@ export const Footer: React.FC<FooterProps> = ({
                   onClick={(e) => handleLink(e, onNavigateFees, 'faq')}
                   className="inline-flex items-center min-h-9 hover:text-surface hover:underline underline-offset-4 transition-colors"
                 >
-                  تعرفه و بیمه تکمیلی
+                  تعرفه جلسات
                 </a>
               </li>
               <li>
