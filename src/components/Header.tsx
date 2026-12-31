@@ -103,7 +103,7 @@ export const Header: React.FC<HeaderProps> = ({
           scrolled ? 'border-line shadow-[var(--shadow-calm-sm)]' : 'border-line'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-6 sm:gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-8">
           {/* Zone 1: Brand Icon, Zoojdarman Wordmark, Therapist Name & License */}
           <a
             href="/"
@@ -113,12 +113,12 @@ export const Header: React.FC<HeaderProps> = ({
               setMobileMenuOpen(false);
               onNavigateHome('top');
             }}
-            className="flex items-center gap-2 shrink-0 group"
+            className="flex items-center gap-1.5 sm:gap-2 min-w-0 sm:shrink-0 group"
           >
             <BrandMark className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 transition-transform duration-300 group-hover:scale-105" />
-            <div className="flex flex-col items-start text-right">
+            <div className="flex flex-col items-start text-right min-w-0">
               <ZoojdarmanWordmark className="text-base sm:text-[17px]" />
-              <span className="text-xs sm:text-xs font-medium text-ink-soft leading-tight mt-0.5 whitespace-nowrap">
+              <span className="text-[11px] min-[360px]:text-xs font-medium text-ink-soft leading-tight mt-0.5 whitespace-nowrap max-w-full truncate">
                 مهناز خوینی · نظام روان‌شناسی ۱۴۱۴۰۸۳
               </span>
             </div>

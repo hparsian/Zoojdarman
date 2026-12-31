@@ -293,14 +293,15 @@ export const RelationshipGalaxySection: React.FC<RelationshipGalaxySectionProps>
 
             {/* Interactive Lens Switcher */}
             <div
-              className="inline-flex items-center p-1 bg-canvas border border-line rounded-xl self-start lg:self-end shrink-0"
+              className="grid grid-cols-2 w-full sm:inline-flex sm:w-auto items-stretch gap-1 p-1 bg-canvas border border-line rounded-xl self-start lg:self-end shrink-0 max-w-full"
               role="group"
               aria-label="تغییر عمق نگاه بالینی"
             >
               <button
                 type="button"
                 onClick={() => setLensMode('underneath')}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                aria-pressed={lensMode === 'underneath'}
+                className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-11 min-w-0 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-semibold leading-snug text-center transition-colors cursor-pointer sm:whitespace-nowrap ${
                   lensMode === 'underneath'
                     ? 'bg-forest text-surface'
                     : 'text-ink-soft hover:text-ink'
@@ -312,7 +313,8 @@ export const RelationshipGalaxySection: React.FC<RelationshipGalaxySectionProps>
               <button
                 type="button"
                 onClick={() => setLensMode('repair')}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                aria-pressed={lensMode === 'repair'}
+                className={`inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-11 min-w-0 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-lg text-xs sm:text-sm font-semibold leading-snug text-center transition-colors cursor-pointer sm:whitespace-nowrap ${
                   lensMode === 'repair'
                     ? 'bg-forest text-surface'
                     : 'text-ink-soft hover:text-ink'
