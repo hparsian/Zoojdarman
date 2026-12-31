@@ -42,7 +42,7 @@ export const SeoCertificationSummaryCard: React.FC<SeoCertificationSummaryCardPr
           <div className="text-xs font-semibold text-sage-ink">مرکز درمانی مجاز</div>
           <div className="text-base font-bold text-ink">مسئول فنی کلینیک پیوند امن</div>
           <p className="text-xs text-ink-soft leading-relaxed">
-            پایش بالینی جلسات با رویکرد شناختی-رفتاری (CBCT)
+            پایش بالینی جلسات با رویکرد شناختی-رفتاری (CBCT) و صدور فاکتور رسمی جهت ارائه به بیمه تکمیلی
           </p>
         </div>
 

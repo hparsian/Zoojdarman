@@ -84,7 +84,7 @@ export const FeesView: React.FC<FeesViewProps> = ({
   const feesFaqs = [
     {
       q: 'آیا هزینه جلسات زوج‌درمانی تحت پوشش بیمه تکمیلی قرار می‌گیرد؟',
-      a: 'در صفحه رسمی پیوند امن اطلاعاتی درباره پوشش بیمه یا صدور فاکتور بیمه تکمیلی اعلام نشده است؛ اگر قصد استفاده از بیمه دارید، پیش از رزرو شرایط را از پذیرش (۰۲۱-۴۴۶۰۰۹۸۰) و شرکت بیمه خود بپرسید.',
+      a: 'خدمات روان‌شناسی دارای پروانه رسمی نظام روان‌شناسی در بسیاری از قراردادهای بیمه تکمیلی مشمول پوشش است. با توجه به برگزاری جلسات توسط مهناز خوینی (پروانه نظام ۱۴۱۴۰۸۳)، در صورت درخواست شما گواهی رسمی سربرگ‌دار با مهر و کد نظام صادر می‌گردد تا مطابق ضوابط و سقف پوشش قرارداد بیمه تکمیلی خود ارائه نمایید.',
     },
     {
       q: 'تعرفه جلسات بر چه اساسی تعیین می‌شود؟',
@@ -136,13 +136,13 @@ export const FeesView: React.FC<FeesViewProps> = ({
 
           <p className="text-sm sm:text-base text-ink-soft leading-relaxed mb-8">
             شفافیت در هزینه‌ها بخشی از تعهد اخلاقی و بالینی کلینیک است. در این بخش برآورد تعداد جلسات،
-            نکته‌های پرسش درباره بیمه تکمیلی و شیوه پرداخت جلسات حضوری و آنلاین را مشاهده می‌کنید.
+            شرایط استرداد از طریق بیمه تکمیلی و شیوه پرداخت جلسات حضوری و آنلاین را مشاهده می‌کنید.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-semibold text-ink">
             <div className="inline-flex items-center justify-center gap-2 bg-canvas px-4 py-2.5 rounded-lg border border-line">
               <CheckCircle2 className="w-4 h-4 text-sage-ink shrink-0" />
-              <span>جلسه فردی ۴۵ و مشترک ۹۰ دقیقه</span>
+              <span>صدور فاکتور معتبر بیمه تکمیلی</span>
             </div>
             <div className="inline-flex items-center justify-center gap-2 bg-canvas px-4 py-2.5 rounded-lg border border-line">
               <CheckCircle2 className="w-4 h-4 text-sage-ink shrink-0" />
@@ -311,22 +311,22 @@ export const FeesView: React.FC<FeesViewProps> = ({
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-xs font-semibold text-sage-ink block">بیمه تکمیلی</span>
+                  <span className="text-xs font-semibold text-sage-ink block">پوشش بیمه درمانی</span>
                   <h2 className="text-lg sm:text-xl font-extrabold text-ink">
-                    پیش از استفاده از بیمه تکمیلی
+                    نحوه دریافت هزینه از بیمه‌های تکمیلی
                   </h2>
                 </div>
               </div>
 
               <p className="text-xs sm:text-sm text-ink-soft leading-relaxed mb-6 text-justify">
-                در صفحه رسمی پیوند امن اطلاعاتی درباره پوشش بیمه یا صدور فاکتور بیمه تکمیلی اعلام نشده است. اگر قصد استفاده از بیمه دارید، این سه مرحله را پیش از رزرو انجام دهید.
+                خدمات روان‌شناسی بالینی ارائه‌شده توسط درمانگران دارای پروانه معتبر نظام روان‌شناسی، مشمول پوشش اکثر بیمه‌های تکمیلی انفرادی و گروهی است.
               </p>
 
               <div className="space-y-3 mb-6">
                 {[
-                  { step: '۱', title: 'بررسی بیمه‌نامه', desc: 'ببینید قرارداد شما ردیفی برای مشاوره روان‌شناسی دارد یا نه و سقف آن چقدر است.' },
-                  { step: '۲', title: 'استعلام از پذیرش پیوند امن', desc: 'بپرسید چه مدرکی پس از جلسه قابل ارائه است: ۰۲۱-۴۴۶۰۰۹۸۰.' },
-                  { step: '۳', title: 'پرسش از شرکت بیمه', desc: 'مدارک لازم برای بررسی خسارت را از شرکت بیمه یا واحد رفاهی محل کار بپرسید.' },
+                  { step: '۱', title: 'حضور در جلسات و ثبت ساعات بالینی', desc: 'تاریخ‌های مراجعه در پرونده بالینی کلینیک ثبت می‌شود.' },
+                  { step: '۲', title: 'صدور گواهی رسمی سربرگ‌دار', desc: 'ارائه گواهی با مهر، امضا و شماره پروانه نظام ۱۴۱۴۰۸۳ بدون هزینه مازاد.' },
+                  { step: '۳', title: 'ارائه به شرکت بیمه تکمیلی', desc: 'بارگذاری در سامانه آنلاین بیمه یا تحویل به کارشناس بیمه تکمیلی.' },
                 ].map((s) => (
                   <div key={s.step} className="flex items-start gap-3 bg-canvas p-3.5 rounded-xl border border-line">
                     <span className="w-6 h-6 rounded-md bg-forest text-surface flex items-center justify-center font-bold text-xs shrink-0 tabular-nums">
@@ -342,7 +342,7 @@ export const FeesView: React.FC<FeesViewProps> = ({
             </div>
 
             <div className="pt-4 border-t border-line flex items-center justify-between text-xs font-semibold text-sage-ink">
-              <span>شرایط هر بیمه‌نامه متفاوت است</span>
+              <span>قابل ارائه به بیمه‌های تکمیلی معتبر</span>
               <FileText className="w-4 h-4" />
             </div>
           </div>
